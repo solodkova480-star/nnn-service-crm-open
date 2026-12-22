@@ -1,0 +1,393 @@
+/*
+ * Новый экран приёмки (стойка менеджера). Только внешний вид: ни данных, ни
+ * правил здесь нет. Все классы с префиксом ik-, чтобы не пересечься со
+ * старыми .intake-* из workflows.css, пока оба экрана живут рядом.
+ *
+ * Разметка страницы (собирает стойка):
+ *   .ik-search                     — одна строка поиска: телефон / госномер / VIN
+ *   .ik-client, .ik-car-chip       — клиент и его машины чипами
+ *   .ik-layout > .ik-main + .ik-aside
+ *                                  — ≥1340px две колонки, справа липкий RAVENOL; уже — одна
+ *   .ik-car                        — тёмная карточка машины (мотор, КПП, VIN, пробег)
+ *   .ik-section                    — белые секции («Что делаем», «Масло», «Фильтры»)
+ *   .ik-oil-foot                   — строка под маслами: литраж + бочка/канистра
+ *   .ik-filters                    — сетка карточек фильтров
+ *   .ik-gearbox                    — блок коробки
+ *   .ik-totals                     — полоса итога в конце формы (не липкая)
+ */
+
+:root {
+  --ik-lime-soft: #eef6dc;
+  --ik-picked: #f7fbef;
+  --ik-ok: #3f6d0e;
+  --ik-warn: #8a5a14;
+  --ik-line-soft: #e3e3da;
+  --ik-dot: #b9bdb3;
+  --ik-focus: #7fb81f;
+  /* Ошибка на тёмной полосе итога: --red (#c34236) на --ink не читается мелким шрифтом. */
+  --ik-error-on-dark: #ffb4a8;
+  /* Липкая шапка кабинета — 76px; карточка RAVENOL встаёт под неё. */
+  --ik-sticky-top: 92px;
+  /* Отступ снизу у липкой карточки подбора. Полоса итога больше не липкая —
+     запас под неё не нужен, остаётся только воздух. */
+  --ik-bar-space: 16px;
+}
+
+/* ---------- Общее ---------- */
+
+.ik-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+.ik-num { font-variant-numeric: tabular-nums; }
+.ik-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+/* Фокус с клавиатуры виден всегда: салатовая рамка на светлом, лаймовая на тёмном. */
+:is(.ik-search, .ik-client, .ik-car, .ik-section, .ik-jobs, .ik-litres, .ik-seg, .ik-oils, .ik-filter, .ik-rv, .ik-totals, .ik-gearbox) :is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--ik-focus);
+  outline-offset: 2px;
+}
+:is(.ik-car, .ik-totals) :is(button, a, input, summary):focus-visible,
+.ik-seg.is-dark > button:focus-visible { outline-color: var(--lime); }
+
+/* ---------- Раскладка ---------- */
+
+.ik-page { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.ik-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; min-width: 0; }
+.ik-main { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.ik-aside { min-width: 0; }
+
+/*
+ * Две колонки — от 1340px окна, а не от 1100: слева от стойки стоит меню
+ * кабинета (236px с 961px), и при 1100px на основную колонку оставалось
+ * ~450px — машина, масла и фильтры сжимались, а справа 330px справки.
+ * Прокрутка карточки RAVENOL не запирается (без overscroll-behavior:
+ * contain): докрутив её до конца, колесо дальше листает страницу.
+ */
+@media (min-width: 1340px) {
+  .ik-layout { grid-template-columns: minmax(0, 1fr) clamp(300px, 30vw, 440px); gap: 24px; }
+  /* Липнет сам элемент сетки: у липкого ребёнка внутри .ik-aside не было бы места двигаться. */
+  .ik-layout > .ik-aside,
+  .ik-layout > .ik-rv {
+    position: sticky;
+    top: var(--ik-sticky-top);
+    max-height: calc(100dvh - var(--ik-sticky-top) - var(--ik-bar-space));
+    overflow-y: auto;
+    border-radius: 22px;
+  }
+}
+
+/* ---------- Поиск, клиент, машины ---------- */
+
+.ik-search { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 8px 0 16px; border: 2px solid var(--ink); border-radius: 14px; background: var(--surface); color: var(--ink); min-width: 0; }
+.ik-search:focus-within { box-shadow: 0 0 0 4px rgba(127, 184, 31, .35); }
+.ik-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 12px 0; color: var(--ink); font-size: 17px; font-weight: 700; }
+/* Рамка уже подсвечена через focus-within — второй контур внутри поля лишний. */
+.ik-search input:focus-visible { outline: none; }
+.ik-search-meta { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+
+.ik-client { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-width: 0; }
+.ik-client-name { font-size: 15px; font-weight: 800; }
+.ik-client-meta { font-size: 13px; font-weight: 600; color: var(--muted); }
+.ik-car-chip { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 700; }
+.ik-car-chip[aria-pressed="true"] { border: 2px solid var(--ink); padding: 0 13px; background: var(--ink); color: var(--surface); font-weight: 800; }
+.ik-car-chip.is-add { border-style: dashed; border-color: var(--muted); background: transparent; color: var(--ink-2); }
+.ik-client-edit { margin-left: auto; min-height: 44px; padding: 0 8px; border: 0; background: transparent; color: var(--muted); font-size: 13px; font-weight: 700; text-decoration: underline; }
+
+/* ---------- Тёмная карточка машины ---------- */
+
+.ik-car { display: flex; flex-direction: column; gap: 16px; padding: 22px 24px; border-radius: 22px; background: var(--ink); color: var(--surface); min-width: 0; }
+.ik-car-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 16px; }
+.ik-car-name { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ik-car-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; color: var(--lime); }
+.ik-car-title { margin: 0; font-family: "Unbounded", "Manrope", sans-serif; font-weight: 600; font-size: clamp(22px, 3vw, 30px); letter-spacing: -.02em; line-height: 1.15; overflow-wrap: break-word; }
+/* Полное название модификации RAVENOL — мелко под «марка модель»: коды не рвут крупный заголовок. */
+.ik-car-type { font-size: 13px; font-weight: 600; line-height: 1.35; opacity: .78; overflow-wrap: break-word; }
+.ik-car-km { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.ik-car-km > span:first-child { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 254, 250, .6); }
+.ik-car-km-box { display: flex; align-items: baseline; gap: 6px; font-weight: 700; }
+.ik-car-km input { width: 150px; height: 48px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--surface); color: var(--ink); text-align: right; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ik-car-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+.ik-tag { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 999px; background: rgba(255, 254, 250, .1); overflow-wrap: anywhere; }
+.ik-tag.is-lime { background: rgba(184, 243, 74, .16); color: var(--lime); }
+.ik-car-more { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 13px; border: 1px solid rgba(255, 254, 250, .3); border-radius: 999px; background: transparent; color: var(--surface); font-size: 13px; font-weight: 700; }
+.ik-car-more[aria-expanded="true"] { background: rgba(255, 254, 250, .1); }
+.ik-car-details { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 12px; padding-top: 14px; border-top: 1px solid rgba(255, 254, 250, .12); }
+
+/* ---------- Секции ---------- */
+
+.ik-section { display: flex; flex-direction: column; gap: 14px; padding: 20px 24px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); color: var(--ink); min-width: 0; }
+.ik-section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.ik-section-head h2 { margin: 0; font-size: 18px; font-weight: 800; }
+.ik-section-head > span { font-size: 12px; font-weight: 700; color: var(--muted); }
+.ik-oil-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 18px; padding-top: 12px; border-top: 1px dashed var(--line); }
+
+/* ---------- «Что делаем» ---------- */
+
+.ik-jobs { display: flex; flex-wrap: wrap; gap: 8px; }
+.ik-job { position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink-2); font-size: 14px; font-weight: 700; transition: background-color .12s, border-color .12s; }
+/* Рамка толще на 1px — паддинг меньше на 1px, чтобы чип не прыгал при нажатии. */
+.ik-job[aria-pressed="true"] { padding: 0 14px; border: 2px solid var(--ink); background: var(--lime); color: var(--ink); font-weight: 800; }
+/* button.ik-job — специфичнее глобального button:disabled из redesign.css: иначе чип становился серым со вставной тенью, а не приглушённым в стиле экрана. */
+button.ik-job:disabled { border-color: var(--line); background: var(--paper); color: var(--ink-2); box-shadow: none; opacity: .5; cursor: not-allowed; }
+
+/* ---------- Литраж ---------- */
+
+.ik-litres { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; min-width: 0; }
+.ik-litres-field { display: flex; flex-direction: column; gap: 6px; }
+.ik-litres-box { display: inline-flex; align-items: center; gap: 8px; }
+.ik-litres-box input { width: 112px; height: 56px; padding: 0 8px; border: 2px solid var(--ink); border-radius: 14px; background: var(--surface); color: var(--ink); text-align: center; font-size: 24px; font-weight: 800; }
+.ik-litres-unit { font-size: 18px; font-weight: 800; }
+.ik-litres-presets { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.ik-preset { min-height: 44px; padding: 0 13px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); color: var(--ink); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.ik-preset[aria-pressed="true"] { border-color: var(--ink); background: var(--ik-lime-soft); font-weight: 800; }
+
+/* ---------- Переключатель (бочка/канистра, оплата) ---------- */
+
+.ik-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 13px; background: var(--paper); max-width: 100%; }
+.ik-seg > button { flex: 1 1 auto; min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-2); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.ik-seg > button[aria-checked="true"] { background: var(--ink); color: var(--surface); font-weight: 800; }
+.ik-seg > button:disabled { opacity: .45; cursor: not-allowed; }
+.ik-seg.is-dark { background: rgba(255, 254, 250, .08); }
+.ik-seg.is-dark > button { color: rgba(255, 254, 250, .8); }
+.ik-seg.is-dark > button[aria-checked="true"] { background: var(--surface); color: var(--ink); }
+
+/* ---------- Масло ---------- */
+
+.ik-oils { container: ik-oils / inline-size; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ik-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; padding: 10px 14px; border-radius: 14px; background: var(--ik-lime-soft); color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.45; }
+.ik-hint > svg { flex: none; }
+.ik-hint-text { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
+.ik-hint em { padding: 3px 9px; border-radius: 999px; background: var(--surface); color: var(--ik-ok); font-size: 12px; font-style: normal; font-weight: 800; white-space: nowrap; }
+
+.ik-oils-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.ik-search-field { flex: 1 1 240px; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 2px 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--muted); }
+.ik-search-field:focus-within { border-color: var(--ink); background: var(--surface); outline: 3px solid var(--ik-focus); outline-offset: 2px; }
+/* 16px — меньше iPhone приближает страницу при фокусе. */
+.ik-search-field input { flex: 1; min-width: 0; padding: 10px 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 16px; font-weight: 600; }
+.ik-search-field input:focus-visible { outline: none; }
+.ik-search-field input::-webkit-search-cancel-button { display: none; }
+.ik-search-clear { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); }
+.ik-oils-count { font-size: 12px; font-weight: 700; color: var(--muted); }
+
+.ik-oil-list { display: flex; flex-direction: column; gap: 6px; }
+.ik-oil {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto auto;
+  grid-template-areas: "dot main stock price";
+  align-items: center;
+  gap: 6px 14px;
+  width: 100%;
+  min-height: 56px;
+  padding: 11px 14px;
+  border: 1px solid var(--ik-line-soft);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+}
+.ik-oil[aria-checked="true"] { padding: 10px 13px; border: 2px solid var(--ink); background: var(--ik-picked); }
+.ik-oil-dot { grid-area: dot; width: 18px; height: 18px; border: 2px solid var(--ik-dot); border-radius: 50%; background: var(--surface); }
+.ik-oil[aria-checked="true"] .ik-oil-dot { border: 6px solid var(--ink); background: var(--lime); }
+.ik-oil-main { grid-area: main; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ik-oil-name { font-size: 15px; font-weight: 800; overflow-wrap: anywhere; }
+/* Несовпадение — янтарное, не красное: это подсказка, а не запрет. */
+.ik-oil-match { font-size: 12px; font-weight: 700; color: var(--muted); overflow-wrap: anywhere; }
+.ik-oil[data-tone="match"] .ik-oil-match { color: var(--ik-ok); }
+.ik-oil[data-tone="differs"] .ik-oil-match { color: var(--ik-warn); }
+.ik-oil-stock { grid-area: stock; font-size: 12px; font-weight: 700; color: var(--muted); text-align: right; }
+.ik-oil-price { grid-area: price; min-width: 84px; font-size: 15px; font-weight: 800; text-align: right; white-space: pre; }
+/* Заголовок группы в списке: «Из бочки — цена за литр», «Канистры — цена за канистру». */
+.ik-oil-section { margin: 8px 2px 0; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.ik-oil-section:first-child { margin-top: 0; }
+
+/* Канистры штуками под маслом: фасовка, на полке, счётчик; итог — литры и сумма. */
+.ik-canisters { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; padding: 12px 14px; border: 1px solid var(--ik-line-soft); border-radius: 14px; background: var(--surface); }
+.ik-canisters-title { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.ik-canister-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; }
+.ik-canister-name { font-size: 15px; font-weight: 800; }
+.ik-canister-stock { font-size: 12px; font-weight: 700; color: var(--muted); }
+.ik-canister-stepper { display: inline-flex; align-items: center; gap: 6px; }
+.ik-canister-stepper button { width: 40px; height: 40px; border: 1px solid var(--ik-line-soft); border-radius: 10px; background: var(--surface); color: var(--ink); font-size: 20px; font-weight: 800; line-height: 1; }
+.ik-canister-stepper button:disabled { opacity: 0.35; }
+.ik-canister-stepper button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.ik-canister-stepper strong { min-width: 22px; text-align: center; font-size: 16px; }
+.ik-canisters-total { margin: 2px 0 0; font-size: 13px; font-weight: 800; color: var(--ink); }
+.ik-canisters-total.is-short { color: var(--ik-warn); }
+
+@container ik-oils (max-width: 560px) {
+  .ik-oil { grid-template-columns: 20px minmax(0, 1fr) auto; grid-template-areas: "dot main main" ". stock price"; }
+  .ik-oil-dot { align-self: start; margin-top: 2px; }
+  .ik-oil-stock { text-align: left; }
+  .ik-oil-price { min-width: 0; }
+}
+
+.ik-more { align-self: flex-start; min-height: 44px; padding: 0 16px; border: 1px dashed var(--muted); border-radius: 12px; background: transparent; color: var(--ink); font-size: 13px; font-weight: 800; }
+.ik-empty { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; padding: 14px 16px; border-radius: 14px; background: var(--paper); color: var(--ink-2); font-size: 13px; font-weight: 600; line-height: 1.5; }
+.ik-link-button { min-height: 44px; padding: 0 6px; border: 0; background: transparent; color: var(--ink); font-size: 13px; font-weight: 800; text-decoration: underline; }
+
+/* ---------- Фото и карточки фильтров ---------- */
+
+.ik-photo { display: grid; place-items: center; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; background: #fff; color: var(--ik-dot); }
+/* Прозрачно до загрузки: ни битой иконки браузера, ни мелькания заглушки перед фото. */
+.ik-photo img { display: block; width: 100%; height: 100%; padding: 6px; object-fit: contain; opacity: 0; transition: opacity .16s ease-out; }
+.ik-photo.is-loaded img { opacity: 1; }
+.ik-photo.is-missing svg { animation: ik-fade-in .16s ease-out; }
+
+.ik-filters { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); gap: 12px; }
+.ik-filter { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ik-filter-toggle { display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 10px; border: 1px solid var(--ik-line-soft); border-radius: 16px; background: var(--paper); color: var(--ink); text-align: left; transition: background-color .12s, border-color .12s; }
+.ik-filter[data-selected="true"] .ik-filter-toggle { padding: 9px; border: 2px solid var(--ink); background: var(--ik-picked); }
+.ik-filter-photo { display: block; height: 132px; overflow: hidden; border-radius: 12px; background: #fff; }
+/* «Не меняем» гасим только фото: текст остаётся читаемым. */
+.ik-filter[data-selected="false"] .ik-filter-photo { opacity: .6; }
+/* В узкой карточке бейдж уходит под категорию, а не вылезает за край. */
+.ik-filter-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; min-width: 0; }
+.ik-filter-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px; background: var(--ik-line-soft); color: var(--ink-2); font-size: 12px; font-weight: 800; white-space: nowrap; }
+.ik-filter[data-selected="true"] .ik-filter-badge { background: var(--lime); color: var(--ink); }
+.ik-filter-code { font-size: 17px; font-weight: 800; overflow-wrap: anywhere; }
+.ik-filter-source { font-size: 12px; font-weight: 700; color: var(--ik-warn); }
+.ik-filter-source[data-exact="true"] { color: var(--ik-ok); }
+.ik-filter-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; font-size: 13px; font-weight: 700; }
+.ik-filter-meta > span:first-child { color: var(--muted); }
+.ik-filter-extra { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0 10px; padding: 0 4px; min-width: 0; }
+.ik-filter-alts { flex: 1 1 auto; min-width: 0; font-size: 13px; }
+.ik-filter-alts summary { display: flex; align-items: center; gap: 8px; min-height: 44px; list-style: none; color: var(--ink-2); font-weight: 800; cursor: pointer; }
+.ik-filter-alts summary::-webkit-details-marker { display: none; }
+.ik-filter-alts summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+.ik-filter-alts[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.ik-filter-alts ul { display: flex; flex-direction: column; gap: 4px; margin: 0 0 6px; padding: 0; list-style: none; }
+.ik-filter-alts li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; }
+.ik-filter-alts li > span { color: var(--muted); font-size: 12px; font-weight: 600; }
+/* Ссылка аналога — палец, а не курсор: в карточке шириной ~140px строчная ссылка высотой 18px ловилась через раз. */
+.ik-filter-alts a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; text-decoration: underline; overflow-wrap: anywhere; }
+.ik-filter-link { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; color: var(--ink-2); font-size: 13px; font-weight: 800; text-decoration: underline; }
+
+/* ---------- Коробка ---------- */
+
+.ik-gearbox { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+.ik-gearbox-photo { flex: none; width: 96px; height: 96px; overflow: hidden; border-radius: 12px; background: #fff; }
+.ik-gearbox-copy { display: flex; flex-direction: column; gap: 6px; flex: 1 1 220px; min-width: 0; }
+.ik-gearbox-copy h2, .ik-gearbox-copy h3 { margin: 0; font-size: 18px; font-weight: 800; }
+.ik-gearbox-copy p { margin: 0; color: var(--ink-2); font-size: 13px; font-weight: 700; line-height: 1.45; }
+
+/* ---------- Карточка RAVENOL ---------- */
+
+.ik-rv { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); color: var(--ink); }
+.ik-rv-head { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px 12px; background: #e9ecdf; }
+.ik-rv-head .ik-eyebrow { color: var(--ink-2); }
+.ik-rv-title { margin: 0; font-family: "Unbounded", "Manrope", sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; overflow-wrap: anywhere; }
+.ik-rv-model { color: var(--muted); font-size: 12px; font-weight: 700; }
+/* Высота задана сразу: картинка грузится по сети, и шапка не должна прыгать после загрузки. */
+.ik-rv-image { display: block; width: 100%; height: 150px; margin-top: 6px; object-fit: contain; }
+.ik-rv-body { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.ik-rv-unit { display: flex; flex-direction: column; gap: 8px; padding: 14px 18px; border-top: 1px solid var(--ik-line-soft); }
+.ik-rv-unit-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ik-rv-unit-head strong { font-size: 15px; font-weight: 800; }
+.ik-rv-unit-head code { color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 800; text-align: right; overflow-wrap: anywhere; }
+.ik-rv-caps, .ik-rv-fluids { display: flex; flex-wrap: wrap; gap: 6px; }
+.ik-cap { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border: 1px solid transparent; border-radius: 9px; background: var(--paper); color: var(--ink); font-size: 12px; font-weight: 600; }
+.ik-cap[data-main="true"] { background: var(--ik-lime-soft); }
+/* Объём, который можно подставить в литраж, — кнопка: крупная и с рамкой. */
+button.ik-cap { min-height: 44px; border-color: var(--line); }
+button.ik-cap[data-main="true"] { border-color: var(--ink); }
+.ik-visc { padding: 3px 8px; border-radius: 8px; background: var(--paper); font-size: 12px; font-weight: 800; }
+.ik-visc[data-primary="true"] { background: var(--lime); }
+.ik-rv-intervals { display: flex; flex-direction: column; gap: 3px; margin: 0; padding: 0; list-style: none; color: var(--ink-2); font-size: 12px; font-weight: 600; }
+.ik-rv-intervals b { color: var(--muted); font-weight: 700; }
+.ik-rv-products { margin: 0; color: var(--ink-2); font-size: 12px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+.ik-rv-empty { margin: 0; padding: 18px; color: var(--ink-2); font-size: 13px; font-weight: 600; line-height: 1.5; }
+.ik-rv-foot { padding: 12px 18px; border-top: 1px solid var(--ik-line-soft); color: var(--muted); font-size: 12px; font-weight: 600; line-height: 1.5; }
+.ik-rv-foot a { display: inline-flex; align-items: center; gap: 3px; color: var(--ink-2); text-decoration: underline; }
+
+.ik-skel { display: block; border-radius: 8px; background: linear-gradient(90deg, #ecebe3 25%, #f6f5ef 50%, #ecebe3 75%); background-size: 200% 100%; animation: ik-shimmer 1.2s ease-in-out infinite; }
+.ik-skel-title { width: 45%; height: 16px; }
+.ik-skel-row { display: flex; gap: 6px; }
+.ik-skel-chip { width: 88px; height: 26px; }
+.ik-skel-line { width: 90%; height: 12px; }
+.ik-skel-line.is-short { width: 60%; }
+
+/* ---------- Полоса итога ---------- */
+
+/* Липнет к низу формы; safe-area — чтобы кнопку не закрыла полоска «домой» на iPhone. */
+/* Полоса итога — обычный блок в конце формы: менеджер долистывает до неё,
+   когда всё выбрал. Липкая, она висела внизу экрана всю приёмку и закрывала
+   масла и фильтры при прокрутке. */
+.ik-totals { container: ik-totals / inline-size; position: static; margin-top: 16px; padding: 14px 18px calc(14px + env(safe-area-inset-bottom)); border-radius: 20px; background: var(--ink); color: var(--surface); }
+.ik-totals-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "summary summary" "pay pay" "sum submit";
+  align-items: center;
+  gap: 10px 16px;
+}
+.ik-totals-summary { grid-area: summary; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ik-totals-toggle { display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--surface); font-size: 13px; font-weight: 800; }
+.ik-totals-toggle svg { transition: transform .15s; }
+.ik-totals-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.ik-totals-lines { display: flex; flex-direction: column; gap: 3px; margin: 0; padding: 0; list-style: none; color: rgba(255, 254, 250, .75); font-size: 13px; font-weight: 600; line-height: 1.4; min-width: 0; }
+.ik-totals-lines li { overflow-wrap: anywhere; text-wrap: pretty; }
+/* На узком экране состав свёрнут в кнопку — полоса не должна съедать пол-экрана. */
+.ik-totals[data-lines="closed"] .ik-totals-toggle + .ik-totals-lines { display: none; }
+.ik-totals-pay { grid-area: pay; display: flex; width: 100%; }
+.ik-totals-sum { grid-area: sum; display: flex; flex-direction: column; align-items: flex-start; }
+.ik-totals-sum .ik-eyebrow { color: rgba(255, 254, 250, .6); }
+.ik-totals-sum strong { font-family: "Unbounded", "Manrope", sans-serif; font-size: 22px; font-weight: 600; white-space: nowrap; }
+.ik-totals-submit { grid-area: submit; display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-width: 0; }
+/*
+ * «Не хватает: …» и ошибка — не больше двух строк каждая: у нового клиента
+ * список из семи пунктов в узкой колонке вырастал в шесть строк, и полоса
+ * занимала пол-экрана телефона. Полный текст — в title и у диктора.
+ */
+.ik-totals-missing, .ik-totals-error { display: -webkit-box; margin: 0; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; font-size: 12px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.ik-totals-missing { color: var(--amber); }
+.ik-totals-error { color: var(--ik-error-on-dark); }
+.ik-submit { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 22px; border: 0; border-radius: 16px; background: var(--lime); color: var(--ink); font-size: 16px; font-weight: 800; }
+.ik-submit:disabled { background: rgba(255, 254, 250, .16); color: rgba(255, 254, 250, .6); cursor: not-allowed; }
+.ik-submit[aria-busy="true"]:disabled { background: var(--lime); color: var(--ink); opacity: .75; cursor: progress; }
+
+@container ik-totals (min-width: 620px) {
+  .ik-totals-inner { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "summary summary summary" "pay sum submit"; }
+  .ik-totals-toggle { display: none; }
+  .ik-totals[data-lines="closed"] .ik-totals-toggle + .ik-totals-lines,
+  .ik-totals-lines { display: flex; }
+  .ik-totals-pay { width: auto; justify-self: start; }
+  .ik-totals-sum { align-items: flex-end; }
+  .ik-totals-submit { max-width: 320px; }
+}
+@container ik-totals (min-width: 1000px) {
+  .ik-totals-inner { grid-template-columns: minmax(0, 1fr) auto auto auto; grid-template-areas: "summary pay sum submit"; gap: 12px 22px; }
+  .ik-totals-sum strong { font-size: 28px; }
+  .ik-submit { min-height: 58px; padding: 0 28px; font-size: 17px; }
+}
+
+/* ---------- Наведение, анимации, узкие экраны ---------- */
+
+@media (hover: hover) {
+  .ik-job:hover:not(:disabled), .ik-preset:hover, .ik-car-chip:hover { border-color: var(--ink); }
+  .ik-oil:hover:not([aria-checked="true"]) { border-color: var(--ik-dot); }
+  .ik-filter-toggle:hover { border-color: var(--ink-2); }
+  .ik-seg:not(.is-dark) > button:hover:not([aria-checked="true"]):not(:disabled) { background: var(--ik-line-soft); }
+  .ik-seg.is-dark > button:hover:not([aria-checked="true"]):not(:disabled) { background: rgba(255, 254, 250, .12); }
+  button.ik-cap:hover { background: var(--lime); }
+  .ik-submit:hover:not(:disabled) { background: #c8fb62; }
+}
+
+.ik-spin { animation: ik-spin .9s linear infinite; }
+@keyframes ik-spin { to { transform: rotate(360deg); } }
+@keyframes ik-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ik-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-photo img, .ik-job, .ik-filter-toggle, .ik-totals-toggle svg, .ik-filter-alts summary::after { transition: none; }
+  .ik-photo.is-missing svg, .ik-skel, .ik-spin { animation: none; }
+}
+
+@media (max-width: 760px) {
+  .ik-section { padding: 16px; border-radius: 18px; }
+  .ik-car { padding: 18px 16px; border-radius: 18px; }
+  .ik-car-km { align-items: flex-start; }
+  .ik-filters { grid-template-columns: repeat(auto-fill, minmax(min(100%, 132px), 1fr)); gap: 10px; }
+  .ik-filter-photo { height: 104px; }
+  .ik-search input { font-size: 16px; }
+  .ik-totals { padding-inline: 14px; border-radius: 16px 16px 0 0; }
+  .ik-seg > button { padding: 0 10px; }
+  .ik-client-edit { margin-left: 0; }
+}

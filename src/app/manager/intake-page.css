@@ -1,0 +1,243 @@
+/*
+ * Стойка менеджера — раскладка экрана приёмки (page.tsx). Компоненты и их
+ * вид — в src/app/intake.css; здесь только то, как стойка их расставляет:
+ * поиск и клиент на всю ширину, ниже машина и RAVENOL рядом, работы, масло,
+ * фильтры, оплата и липкая полоса итога.
+ *
+ * Сетка: на узком экране одна колонка — машина, карточка RAVENOL (свёрнута),
+ * остальное. От 1340px — две: слева машина и работы, справа липкий RAVENOL
+ * (порог учитывает меню кабинета слева — см. intake.css).
+ */
+
+/* Форма прячется атрибутом hidden на вкладках «Очередь» и «Клиенты» —
+   display:flex у .ik-page иначе перебил бы его. */
+.ik-page[hidden] { display: none !important; }
+.ik-page [id^="intake-"] { scroll-margin-top: 96px; }
+
+/* ---------- Шапка и плитки на вкладке приёмки ---------- */
+
+/* Одной тонкой строкой: поиск, машина и масло должны помещаться на первый экран. */
+.manager-theme .manager-intro.is-intake { margin-bottom: 12px; padding-bottom: 10px; }
+.manager-theme .manager-intro.is-intake .eyebrow,
+.manager-theme .manager-intro.is-intake p { display: none; }
+.manager-theme .manager-intro.is-intake h1 { margin: 0; font-size: clamp(20px, 2vw, 26px); letter-spacing: -.02em; }
+.manager-theme .workflow-metrics-v2.is-compact { gap: 8px; margin-bottom: 12px; }
+.manager-theme .workflow-metrics-v2.is-compact .workflow-metric { min-height: 0; padding: 9px 12px; gap: 10px; border-radius: 12px; }
+.manager-theme .workflow-metrics-v2.is-compact .workflow-metric-icon { width: 30px; height: 30px; margin: 0; border-radius: 9px; }
+.manager-theme .workflow-metrics-v2.is-compact .workflow-metric-icon svg { width: 16px; height: 16px; }
+.manager-theme .workflow-metrics-v2.is-compact .workflow-metric small { min-height: 0; margin: 0 0 2px; font-size: 11px; }
+.manager-theme .workflow-metrics-v2.is-compact .workflow-metric strong { font-size: 18px; }
+.manager-theme .workflow-metrics-v2.is-compact .workflow-metric em { display: none; }
+.manager-theme .manager-intro.is-intake ~ .workflow-view-switch { margin-bottom: 14px; }
+
+/* ---------- Поиск и клиент ---------- */
+
+.ik-head { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ik-search > svg { flex: none; color: var(--ink); }
+.ik-search-go { display: inline-flex; flex: none; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--ink); color: var(--surface); font-size: 14px; font-weight: 800; }
+/* button.… — специфичнее глобального button:disabled: иначе «Найти» на время подбора становилась светло-серой и сливалась со строкой. */
+button.ik-search-go:disabled { background: var(--ink); color: var(--surface); box-shadow: none; opacity: .6; cursor: progress; }
+.ik-search-note { margin: 0; color: var(--ink-2); font-size: 13px; font-weight: 600; line-height: 1.45; }
+.ik-client-sep { width: 1px; height: 22px; background: var(--line); }
+/* Машина клиента и рядом «↻» — повтор прошлого заказа в один тап. */
+.ik-car-chip-group { display: inline-flex; align-items: stretch; gap: 4px; }
+.ik-car-repeat { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; border: 1px dashed var(--muted); border-radius: 11px; background: transparent; color: var(--ink); }
+@media (hover: hover) {
+  .ik-car-repeat:hover { border-style: solid; border-color: var(--ink); background: var(--ik-lime-soft); }
+}
+.ik-client-tag { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: var(--ik-lime-soft); font-size: 12px; font-weight: 800; }
+/* Новый клиент: телефон и ФИО прямо в строке клиента — без них заказ не оформить. */
+.ik-client.is-new { align-items: flex-end; }
+.ik-client-field { display: flex; flex: 1 1 200px; flex-direction: column; gap: 4px; min-width: 0; color: var(--muted); font-size: 11px; font-weight: 800; }
+.ik-client-field input { min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); color: var(--ink); font-size: 16px; font-weight: 700; }
+.ik-client-field input:focus { border-color: var(--ink); outline: 3px solid var(--ik-focus); outline-offset: 1px; }
+.registration-fields .ik-client-field { flex: none; }
+.registration-fields .ik-client-field input { min-height: 0; padding: 12px 13px; font-size: 14px; font-weight: 600; }
+
+/* ---------- Сетка экрана ---------- */
+
+.ik-layout { grid-template-areas: "top" "aside" "main"; }
+.ik-layout > .ik-top { grid-area: top; }
+.ik-layout > .ik-aside { grid-area: aside; }
+.ik-layout > .ik-main { grid-area: main; }
+.ik-top { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+@media (min-width: 1340px) {
+  /* RAVENOL справа на всю высоту: липнет, пока менеджер листает масла и фильтры. */
+  .ik-layout { grid-template-areas: "top aside" "main aside"; grid-template-rows: auto 1fr; }
+}
+
+/* ---------- Карточка машины ---------- */
+
+.ik-car-km-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+/* «Проезжает в день» — рядом с пробегом, поле уже: в нём 2–3 цифры. */
+.ik-car-km.is-daily input { width: 96px; }
+.ik-car-km-apply { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 1px solid rgba(255, 254, 250, .3); border-radius: 999px; background: transparent; color: var(--surface); font-size: 12px; font-weight: 700; }
+.ik-car-km-apply[aria-pressed="true"] { border-color: var(--lime); color: var(--lime); }
+.ik-car-more.is-go { border-color: var(--lime); background: var(--lime); color: var(--ink); font-weight: 800; }
+.ik-car-more:disabled { opacity: .55; cursor: not-allowed; }
+.ik-car .ik-tag svg { flex: none; }
+
+/*
+ * Картинка машины справа, как на podbor.ravenol.ru, и под ней главная кнопка
+ * выбора машины. Сетка считается от ширины самой карточки (container query):
+ * карточка бывает и во всю ширину, и в левой колонке рядом с RAVENOL, и на
+ * телефоне. Шапка (название + пробег) раскрыта в ячейки сетки — display:
+ * contents, — чтобы на узком экране пробег ушёл под картинку, а не сжался.
+ */
+.ik-car.has-picture { container-type: inline-size; container-name: ik-car; }
+.ik-car-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  grid-template-areas:
+    "name   pic"
+    "km     km"
+    "podbor podbor"
+    "tags   tags";
+  gap: 14px 16px;
+  align-items: start;
+  min-width: 0;
+}
+.ik-car-grid > .ik-car-head { display: contents; }
+.ik-car-grid .ik-car-name { grid-area: name; align-self: center; }
+.ik-car-grid .ik-car-km-wrap { grid-area: km; flex-direction: row; flex-wrap: wrap; align-items: flex-end; }
+.ik-car-grid .ik-car-km { align-items: flex-start; }
+.ik-car-picture { grid-area: pic; min-width: 0; }
+.ik-car-podbor { grid-area: podbor; }
+.ik-car-grid > .ik-car-tags { grid-area: tags; }
+@container ik-car (min-width: 560px) {
+  .ik-car-grid {
+    grid-template-columns: minmax(0, 1fr) clamp(200px, 38%, 300px);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "name pic"
+      "km   pic"
+      "tags podbor";
+    column-gap: 22px;
+  }
+}
+
+.ik-car-picked { display: inline-flex; align-items: center; gap: 6px; color: var(--lime); font-size: 12px; font-weight: 700; line-height: 1.35; }
+.ik-car-picked svg { flex: none; }
+/* Год вне выпуска модификации: янтарный на тёмной карточке — предупреждение, не ошибка. */
+.ik-car-picked.is-warn { align-items: flex-start; color: #ffd27a; font-weight: 600; }
+.ik-car-picked.is-warn svg { margin-top: 1px; }
+/* Крупная, лаймовая — главное действие карточки; 52px под палец. */
+.ik-car-podbor { display: inline-flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 52px; padding: 8px 14px; border: 0; border-radius: 14px; background: var(--lime); color: var(--ink); font-size: 14px; font-weight: 800; line-height: 1.2; text-align: center; }
+.ik-car-podbor svg { flex: none; }
+button.ik-car-podbor:focus-visible { outline: 3px solid var(--surface); outline-offset: 2px; }
+
+/* Чип машины клиента с миниатюрой: картинка слева, текст — как был. */
+.ik-car-chip.has-pic { display: inline-flex; align-items: center; gap: 8px; padding-left: 6px; }
+.ik-car-chip.has-pic[aria-pressed="true"] { padding-left: 5px; }
+
+.ik-newcar .registration-fields, .ik-car-extra .registration-fields { margin-top: 0; }
+.ik-newcar .manager-passport-upload { margin: 0; }
+.ik-newcar .field-hint { margin-top: 0; }
+
+/* «Ещё» — светлая панель под карточкой: на тёмном фоне формы читались бы хуже. */
+.ik-car-extra { display: flex; flex-direction: column; gap: 16px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); min-width: 0; }
+.ik-extra-group { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ik-extra-group > h3 { margin: 0; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.ik-extra-group .ravenol-picker, .ik-extra-group .manager-workshop-row, .ik-extra-group .manager-passport-upload { margin-top: 0; }
+.ik-extra-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+/* Кнопки действий по клиенту и машине — 44px, как везде: понижение до 40px было лишним. */
+.ik-extra-actions .link-reissue { min-height: 44px; }
+.ik-extra-actions .field-hint { flex-basis: 100%; margin: 0; }
+
+/* ---------- Карточка RAVENOL справа ---------- */
+
+.ik-aside { display: flex; flex-direction: column; gap: 10px; }
+.ik-aside-toggle { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 16px; background: #e9ecdf; color: var(--ink); text-align: left; }
+.ik-aside-toggle strong { flex: 1; min-width: 0; font-size: 14px; font-weight: 800; overflow-wrap: anywhere; }
+.ik-aside-toggle > svg { flex: none; transition: transform .15s; }
+.ik-aside-toggle[aria-expanded="true"] > svg { transform: rotate(180deg); }
+.ik-aside-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ik-aside[data-open="false"] .ik-aside-body { display: none; }
+@media (min-width: 1340px) {
+  .ik-aside-toggle { display: none; }
+  .ik-aside[data-open="false"] .ik-aside-body { display: flex; }
+}
+
+/* ---------- Работы, масло, коробка ---------- */
+
+.ik-note { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: var(--ink-2); font-size: 12px; font-weight: 600; line-height: 1.45; }
+.ik-note > svg { flex: none; margin-top: 2px; }
+.ik-section > .field-hint { margin-top: 0; }
+.ik-section .ev-service-panel { margin: 0; }
+.ik-extras { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ik-extra { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid var(--ik-line-soft); border-radius: 14px; background: var(--ik-picked); min-width: 0; }
+.ik-extra-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }
+.ik-extra-head strong { font-size: 14px; font-weight: 800; }
+.ik-extra .extra-service-price { min-height: 44px; margin: 0; }
+.ik-extra .extra-service-part { padding: 0; }
+.ik-gearbox-variants { display: flex; flex-wrap: wrap; gap: 6px; }
+.ik-gearbox-variants .ik-preset { white-space: normal; text-align: left; }
+
+/* ---------- Фильтры ---------- */
+
+.ik-filter-cell { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ik-filter-cell > small { padding: 0 4px; font-size: 12px; line-height: 1.4; }
+.ik-evidence { padding: 0 4px; font-size: 12px; }
+.ik-evidence summary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ik-ok); font-weight: 800; cursor: pointer; }
+.ik-evidence dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 8px; margin: 4px 0 0; }
+.ik-evidence dt { color: var(--muted); font-weight: 700; }
+.ik-evidence dd { margin: 0; overflow-wrap: anywhere; }
+.ik-section .filter-by-number { margin-top: 0; }
+/* Старые поля внутри нового экрана — под палец: номер со снятого фильтра и литры жидкости под услугу были 30–34px. */
+.ik-page .filter-by-number input, .ik-page .extra-service-fluid input { min-height: 44px; }
+
+/* ---------- «Подробнее о подборе» и оплата ---------- */
+
+.ik-details { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); min-width: 0; }
+.ik-details > summary { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 20px; font-size: 14px; font-weight: 800; list-style: none; cursor: pointer; }
+.ik-details > summary::-webkit-details-marker { display: none; }
+.ik-details > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-left: auto; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+.ik-details[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.ik-details-body { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 0 20px 20px; }
+.ik-details-body .oil-evidence, .ik-details-body .high-mileage-card, .ik-details-body .china-engine-pick { margin: 0; }
+
+.ik-pay { gap: 12px; }
+.ik-pay-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 16px; }
+.ik-pay-amount { display: flex; flex-direction: column; gap: 6px; }
+.ik-pay-amount input { width: 190px; max-width: 100%; height: 52px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 14px; background: var(--surface); color: var(--ink); font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ik-pay-row .field-hint { flex: 1 1 260px; margin: 0; }
+.ik-pay-more > summary { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink-2); font-size: 13px; font-weight: 800; list-style: none; cursor: pointer; }
+.ik-pay-more > summary::-webkit-details-marker { display: none; }
+.ik-pay-more > summary::after { content: ""; flex: none; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+.ik-pay-more[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.ik-pay .manager-volume-override, .ik-pay .intake-blockers, .ik-pay .warning-box, .ik-pay .error-box { margin: 0; }
+
+@media (hover: hover) {
+  .ik-search-go:hover:not(:disabled) { background: var(--ink-2); }
+  .ik-aside-toggle:hover { border-color: var(--ink-2); }
+  .ik-car-podbor:hover { filter: brightness(1.05); box-shadow: 0 6px 18px rgba(184, 243, 74, .28); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-aside-toggle > svg, .ik-details > summary::after { transition: none; }
+}
+@media (max-width: 760px) {
+  .ik-car-km-wrap { align-items: flex-start; }
+  .ik-car-extra { padding: 16px; border-radius: 18px; }
+  .ik-details > summary { padding: 0 16px; }
+  .ik-details-body { padding: 0 16px 16px; }
+  .manager-theme .workflow-metrics-v2.is-compact .workflow-metric-icon { display: none; }
+  .ik-search { flex-wrap: wrap; padding: 6px 8px 6px 14px; }
+  .ik-search input { flex-basis: 60%; }
+  /* Меньше 16px — и Safari на iPhone приближает страницу на фокусе, а липкая
+     полоса и карточки уезжают за край. Специфичность — выше правила 14px выше. */
+  .ik-page .registration-fields .ik-client-field input,
+  .ik-page .filter-by-number input,
+  .ik-page .extra-service-fluid input,
+  .ik-page .extra-service-part select { font-size: 16px; }
+}
+
+/* «СТО — масло без цены» над полосой итога: отметка, СТО и обкаточное в одну строку. */
+.ik-sto-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 16px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.ik-sto-toggle { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; cursor: pointer; }
+.ik-sto-toggle input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--ink); flex: none; }
+.ik-sto-toggle span { display: flex; flex-direction: column; gap: 2px; }
+.ik-sto-toggle strong { font-size: 15px; }
+.ik-sto-toggle small { color: var(--muted); font-size: 12px; font-weight: 600; }
+.ik-sto-select { display: flex; flex-direction: column; gap: 4px; min-width: 200px; }
+.ik-sto-select select { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font: inherit; font-weight: 700; }
+@media (max-width: 760px) { .ik-sto-select { flex: 1 1 100%; } .ik-sto-select select { font-size: 16px; } }

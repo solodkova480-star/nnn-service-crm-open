@@ -1,0 +1,111 @@
+/*
+ * Сервисная карточка клиента — экран, который человек открывает с телефона
+ * сразу после визита: что залили, кто менял, когда следующая замена.
+ *
+ * Стили вынесены в отдельный файл, а не в globals/redesign, потому что те
+ * описывают рабочие экраны сервиса: приёмку, механика, владельца. Правка
+ * ширины карточки клиента не должна двигать таблицу заказов у менеджера.
+ *
+ * Всё считается от 360 px. Две колонки оставлены только там, где два числа
+ * реально помещаются (следующая замена), остальное — одна колонка и перенос
+ * по словам: номера деталей длинные и без разрешённого переноса вылезали за
+ * край экрана горизонтальной прокруткой.
+ */
+
+/* Селектор с двумя классами специально: у `.app-shell` ширина переопределяется
+   в медиазапросах globals.css, и одного класса не хватило бы, чтобы карточка
+   осталась узкой на широком экране. */
+.app-shell.sc-screen { width: min(680px, 92vw); display: flex; flex-direction: column; gap: 14px; }
+.sc-screen > * { min-width: 0; }
+
+.sc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+/* 44 px — нижняя граница для пальца, меньше промахиваются мимо. */
+.sc-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 13px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 700; }
+.sc-state { display: inline-flex; align-items: center; gap: 6px; padding: 10px 13px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--success-soft); color: #146c4e; }
+.sc-state.due { background: #fdeee9; color: #a8371b; }
+
+/* Шапка держится короткой намеренно: вместе с блоком «следующая замена» она
+   должна помещаться в первый экран телефона без прокрутки. */
+.sc-hero { position: relative; overflow: hidden; border-radius: 20px; padding: 18px; color: #fff; background: linear-gradient(155deg, #26374d 0%, #16202c 64%); }
+.sc-hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sc-hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(15 22 31 / 62%) 0%, rgb(15 22 31 / 93%) 76%); }
+.sc-hero > .sc-hero-body { position: relative; z-index: 1; }
+.sc-brand { display: block; font-size: 10px; letter-spacing: .18em; font-weight: 800; color: #ff9a7c; text-transform: uppercase; }
+.sc-hero h1 { margin: 8px 0 0; font-size: clamp(24px, 6.8vw, 32px); line-height: 1.12; letter-spacing: -.04em; font-weight: 800; }
+.sc-ident { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; color: #c3cdda; }
+.sc-plate { padding: 5px 10px; border-radius: 8px; background: #fff; color: #17212d; font-weight: 800; letter-spacing: .04em; }
+.sc-thanks { margin: 12px 0 0; font-size: 13px; line-height: 1.55; color: #dde4ec; }
+.sc-odo { margin-top: 12px; display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 13px; background: rgb(255 255 255 / 8%); border: 1px solid rgb(255 255 255 / 13%); }
+.sc-odo svg { color: #ff9a7c; flex-shrink: 0; }
+.sc-odo span { display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #aab6c4; }
+.sc-odo strong { display: block; margin-top: 2px; font-size: 16px; font-weight: 800; }
+
+/* Главные цифры карточки: двигатель и коробка живут по разным интервалам,
+   поэтому и сроки показываем раздельно — одна общая строка «следующая замена»
+   вводила в заблуждение после замены масла в коробке. */
+.sc-next { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sc-next > * { min-width: 0; }
+.sc-tile { border: 1px solid var(--line); border-top: 3px solid var(--success); border-radius: 16px; background: var(--surface); padding: 14px 13px; }
+.sc-tile.due { border-top-color: var(--accent); }
+.sc-tile.idle { border-top-color: var(--line); }
+.sc-tile-label { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.sc-tile-label svg { flex-shrink: 0; }
+.sc-tile-value { margin: 9px 0 0; font-size: clamp(21px, 6.2vw, 27px); font-weight: 800; letter-spacing: -.04em; line-height: 1.05; color: var(--ink); overflow-wrap: anywhere; }
+.sc-tile.due .sc-tile-value { color: var(--accent-strong); }
+.sc-tile.idle .sc-tile-value { font-size: 17px; color: var(--muted); }
+.sc-tile small { display: block; margin-top: 5px; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
+
+.sc-card { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); padding: 16px; }
+.sc-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.sc-card-head .eyebrow { display: block; }
+.sc-card-head h2 { margin: 5px 0 0; font-size: 17px; font-weight: 800; letter-spacing: -.025em; line-height: 1.3; }
+.sc-card-head > svg { color: var(--muted); flex-shrink: 0; }
+
+/* Разделитель у каждой строки, а не «кроме первой»: строки перемежаются с
+   заголовком и датой визита, и правила вида :first-of-type здесь попадали не
+   в ту строку. */
+.sc-line { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 11px; padding: 12px 0; border-top: 1px solid var(--line); }
+.sc-ic { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-strong); }
+.sc-line strong { display: block; font-size: 14px; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.sc-line small { display: block; margin-top: 3px; font-size: 12px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+
+.sc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.sc-chip { display: inline-flex; gap: 5px; padding: 6px 9px; border-radius: 9px; background: #f2f5f8; border: 1px solid var(--line); font-size: 11px; font-weight: 700; color: #46525f; overflow-wrap: anywhere; }
+.sc-chip b { font-weight: 800; color: var(--ink); }
+
+.sc-visit-date { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+.sc-visit-date strong { font-size: 18px; font-weight: 800; letter-spacing: -.03em; }
+.sc-visit-date span { font-size: 12px; color: var(--muted); }
+
+.sc-row { display: flex; align-items: center; gap: 11px; min-height: 44px; padding: 11px 0; border-top: 1px solid var(--line); color: inherit; }
+.sc-row > div { flex: 1; min-width: 0; }
+.sc-row strong { display: block; font-size: 13.5px; }
+.sc-row small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; }
+.sc-row > svg { color: var(--muted); flex-shrink: 0; }
+a.sc-row:hover strong { color: var(--accent-strong); }
+.sc-empty { margin: 0; padding: 14px; border-radius: 13px; background: #f5f7f9; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.sc-card .token-entry { margin-top: 12px; }
+
+/* Те же плитки живут в карточке машины в гараже — там над ними идёт пробег строкой. */
+.sc-garage-odo { display: flex; align-items: center; gap: 7px; margin: 0 0 12px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.sc-garage-odo svg { color: var(--accent-strong); flex-shrink: 0; }
+
+.sc-qr img { width: min(210px, 62vw); height: auto; margin: 12px auto 0; display: block; border-radius: 12px; }
+
+@media (max-width: 400px) {
+  /* Плитки остаются в две колонки даже на 360 px: если положить их друг под
+     друга, срок по коробке уезжает за первый экран, а владелец просил видеть
+     оба срока сразу. Ужимаем отступы, а не количество колонок. */
+  .sc-tile { padding: 12px 10px; }
+  .sc-tile-label { font-size: 10px; letter-spacing: .04em; }
+  .sc-hero { padding: 16px 14px; }
+}
+
+/* Оценка работы по ссылке из WhatsApp: пять звёзд, одна строка комментария. */
+.rating-stars { display: flex; justify-content: center; gap: 6px; margin: 6px 0 2px; }
+.rating-stars button { background: none; border: 0; padding: 4px; cursor: pointer; color: #c9d3de; transition: transform 120ms ease, color 120ms ease; border-radius: 10px; }
+.rating-stars button:hover, .rating-stars button:focus-visible { transform: scale(1.12); outline: none; }
+.rating-stars button.is-on, .rating-stars svg.is-on { color: #f2a51a; fill: #f2a51a; }
+.rating-stars.is-static { color: #c9d3de; }
+.rating-hint { text-align: center; min-height: 1.4em; }
+.client-auth-form textarea { width: 100%; box-sizing: border-box; border: 1px solid #d5dde6; border-radius: 12px; padding: 10px 12px; font: inherit; resize: vertical; }

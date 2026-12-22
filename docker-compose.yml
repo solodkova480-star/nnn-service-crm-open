@@ -1,0 +1,191 @@
+# Боевой стенд NNN SERVICE на своём сервере.
+#
+# Четыре части: сама CRM, база рядом с ней, Redis для кэша подбора и Caddy
+# впереди — он получает сертификат Let's Encrypt сам и раздаёт HTTPS.
+#
+# Главное отличие от serverless: база стоит на той же машине и соединение к ней
+# идёт по внутренней сети докера. Ни пулера, ни сокетов через полмира, ни
+# «сервер не отвечает» на ровном месте. Запрос доходит за доли миллисекунды.
+#
+# Память расписана по частям намеренно. На машине с четырьмя гигабайтами ядро
+# при нехватке памяти само выбирает, кого убить, и выбирает по размеру — то
+# есть Postgres, самого тяжёлого и самого нужного. С лимитами выбор делаем мы:
+# упрётся в свой предел тот, кто его превысил, а база останется жить.
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-nnn_service}
+      POSTGRES_USER: ${POSTGRES_USER:-nnn}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?задайте POSTGRES_PASSWORD в .env}
+      # Русские имена клиентов и марок сортируются правильно.
+      LANG: ru_RU.UTF-8
+    command:
+      - postgres
+      # Лимиты запросов на уровне сервера: зависший запрос не держит остальных.
+      - -c
+      - statement_timeout=15s
+      - -c
+      - lock_timeout=3s
+      - -c
+      - idle_in_transaction_session_timeout=15s
+      # Сто соединений на машине с четырьмя гигабайтами — это полтора
+      # гигабайта только на их обслуживание. Приложение держит десять, ещё
+      # десяток уходит на обслуживание и дампы: пятидесяти хватает с запасом.
+      - -c
+      - max_connections=50
+      # Память под кэш страниц базы. Четверть оперативной — обычное правило;
+      # у нас данных на сотню мегабайт, так что база целиком оседает здесь и
+      # запросы почти не трогают диск.
+      - -c
+      - shared_buffers=512MB
+      # Сколько памяти, по мнению базы, отдано под кэш вообще (свой плюс
+      # системный). От этой цифры зависит выбор плана: с заниженной база зря
+      # выбирает перебор таблицы вместо индекса.
+      - -c
+      - effective_cache_size=1536MB
+      # Сортировки и соединения. Умножается на число одновременных запросов,
+      # поэтому больше ставить нельзя.
+      - -c
+      - work_mem=8MB
+      - -c
+      - maintenance_work_mem=128MB
+      # Диск — NVMe, случайное чтение почти бесплатно.
+      - -c
+      - random_page_cost=1.1
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      # Схема и справочники накатываются при первом запуске пустой базы.
+      - ./supabase/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nnn} -d ${POSTGRES_DB:-nnn_service}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    # Предел с запасом над shared_buffers и соединениями. База не должна
+    # упираться в него никогда — лимит стоит, чтобы ядро не выбрало её
+    # жертвой, когда память кончится у кого-то другого.
+    mem_limit: 1200m
+
+  # Кэш подбора: ответы каталогов по VIN, списки модификаций RAVENOL и их
+  # рекомендации. Первый подбор машины идёт во внешние каталоги десять-
+  # двадцать секунд, все следующие — отсюда, мгновенно. Снимок на диск раз в
+  # пять минут: после перезапуска сервера память не пустая.
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command:
+      - redis-server
+      - --maxmemory
+      - 128mb
+      - --maxmemory-policy
+      - allkeys-lru
+      - --save
+      - "300 1"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    # Кэш сам ограничен 128 МБ, остальное — на снимок на диск и служебное.
+    mem_limit: 256m
+
+  app:
+    # Готовый образ, если он собран заранее (переменная APP_IMAGE в .env), и
+    # локальная сборка, если нет. На своём сервере обычно собираем на месте —
+    # скрипт deploy.sh делает это, освободив память.
+    image: ${APP_IMAGE:-nnn-service-crm:local}
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      # Соединение по внутренней сети докера — база видна как хост "db".
+      SUPABASE_DB_URL: postgres://${POSTGRES_USER:-nnn}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-nnn_service}
+      # На постоянном сервере пул живёт вместе с процессом: держим несколько
+      # соединений, чтобы параллельные экраны не ждали друг друга в очереди.
+      POSTGRES_POOL_MAX: ${POSTGRES_POOL_MAX:-10}
+      # Кэш по внутренней сети докера. Если Redis недоступен, сервис работает
+      # без него — просто подбор снова идёт в каталоги.
+      REDIS_URL: redis://redis:6379
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:?задайте адрес сервиса}
+      # Домен для ссылок, которые уходят клиенту в WhatsApp, вместе с постоянным
+      # токеном машины. Берём его из того же DOMAIN, по которому Caddy выдаёт
+      # сертификат: два отдельных адреса рано или поздно разъезжаются, и тогда
+      # клиент получает мёртвую ссылку с живым токеном.
+      APP_PUBLIC_ORIGIN: https://${DOMAIN:?задайте домен, например crm.example.com}
+      STAFF_SESSION_SECRET: ${STAFF_SESSION_SECRET:?задайте STAFF_SESSION_SECRET}
+      MANAGER_ACCESS_PIN: ${MANAGER_ACCESS_PIN:?задайте MANAGER_ACCESS_PIN}
+      OWNER_ACCESS_PIN: ${OWNER_ACCESS_PIN:?задайте OWNER_ACCESS_PIN}
+      MOBILE_TOKEN_SECRET: ${MOBILE_TOKEN_SECRET:-}
+      CRON_SECRET: ${CRON_SECRET:?задайте CRON_SECRET}
+      WAPPI_API_TOKEN: ${WAPPI_API_TOKEN:-}
+      WAPPI_PROFILE_ID: ${WAPPI_PROFILE_ID:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      PAYMENT_RECIPIENT: ${PAYMENT_RECIPIENT:-}
+      PAYMENT_RECIPIENT_MASK: ${PAYMENT_RECIPIENT_MASK:-}
+    expose:
+      - "3000"
+    # Caddy не должен пускать посетителей на приложение, которое ещё
+    # поднимается или уже умерло. Маршрут проверяет и базу: контейнер, который
+    # отвечает страницами, но не видит базу, «живым» считать нельзя.
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    # Рабочему серверу Next.js хватает четырёхсот мегабайт; полтора гигабайта
+    # оставлены на распознавание техпаспортов — разбор PDF и картинки держатся
+    # в памяти целиком.
+    mem_limit: 1536m
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      DOMAIN: ${DOMAIN:?задайте домен, например crm.example.com}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    mem_limit: 128m
+
+  # Напоминания о замене масла. На serverless планировщик ходил раз в сутки —
+  # это был потолок тарифа; здесь он работает каждые пятнадцать минут, и
+  # очередь сообщений не копится до следующей ночи.
+  cron:
+    image: alpine:3.20
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      CRON_SECRET: ${CRON_SECRET:?задайте CRON_SECRET}
+    command: >
+      sh -c "apk add --no-cache curl >/dev/null &&
+      while true; do
+        sleep 900;
+        curl -s -o /dev/null -H \"Authorization: Bearer $$CRON_SECRET\" http://app:3000/api/reminders/process || true;
+      done"
+    mem_limit: 64m
+
+volumes:
+  db-data:
+  redis-data:
+  caddy-data:
+  caddy-config:

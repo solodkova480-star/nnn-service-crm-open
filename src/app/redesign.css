@@ -1,0 +1,1019 @@
+/* NNN Service — presentation layer. Original workflows and styles remain intact. */
+:root {
+  color-scheme: light;
+  --ink: #17212d;
+  --ink-2: #2a3647;
+  --paper: #f5f6f8;
+  --surface: #ffffff;
+  --line: #e0e5eb;
+  --muted: #657181;
+  --accent: #e8552e;
+  --accent-strong: #c74220;
+  --accent-soft: #fff1eb;
+  --lime: #e8552e;
+  --amber: #f5b64b;
+  --blue: #c1ddf5;
+  --red: #b92d35;
+  --success: #167454;
+  --success-soft: #eaf7f0;
+  --shadow: 0 12px 32px rgb(23 33 45 / 5%);
+  --radius: 18px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: "Manrope", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; font-size: 14px; line-height: 1.5; }
+button, input, select, textarea { font: inherit; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button, a { touch-action: manipulation; }
+button { color: var(--ink); transition: background .16s ease, border-color .16s ease, box-shadow .16s ease, color .16s ease; }
+button > svg, a > svg { flex-shrink: 0; }
+::selection { color: var(--ink); background: #ffd5c6; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+input, select, textarea { color: var(--ink); }
+input::placeholder, textarea::placeholder { color: #7b8593; opacity: 1; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent-strong); }
+input[type="checkbox"] { flex: 0 0 18px; width: 18px; height: 18px; min-height: 18px; padding: 0; }
+img { max-width: 100%; }
+.app-shell { padding-top: 34px; padding-bottom: 64px; }
+.app-shell > *, .panel > *, .manager-step-title > div, .manager-fluid-row > div, .field-grid > *, .registration-fields > * { min-width: 0; }
+.stack { gap: 20px; }
+.page-intro { align-items: center; gap: 20px; margin-bottom: 26px; }
+.page-intro h1, .page-intro.compact h1, .lookup-hero h1, .registration-hero h1 {
+  font-family: inherit;
+  font-size: clamp(27px, 2.65vw, 38px);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: 1.2;
+  margin: 7px 0 10px;
+}
+.page-intro p { font-size: 13px; line-height: 1.6; }
+.eyebrow, .source-kicker { font-size: 10px; letter-spacing: .11em; font-weight: 800; }
+.source-kicker { color: var(--accent-strong); }
+.subtle, .muted { color: var(--muted); }
+.panel, .dark-card { border-radius: var(--radius); padding: 24px; box-shadow: 0 3px 12px rgb(23 33 45 / 2%); }
+.panel { border-color: var(--line); }
+.panel-heading { align-items: center; gap: 14px; margin-bottom: 16px; }
+.panel-heading h2 { font-size: 19px; line-height: 1.35; letter-spacing: -.025em; font-weight: 800; }
+.panel-heading > svg { color: var(--muted); }
+.dark-card { background: #1d2938; border: 1px solid #2a384a; }
+.dark-card .eyebrow, .muted-light { color: #b7c1cd; }
+.dark-card .subtle { color: #c4cdd7; }
+.dark-card .primary-button { background: var(--accent-strong); color: #fff; }
+.dark-card .secondary-button, .dark-card .ghost-button, .dark-card .link-reissue, .dark-card .refresh-button {
+  color: #fff; background: #354356; border-color: #657084;
+}
+.dark-card .secondary-button:hover, .dark-card .ghost-button:hover, .dark-card .link-reissue:hover { background: #45566b; }
+.dark-card input, .dark-card select { color: var(--ink); background: #fff; }
+
+/* Every action has an explicit foreground/background pair and a visible focus. */
+.primary-button, .secondary-button { min-height: 46px; border-radius: 10px; padding: 11px 18px; font-size: 13px; line-height: 1.4; font-weight: 800; }
+.primary-button { background: var(--accent-strong); color: #fff; border: 1px solid transparent; box-shadow: 0 3px 7px rgb(199 66 32 / 13%); }
+.primary-button:hover:not(:disabled) { background: #ad3619; box-shadow: 0 5px 12px rgb(199 66 32 / 20%); }
+.primary-button.massive { min-height: 54px; font-size: 14px; }
+.secondary-button { background: #fff; color: var(--ink); border: 1px solid #ced6df; }
+.secondary-button:hover:not(:disabled) { background: #f0f3f7; border-color: #9aa8b8; }
+.ghost-button, .manager-queue-actions button, .link-reissue, .refresh-button, .input-with-action button,
+.high-mileage-actions .ghost-button, .owner-export a, .picker-nav, .picker-secondary {
+  display: inline-flex; justify-content: center; align-items: center; gap: 7px;
+  min-height: 44px; border: 1px solid #d5dce5; border-radius: 9px;
+  padding: 9px 12px; background: #fff; color: #344258; font-size: 12px; font-weight: 750; line-height: 1.4;
+}
+.ghost-button:hover:not(:disabled), .manager-queue-actions button:hover:not(:disabled), .link-reissue:hover,
+.refresh-button:hover, .input-with-action button:hover, .owner-export a:hover, .picker-nav:hover, .picker-secondary:hover {
+  border-color: #aebbc9; background: #f2f5f9; color: var(--ink);
+}
+.manager-queue-actions button.danger { color: #a62b33; border-color: #ecc6c9; background: #fff5f5; }
+.manager-queue-actions button.danger:hover:not(:disabled) { background: #ffe5e6; border-color: #d6949a; }
+.input-with-action button.applied, .high-mileage-actions .ghost-button.applied { background: #eaf7f0; color: #146b4f; border-color: #b8ddc9; }
+.camera-button, .token-entry button, .manager-phone-row button, .ravenol-picker button, .lookup-input-row button, .qr-token-box button {
+  min-height: 46px; padding: 10px 16px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 750;
+}
+.camera-button:hover:not(:disabled), .token-entry button:hover:not(:disabled), .manager-phone-row button:hover:not(:disabled),
+.ravenol-picker button:hover:not(:disabled), .lookup-input-row button:hover:not(:disabled), .qr-token-box button:hover:not(:disabled) { background: #344258; }
+.text-button, .client-auth-switch button { color: #536174; min-height: 44px; }
+.text-button:hover, .client-auth-switch button:hover { color: var(--accent-strong); }
+button:disabled, .primary-button:disabled, .token-entry button:disabled, .lookup-input-row button:disabled, .test-token-button:disabled {
+  opacity: 1; background: #e9edf2; color: #707b8a; border-color: #d7dee7; box-shadow: none; cursor: not-allowed;
+}
+.service-scope-switch button:disabled { background: transparent; color: #84909d; }
+.dark-card button:disabled { color: #bac3cf; background: #3a4554; border-color: #596576; }
+
+/* Forms keep the existing field order and validation. */
+.field-grid, .registration-fields.two-cols { gap: 16px; }
+.field-grid label, .registration-fields label, .client-auth-form label, .manager-fluid-block > label,
+.manager-final-grid label, .owner-settings-form label, .manager-standin-grid label { color: #566477; font-size: 12px; font-weight: 700; gap: 7px; }
+.field-grid input:not([type="checkbox"]), .field-grid select, .registration-fields input,
+.manager-fluid-row select, .manager-fluid-row input, .manager-fluid-block > label select,
+.manager-final-grid input, .manager-final-grid select, .transmission-picker select, .ravenol-picker select,
+.client-auth-form input, .owner-settings-form input:not([type="checkbox"]), .owner-settings-form select,
+.manager-standin-grid input, .registration-complete form input:not([type="checkbox"]), .registration-complete form select {
+  width: 100%; min-width: 0; min-height: 46px; border: 1px solid #d7dee7; border-radius: 10px;
+  padding: 11px 13px; background: #fff; color: var(--ink); outline: none; font-size: 14px; font-weight: 600;
+  box-shadow: 0 1px 2px rgb(23 33 45 / 2%); transition: border-color .16s, box-shadow .16s;
+}
+.field-grid input:focus, .registration-fields input:focus, .client-auth-form input:focus,
+.manager-fluid-row select:focus, .manager-fluid-row input:focus, .manager-final-grid input:focus,
+.manager-final-grid select:focus, .manager-fluid-block > label select:focus, .owner-settings-form input:focus,
+.registration-complete form input:focus, .registration-complete form select:focus, .ravenol-picker select:focus {
+  border-color: var(--accent); box-shadow: 0 0 0 3px rgb(232 85 46 / 11%);
+}
+.field-grid label:has(> input[type="checkbox"]) { flex-direction: row; align-items: center; flex-wrap: wrap; }
+.field-grid input[type="checkbox"], .owner-settings-form input[type="checkbox"] { width: 18px; min-height: 18px; padding: 0; }
+.registration-complete form > label { display: grid; gap: 7px; text-align: left; color: #566477; font-size: 12px; font-weight: 700; }
+.field-hint, .manager-fields label small { line-height: 1.55; }
+.volume-edit input[readonly] { background: #f3f5f8; color: #657181; border-color: #e0e5eb; }
+.volume-edit > span button { width: 34px; height: 34px; }
+.error-box, .warning-box, .fluid-caution, .oil-source-warning { align-items: flex-start; gap: 10px; border-radius: 11px; line-height: 1.55; }
+.error-box { color: #a52b34; background: #fff0f0; border: 1px solid #f1cbcf; }
+.warning-box { display: flex; padding: 14px 16px; background: #fff7e9; border: 1px solid #eed8b5; color: #8d5b1a; font-size: 13px; }
+.warning-box small { display: block; margin-top: 4px; }
+.error-box svg, .warning-box > svg { flex: 0 0 auto; margin-top: 2px; }
+.fluid-caution, .oil-source-warning { color: #865819; background: #fff7e9; border: 1px solid #f0dfc2; }
+/* Карточка «подтверждено NNN Service» у номеров из нашей базы — вместо ссылки на внешний каталог. */
+.filter-evidence { position: relative; }
+.filter-evidence > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; border: 1px solid #d5dce3; background: #fff; color: #2c6e49; }
+.filter-evidence > summary::-webkit-details-marker { display: none; }
+.filter-evidence[open] > summary { background: #e0f0e6; border-color: #9fcdb1; }
+.filter-evidence-card { position: absolute; right: 0; top: 40px; z-index: 6; width: min(420px, 86vw); padding: 12px 14px; border-radius: 12px; border: 1px solid #c9dfd0; background: #fff; box-shadow: 0 12px 32px rgba(20, 35, 50, .16); font-size: 12.5px; }
+.filter-evidence-card strong { display: inline-flex; align-items: center; gap: 6px; color: #2c6e49; font-size: 13px; margin-bottom: 8px; }
+.filter-evidence-card dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 0; }
+.filter-evidence-card dt { color: #6f7b88; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; padding-top: 2px; }
+.filter-evidence-card dd { margin: 0; color: #1b2430; line-height: 1.4; }
+.filter-alternatives a { color: #2f5578; text-decoration: underline; text-decoration-color: #c9d8e6; }
+.filter-alternatives abbr { text-decoration: underline dotted #9fcdb1; cursor: help; }
+
+/* Второе мнение ИИ по китайской сборке: что нашёл ИИ, что дала CRM, что совпало. */
+.ai-opinion { margin: 14px 0 12px; border: 1px solid #dbe2eb; border-radius: 12px; background: #fff; overflow: hidden; }
+.ai-opinion-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #f7f9fc; border-bottom: 1px solid #e6ebf1; flex-wrap: wrap; }
+.ai-opinion-head > div:first-of-type { display: grid; }
+.ai-opinion-head strong { font-size: 14px; }
+.ai-opinion-head small { color: #6f7b88; font-size: 11.5px; }
+.ai-opinion-summary { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.ai-opinion-summary span, .ai-verdict { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.is-match { background: #e0f0e6; color: #2c6e49; }
+.is-differs { background: #fff3d6; color: #8a5a00; }
+.is-ai { background: #e3ecf4; color: #2f5578; }
+.is-crm { background: #eef1f4; color: #4a5563; }
+.is-none { background: #f3f4f6; color: #8a93a0; }
+.ai-opinion .fluid-caution { margin: 10px 14px 0; }
+.ai-opinion-table { width: 100%; border-collapse: collapse; }
+.ai-opinion-table th { text-align: left; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #6f7b88; padding: 8px 12px; border-bottom: 1px solid #e6ebf1; }
+.ai-opinion-table td { padding: 9px 12px; border-bottom: 1px solid #eef1f4; vertical-align: top; font-size: 13px; }
+.ai-opinion-table tr:last-child td { border-bottom: 0; }
+.ai-opinion-table td small { display: block; color: #6f7b88; font-size: 11.5px; margin-top: 2px; }
+.ai-opinion-table code { display: inline-block; font-family: ui-monospace, Consolas, monospace; font-size: 12px; background: #f3f5f8; border: 1px solid #e3e8ee; border-radius: 6px; padding: 1px 6px; margin: 1px 4px 1px 0; }
+.ai-opinion-table code.cross { background: #e3ecf4; border-color: #c9d8e6; }
+.ai-opinion-item { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 3px 0; }
+.ai-opinion-item a { color: #2f5578; font-size: 11.5px; display: inline-flex; align-items: center; gap: 3px; }
+.ai-opinion-item .ai-unverified { color: #a7313a; display: inline; margin: 0; }
+.ai-adopt { display: inline-flex; align-items: center; gap: 4px; font: inherit; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 8px; border: 1px solid #b9c3ce; background: #fff; color: #243246; cursor: pointer; }
+.ai-adopt:hover { border-color: #243246; }
+@media (max-width: 720px) { .ai-opinion-table th:nth-child(2), .ai-opinion-table td:nth-child(2) { display: none; } }
+
+/* Выбор мотора китайской сборки на приёмке: список моторов из справочника КНР. */
+.china-engine-pick { margin: 10px 0 12px; padding: 12px 14px; border: 1px solid #dbe2eb; border-radius: 12px; background: #f7f9fc; display: grid; gap: 10px; }
+.china-engine-pick.is-choose { border-color: #e2b84a; background: #fff9e8; }
+.china-engine-pick-head { display: grid; gap: 2px; }
+.china-engine-pick-head strong { font-size: 14px; }
+.china-engine-pick-head small { color: #5b6673; font-size: 12.5px; }
+.china-engine-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.china-engine-options button { display: grid; gap: 3px; text-align: left; padding: 9px 11px; border-radius: 10px; border: 1px solid #d5dce3; background: #fff; color: inherit; font: inherit; cursor: pointer; }
+.china-engine-options button:hover:not(:disabled) { border-color: #9fb0c2; }
+.china-engine-options button:disabled { opacity: .6; cursor: default; }
+.china-engine-options button[aria-pressed="true"] { border-color: #243246; background: #243246; color: #fff; }
+.china-engine-options button[aria-pressed="true"] small, .china-engine-options button[aria-pressed="true"] span { color: rgba(255,255,255,.8); }
+.china-engine-options code { font-weight: 800; font-size: 14px; letter-spacing: .02em; }
+.china-engine-options span { font-size: 12.5px; color: #34404d; }
+.china-engine-options small { font-size: 11.5px; color: #6f7b88; }
+.china-engine-options button:focus-visible { outline: 2px solid #2f5578; outline-offset: 2px; }
+.empty-state { padding: 24px; background: #f7f8fa; border: 1px dashed #d6dde6; color: #657181; line-height: 1.65; }
+.status-dot { background: #fff; color: #3c4e60; border-color: var(--line); padding: 8px 12px; font-size: 11px; }
+.soft-badge { background: #eff2f6; color: #516072; padding: 7px 10px; font-size: 11px; }
+.soft-badge.green, .table-status.completed, .table-status.open, .oil-tag.ok { background: var(--success-soft); color: #146c4e; }
+.soft-badge.amber, .table-status.authorized, .table-status.quarantine, .oil-tag.near { background: #fff5e5; color: #8a5916; }
+.table-status.sealed, .oil-tag.stock { background: #eaf3ff; color: #2b628c; }
+.table-status.low-stock, .oil-tag.none { background: #ffedef; color: #af303d; }
+.table-status.empty, .oil-tag.manual { background: #f0f2f5; color: #657181; }
+.table-status { border-radius: 6px; padding: 5px 8px; font-size: 10px; font-weight: 750; }
+
+/* Manager: calm, numbered work sections with readable secondary actions. */
+.manager-intro { padding-bottom: 24px; }
+.manager-flow { gap: 22px; margin-top: 24px; }
+.manager-step { padding: 26px; }
+.manager-step-title { align-items: flex-start; margin-bottom: 23px; gap: 13px; }
+.manager-step-title > span { width: 36px; height: 36px; background: var(--accent-soft); color: var(--accent-strong); border: 1px solid #f9d3c6; border-radius: 11px; font-size: 13px; font-weight: 800; }
+.manager-step-title h2 { font-size: 19px; line-height: 1.35; font-weight: 800; letter-spacing: -.025em; }
+.manager-step-title p { max-width: 820px; font-size: 12px; line-height: 1.65; }
+.manager-phone-row { grid-template-columns: minmax(0, 1fr) auto; }
+.manager-phone-row:has(> label:only-child) { grid-template-columns: minmax(0, 1fr); }
+.manager-phone-row label { background: #f8fafc; border-color: #d7dee7; border-radius: 10px; gap: 10px; }
+.manager-phone-row label > svg { color: #7c899a; }
+.manager-phone-row label:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgb(232 85 46 / 9%); }
+.manager-phone-row input { min-width: 0; min-height: 46px; background: transparent; font-size: 13px; font-weight: 600; }
+.manager-queue { background: #fff; margin-bottom: 20px; }
+.manager-queue .manager-step-title { margin-bottom: 16px; }
+.manager-queue .manager-step-title > span { color: #48708f; background: #eef5fc; border-color: #d6e6f5; }
+.queue-empty { margin: 0; padding: 18px 20px; background: #f8fafc; border: 1px dashed #e0e5eb; border-radius: 10px; }
+.manager-queue-list { gap: 10px; }
+.manager-queue-row { padding: 15px 16px; border-radius: 12px; gap: 12px 18px; background: #fbfcfd; }
+.manager-queue-row:hover { border-color: #bdcbd9; background: #f8fafc; }
+.manager-queue-row strong { font-size: 13px; }
+.manager-queue-row span { font-size: 11px; line-height: 1.6; }
+.manager-queue-actions { flex-wrap: wrap; }
+.manager-shift-strip { margin: 12px 0 0; gap: 8px; }
+.manager-shift-pill { padding: 6px 10px; font-size: 11px; background: #f7f8fa; }
+.manager-shift-pill.on { color: #166a51; background: #edf8f2; border-color: #c4e2d2; }
+.manager-standin, .manager-reissued-qr { background: #f4f7fb; border: 1px solid #d6e1ed; padding: 18px; }
+.manager-reissued-qr strong { font-size: 15px; }
+.manager-reissued-qr span { font-size: 12px; }
+.manager-vehicle-list { gap: 10px; }
+.manager-vehicle-list button { border-color: #dce3eb; background: #fafbfd; padding: 12px 14px; border-radius: 10px; }
+.manager-vehicle-list button.active { border-color: #eb9e85; background: #fff4ee; box-shadow: inset 3px 0 0 var(--accent); }
+.manager-vehicle-list button:hover { border-color: #d7856a; }
+.manager-vehicle-item { min-width: 0; flex: 1 1 330px; }
+.manager-vehicle-item button { overflow-wrap: anywhere; }
+.manager-vehicle-item .vehicle-actions { gap: 6px; }
+.manager-vehicle-item .vehicle-actions button { min-height: 34px; padding: 6px 9px; font-size: 11px; }
+.manager-passport-upload { border-color: #cdd8e5; background: #f5f8fc; border-radius: 12px; padding: 18px; }
+.manager-passport-upload > svg { color: #567393; }
+.manager-passport-upload:hover { background: #edf4fc; border-color: #91abc7; }
+.manager-without-document { background: #fafbfd; border-color: #d9e1ea; padding: 13px 15px; align-items: flex-start; }
+.manager-without-document input { accent-color: var(--accent-strong); }
+.passport-progress { background: #e8edf3; }
+.catalog-picker-button { min-height: 48px; background: #fff4ee; border: 1px dashed #e19b83; color: #9e391f; border-radius: 10px; }
+.catalog-picker-button:hover { background: #ffe9dd; }
+.ravenol-picker { background: #f7f9fc; border-color: #dee5ee; padding: 18px; }
+.auto-modification { background: #edf8f2; border-color: #c9e4d6; }
+.auto-modification > svg, .auto-modification small { color: #267858; }
+.auto-modification button { min-height: 40px; color: #226b51; }
+.manager-fluid-row { background: #f8fafc; border-color: #dfe6ee; padding: 18px; gap: 16px; }
+.manager-fluid-row .icon-tile { color: #c44c29; background: #ffede5; }
+.manager-fluid-row small { color: #34725b; }
+.manager-final-grid { gap: 16px; }
+.manager-final-grid + .primary-button { margin-top: 20px; }
+.service-scope-switch { display: flex; gap: 5px; padding: 5px; background: #eef1f5; border: 1px solid #e0e5eb; border-radius: 12px; }
+.service-scope-switch button { flex: 1; min-height: 44px; padding: 10px 14px; border-radius: 8px; font-size: 12px; color: #607082; font-weight: 750; }
+.service-scope-switch button.active { color: #a0391e; background: #fff; box-shadow: 0 1px 5px rgb(23 33 45 / 9%); }
+.service-scope-switch button:hover:not(:disabled):not(.active) { background: #e3e8f0; color: #344258; }
+.oil-evidence { background: #233145; border: 1px solid #32435b; padding: 20px; border-radius: 13px; }
+.oil-evidence .source-kicker { color: #ffb59d; }
+.oil-evidence-head a { color: #ffd0bd; min-height: 36px; display: inline-flex; align-items: center; }
+.oil-evidence-grid article { background: #2c3b50; border-color: #45556c; }
+.oil-evidence-grid article span { color: #e0e6ee; }
+.oil-evidence-grid article small { color: #b9c5d4; }
+.manager-filters { background: #f4f8fb; border-color: #d9e5ef; padding: 18px; }
+.manager-filters-title > svg { color: #487da1; }
+.manager-filter-card { background: #fff; border-color: #dfe7ef; padding: 14px; }
+.manager-filter-copy > strong { font-family: inherit; font-size: 17px; font-weight: 800; letter-spacing: -.025em; }
+.manager-filter-copy > strong svg { color: #27805c; }
+.manager-filter-card > a { width: 36px; height: 36px; background: #edf4fb; color: #456b8e; }
+.filter-reserve-sources > a { border-color: #dce4ec; background: #fff; color: #5a6a7c; }
+.filter-reserve-sources > a.active { background: #edf8f2; color: #267457; border-color: #c9e5d6; }
+.oil-select-button { border: 1px solid #d6dee8; background: #fff; border-radius: 10px; padding: 14px; gap: 6px; }
+.oil-select-button:hover { background: #fff7f2; border-color: #df9e88; }
+.oil-select-button.needs-choice { background: #fff8f3; border-color: #dba18c; }
+.oil-select-brand { color: #b04326; }
+.oil-select-hint { color: #667587; }
+.oil-matches-shortcut { min-height: 44px; background: #edf8f2; border: 1px solid #bddecf; color: #206b50; }
+.oil-matches-shortcut:hover { background: #dff1e7; }
+.high-mileage-card { background: #fff8eb; border: 1px solid #eddbb4; padding: 18px; }
+.high-mileage-card .source-kicker { color: #946320; }
+.high-mileage-card article strong { font-size: 15px; }
+.aspiration-note { border: 1px solid #d0dfef; color: #365776; background: #eef5fd; padding: 12px 14px; }
+.aspiration-note.ev-note, .ev-service-panel { border: 1px solid #c3e3d3; background: #edf8f1; color: #23674d; }
+.ev-service-panel span { color: #3b7760; }
+.manager-payment-note, .mileage-explainer { background: #f0f8f3; border-color: #d5e8dc; }
+.manager-payment-note svg, .mileage-explainer > svg { color: #2c7958; }
+.sound-toggle { min-height: 40px; padding: 8px 12px; color: #5c6b7d; border-radius: 9px; background: #fff; }
+.sound-toggle[aria-pressed="true"] { color: #226e52; border-color: #bfddce; background: #edf7f1; }
+.sound-toggle:hover { background: #f0f4f8; }
+.whatsapp-box, .whatsapp-box.sent { border-width: 1px; border-color: #bfdfcd; background: #eef8f2; padding: 16px; border-radius: 12px; }
+.whatsapp-box small { color: #557564; overflow-wrap: anywhere; }
+.wa-button { min-height: 44px; background: #197147; border-radius: 9px; }
+.manager-assigned-items > div { background: #f5f8fb; border: 1px solid #e0e6ee; }
+.manager-success h1 { font-family: inherit; font-weight: 800; letter-spacing: -.04em; font-size: 30px; }
+
+/* Owner: compact financial cards, clear table rhythm, readable inventory. */
+.owner-period-switch { width: fit-content; max-width: 100%; padding: 5px; gap: 3px; background: #e9edf2; border: 1px solid #e0e5eb; border-radius: 11px; margin-bottom: 22px; }
+.period-chip { min-height: 40px; border: 0; border-radius: 7px; padding: 8px 16px; background: transparent; color: #637185; font-size: 12px; font-weight: 750; }
+.period-chip.active { background: #fff; color: var(--ink); box-shadow: 0 2px 5px rgb(23 33 45 / 8%); }
+.period-chip:hover:not(.active) { background: #e0e6ee; }
+.metric-grid { gap: 16px; margin-bottom: 22px; }
+.metric-card { min-width: 0; min-height: 163px; padding: 22px; border-radius: 15px; border-color: #e0e5eb; box-shadow: 0 3px 9px rgb(23 33 45 / 2%); }
+.metric-card > span { color: #697789; font-weight: 650; font-size: 11px; gap: 9px; }
+.metric-card > span svg { width: 18px; height: 18px; stroke-width: 1.8; }
+.metric-card strong { font-family: inherit; font-size: clamp(23px, 2.3vw, 31px); line-height: 1.3; font-weight: 800; letter-spacing: -.045em; margin: 21px 0 17px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.metric-card small { font-size: 10px; line-height: 1.5; gap: 5px; }
+.metric-card small svg { width: 14px; height: 14px; }
+.metric-card.dark { background: #202c3c; border: 1px solid #2c3b50; }
+.metric-card.dark > span { color: #c0cbd8; }
+.metric-card.dark small { color: #a9d9c5; }
+.owner-cash-grid { margin-top: 18px; gap: 12px; }
+.owner-cash-grid .metric-card { padding: 18px; min-height: 130px; background: #fafbfd; }
+.owner-cash-grid .metric-card.dark { background: #233145; }
+.owner-cash-grid .metric-card strong { font-size: 26px; margin: 12px 0 9px; }
+.owner-payroll-row { background: #fafbfd; border-radius: 12px; padding: 16px 18px; }
+.owner-payroll-row strong { font-size: 14px; }
+.owner-payroll-due strong { font-size: 20px; letter-spacing: -.03em; }
+.owner-payroll-row small { font-size: 11px; }
+.owner-grid { grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: 20px; }
+.table-wrap { border: 1px solid #e3e8ee; border-radius: 11px; margin-top: 18px; scrollbar-width: thin; }
+table { font-size: 12px; }
+th { background: #f7f9fb; color: #6a7789; font-size: 9px; font-weight: 750; padding: 13px 14px; letter-spacing: .07em; white-space: nowrap; }
+td { padding: 16px 14px; border-color: #edf0f4; vertical-align: middle; }
+td strong { color: #293548; font-weight: 750; }
+td small { font-size: 10px; }
+tbody tr:hover { background: #fafbfd; }
+tbody tr:last-child td { border-bottom: 0; }
+.orders-table-card { padding-bottom: 24px; }
+.barrel-dashboard { gap: 22px; }
+.stock-chip { padding: 8px 12px; font-size: 11px; border-color: #dbe2eb; background: #f7f9fc; }
+.stock-chip strong { font-family: inherit; font-size: 13px; font-weight: 800; }
+.stock-chip.dark { background: #243246; }
+.stock-chip.dark strong { color: #fff; }
+.stock-chip.warn { background: #fff2f2; color: #a7313a; border-color: #efc9cd; }
+.barrel-brand-head { border-bottom: 1px solid #dce3eb; padding-bottom: 12px; }
+.barrel-brand-head strong { font-family: inherit; font-weight: 800; font-size: 16px; letter-spacing: -.015em; }
+.barrel-brand-head span { font-size: 11px; }
+.barrel-cards { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.barrel-card { background: #fafbfd; padding: 16px; border-radius: 12px; }
+.barrel-card.low { border: 1px solid #e9aeb4; background: #fff5f5; }
+.barrel-card.inactive { opacity: .72; background: #f1f3f6; }
+.barrel-card-copy { gap: 6px; }
+.barrel-card-copy strong { font-size: 13px; line-height: 1.4; }
+.barrel-card-copy b { font-family: inherit; font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
+.barrel-card-copy > span { white-space: normal; line-height: 1.5; }
+.barrel-mini { border-color: #53667d; background: #e9eef4; }
+.barrel-gauge { border-color: #53667d; background: #f1f5f9; }
+.audit-icon { color: #526a85; background: #edf3f9; border-radius: 10px; width: 36px; height: 36px; }
+.audit-row { padding: 15px 0; }
+.audit-row strong { font-size: 11px; }
+.audit-row small { font-size: 10px; line-height: 1.5; }
+.dead-stock-box, .barrel-operations { padding: 18px; background: #f9fbfd; border-radius: 12px; }
+.barrel-operation-controls select { min-width: 0; flex: 1 1 230px; }
+.owner-settings-form { gap: 16px; margin-top: 18px; }
+.owner-settings-actions { flex-wrap: wrap; }
+.owner-settings-form label.checkbox { min-height: 44px; }
+.owner-export { padding-top: 18px; border-top: 1px solid var(--line); }
+
+/* Shared vehicle and oil pickers. The backdrop remains above all navigation. */
+.vehicle-picker-overlay { z-index: 120; background: rgb(16 25 38 / 56%); backdrop-filter: blur(6px); padding: 28px; }
+.vehicle-picker { width: min(820px, 100%); max-height: min(84vh, 840px); padding: 24px; gap: 18px; background: #fff; border: 1px solid #e0e5eb; border-radius: 20px; box-shadow: 0 30px 110px rgb(5 17 36 / 30%); }
+.vehicle-picker header { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.vehicle-picker header h3 { font-size: 21px; font-weight: 800; letter-spacing: -.03em; }
+.picker-nav { width: 42px; min-width: 42px; padding: 8px; background: #f7f9fc; }
+.picker-search { border: 1px solid #d6dee8; border-radius: 11px; background: #f7f9fc; padding: 6px 14px; min-height: 48px; color: #7b899b; }
+.picker-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgb(232 85 46 / 10%); }
+.picker-search input { min-width: 0; min-height: 34px; color: var(--ink); font-size: 14px; }
+.picker-note { font-size: 12px; line-height: 1.55; }
+.picker-grid, .picker-list { gap: 10px; scrollbar-width: thin; scrollbar-color: #c7d1de transparent; padding: 3px; }
+.picker-grid button { min-height: 57px; padding: 14px; border-radius: 10px; border-color: #e0e6ee; font-size: 13px; background: #fafbfd; }
+.picker-grid button:hover, .picker-list button:hover { border-color: #e4a28c; background: #fff5ef; box-shadow: 0 2px 8px rgb(181 64 27 / 5%); }
+.picker-list button { padding: 15px; border-color: #dfe6ee; border-radius: 11px; gap: 5px; background: #fbfcfe; }
+.picker-list button strong { font-size: 13px; }
+.picker-list button span { line-height: 1.6; }
+.picker-secondary { background: #f7f9fc; color: #5c6e83; }
+.oil-option-visc { background: #243349; color: #fff; font-family: inherit; font-size: 13px; font-weight: 800; border-radius: 9px; }
+.oil-option-copy { gap: 5px; }
+.oil-option-copy small { gap: 5px; }
+.oil-tag { border-radius: 5px; font-size: 10px; padding: 4px 6px; }
+
+/* Client, registration and service history. */
+.client-layout { gap: 24px; }
+.vehicle-card { min-height: 320px; background: #1b2b3d; }
+.vehicle-card::after { border-color: rgb(245 168 140 / 24%); box-shadow: 0 0 0 35px rgb(235 125 83 / 4%), 0 0 0 70px rgb(235 125 83 / 2%); }
+.vehicle-photo-shade { background: linear-gradient(90deg, rgb(14 25 42 / 94%) 0%, rgb(14 25 42 / 65%) 54%, rgb(14 25 42 / 20%) 100%), linear-gradient(0deg, rgb(14 25 42 / 80%), transparent 65%); }
+.vehicle-icon { width: 48px; height: 48px; border-radius: 12px; color: #fff; background: #be492b; }
+.vehicle-card h2 { font-family: inherit; font-size: 30px; font-weight: 800; letter-spacing: -.03em; }
+.plate { border-left-color: #88b8d8; border-radius: 7px; color: #243246; font-size: 13px; letter-spacing: .055em; padding: 8px 12px; }
+.plate.light { border-left-color: #88b8d8; }
+.vehicle-stats { gap: 10px; }
+.vehicle-stats > div { background: rgb(255 255 255 / 8%); border-color: rgb(255 255 255 / 12%); border-radius: 11px; }
+.vehicle-stats span { color: #bcc8d7; font-size: 9px; letter-spacing: .06em; }
+.vehicle-stats svg { color: #ffb99e; }
+.vehicle-stats strong { font-size: 13px; letter-spacing: 0; }
+.service-spec { background: #f5f7fa; border: 1px solid #e8edf2; border-radius: 12px; }
+.oil-monogram { background: #26374b; color: #ffd1c0; border-radius: 10px; }
+.total-row strong { font-size: 27px; font-weight: 800; letter-spacing: -.04em; }
+.history-row, .audit-row { border-color: #e5eaf0; }
+.history-row-link { padding: 16px 8px; }
+.history-row-link:hover { background: #f7f9fc; }
+.history-row small { font-size: 11px; line-height: 1.6; }
+.timeline-dot { background: var(--accent); box-shadow: 0 0 0 5px #fff0e8; }
+.last-service-box { background: #f7f9fc; border-color: #e0e7ef; }
+.payment-panel h2, .qr-success h2 { font-family: inherit; font-size: 26px; letter-spacing: -.035em; font-weight: 800; }
+.recipient-box { background: #243246; border-radius: 12px; padding: 18px; }
+.recipient-box span { color: #bfcbd9; }
+.recipient-box small { color: #ffd4c0; }
+.upload-zone { border-color: #c8d2df; background: #fafbfd; border-radius: 12px; }
+.upload-zone:hover { background: #fff6f1; border-color: #db9c83; }
+.security-note { color: #6c7b8c; line-height: 1.65; }
+.security-note svg { color: #4c8068; }
+.qr-success, .completed-client-card, .registration-complete { background: #fff; border-color: #dce5e1; }
+.success-seal { background: #edf8f1; color: #247755; box-shadow: 0 0 0 8px #f6fbf8; border: 1px solid #cee9da; }
+.qr-token-box { border-color: #dce4ed; background: #f8fafc; }
+.qr-token-box code, .manager-success code { background: #eef2f7; color: #435369; }
+.registration-hero { gap: 24px; }
+.registration-hero h1 { max-width: 720px; }
+.registration-hero p { font-size: 13px; }
+.registration-steps { background: #fff; border-radius: 12px; padding: 14px; }
+.registration-steps span { font-size: 10px; color: #6c7a8c; }
+.registration-steps span i { background: #edf1f6; color: #728095; }
+.registration-steps span.active i { background: var(--accent-strong); color: #fff; }
+.document-card h2, .confirm-card h2 { font-family: inherit; font-size: 25px; font-weight: 800; letter-spacing: -.035em; }
+.passport-drop { min-height: 250px; background: #f8fafc; border: 1px dashed #acbdce; border-radius: 14px; }
+.passport-drop:hover { background: #fff6ef; border-color: #d39477; }
+.passport-drop svg { color: #687f98; }
+.registration-preview { padding: 30px; background: #1e2d40; min-height: 500px; }
+.registration-preview::after { border-color: rgb(255 177 145 / 20%); box-shadow: 0 0 0 52px rgb(255 177 145 / 3%), 0 0 0 105px rgb(255 177 145 / 2%); }
+.registration-preview .car-outline { color: #e7a081; filter: none; }
+.registration-preview h2 { font-family: inherit; font-size: 31px; font-weight: 800; letter-spacing: -.025em; }
+.registration-preview div > span, .registration-preview p { color: #c1ccd9; }
+.floating-scan { color: #f8cab6; }
+.mileage-input > div { border: 1px solid #d2dce7; background: #f4f8fc; border-radius: 10px; }
+.mileage-input > div input { font-family: inherit; font-size: 24px; font-weight: 800; }
+.registration-complete { padding: 36px; border-radius: 20px; box-shadow: 0 15px 55px rgb(31 46 70 / 6%); }
+.registration-complete h1, .registration-complete h2 { font-family: inherit; font-size: 29px; font-weight: 800; letter-spacing: -.04em; line-height: 1.25; margin: 14px 0 12px; }
+.registration-complete > p { font-size: 13px; line-height: 1.7; }
+.client-auth-panel { margin-top: 4vh; border-top: 3px solid var(--accent); }
+.client-auth-form { gap: 17px; margin-top: 24px; }
+.client-auth-form .primary-button { margin-top: 3px; }
+.client-auth-switch { gap: 5px 18px; padding-top: 5px; }
+.client-auth-switch button { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.ios-install-hint { background: #f3f7fd; border-color: #d7e3f1; color: #446588; }
+.ios-install-hint button { min-width: 36px; min-height: 36px; border-radius: 8px; }
+.ios-install-hint button:hover { background: #e4eef9; }
+
+/* Mechanic: large practical controls and strong legibility at the work post. */
+.mechanic-intro { padding-bottom: 23px; }
+.scanner-stage { min-height: 580px; padding: 36px 24px; background: #fff; border: 1px solid var(--line); border-radius: 20px; }
+.scanner-stage h1 { font-family: inherit; font-size: clamp(27px, 3vw, 35px); font-weight: 800; letter-spacing: -.04em; }
+.scanner-stage > p { font-size: 13px; max-width: 460px; margin-top: 5px; }
+.scanner-visual { width: 185px; height: 185px; margin-bottom: 25px; color: #a6b2c2; border-radius: 20px; background: #f5f8fc; }
+.corner { border-color: #be492b; width: 30px; height: 30px; }
+.scan-beam { background: var(--accent); box-shadow: 0 0 14px rgb(232 85 46 / 40%); }
+.camera-button { min-width: min(300px, 100%); background: var(--accent-strong); margin-top: 14px; }
+.camera-button:hover:not(:disabled) { background: #af3a1d; }
+.qr-image-upload, .test-token-button { background: #fff; border: 1px solid #d5deea; color: #495d76; border-radius: 10px; min-height: 44px; font-size: 12px; }
+.qr-image-upload:hover, .test-token-button:hover { background: #f5f8fc; border-color: #a6b9d0; }
+.token-entry { margin-top: 24px; max-width: 610px; }
+.token-entry input { min-height: 46px; border-color: #d6dfea; border-radius: 10px; background: #f8fafc; font-size: 12px; }
+.camera-hint { font-size: 10px; max-width: 590px; line-height: 1.7; }
+.authorized-banner { background: #223348; padding: 18px 20px; border-radius: 13px; }
+.authorized-banner small { color: #c1cedc; }
+.authorized-banner > svg { color: #a8dcc1; }
+.job-card { min-height: 320px; }
+.vin-line { border-color: #e2e8f0; flex-wrap: wrap; gap: 6px; }
+.vin-line strong { overflow-wrap: anywhere; }
+.big-field > div { background: #f8fafc; border-color: #d6e0eb; border-radius: 11px; min-height: 65px; align-items: center; }
+.big-field input { min-width: 0; font-family: inherit; font-size: 31px; font-weight: 800; }
+.big-field.focus > div { border: 1px solid #eba286; background: #fff6f0; box-shadow: 0 0 0 3px #fff0e8; }
+.photo-button { color: #3b516c; background: #f8fafc; border-color: #bdcad9; min-height: 48px; border-radius: 10px; }
+.photo-button:hover { background: #edf4fc; }
+.job-filter { background: #f1f8f4; border-color: #cfe5d8; border-radius: 10px; }
+.job-filter > svg { color: #397e5c; }
+.barrel-code { background: #eef3f9; color: #3f5671; border-radius: 10px; font-size: 12px; }
+.completion-stage { padding: 38px; border-top: 3px solid #5a9a78; }
+.completion-stage h1 { font-family: inherit; font-size: 34px; font-weight: 800; letter-spacing: -.04em; }
+.completion-metrics div { background: #f5f8fb; border: 1px solid #e1e8ef; border-radius: 11px; }
+.completion-metrics strong { font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
+.fluid-work-card { background: #f8fafc; border-color: #dce5ef; padding: 20px; }
+.fitment-chip { background: #e8f1fb; color: #3d668e; font-size: 11px; }
+.fluid-spec-card { border-radius: 11px; border-color: #dfe6ee; padding: 17px; }
+.fluid-spec-card > a, .fluid-spec-card > small { color: #357757; }
+.vehicle-access-heading h1 { font-family: inherit; font-size: 28px; font-weight: 800; letter-spacing: -.035em; }
+.vehicle-access-grid > div { background: #f5f8fc; border: 1px solid #e1e7ef; border-radius: 10px; }
+.catalog-oil-card { border-color: #dde6ef; }
+.catalog-oil-row { background: #f4f8fc; border-radius: 10px; }
+
+/* VIN lookup and exports use the same UI grammar as operational screens. */
+.lookup-hero { min-height: 190px; gap: 25px; }
+.lookup-hero-icon { width: 85px; height: 85px; border-radius: 20px; transform: none; background: #ffebe2; color: #bd4b2b; box-shadow: none; }
+.lookup-search { padding: 24px; }
+.lookup-input-row input, .lookup-input-row select { min-height: 49px; border: 1px solid #d3ddea; border-radius: 10px; background: #fafbfd; font-family: inherit; font-size: 14px; padding: 12px 14px; }
+.lookup-input-row input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgb(232 85 46 / 10%); }
+.lookup-mode-toggle { display: flex; flex-wrap: wrap; gap: 5px; }
+.lookup-mode-toggle button { min-height: 40px; }
+.lookup-mode-toggle button.active-mode { background: #23354c; color: #fff; }
+.example-vins button { background: #f4f7fb; border-color: #dee6ef; min-height: 32px; }
+.source-strip span { background: #eef2f7; color: #63748a; }
+.source-strip .ok { color: #276f53; background: #edf8f0; }
+.source-strip .warn { color: #87591d; background: #fff5e3; }
+.decoded-stats span { background: #f4f7fb; border: 1px solid #e0e7f0; border-radius: 10px; }
+.application-title .eyebrow { color: #bfcbd9; }
+.application-title h2 { font-family: inherit; font-size: 28px; font-weight: 800; letter-spacing: -.03em; }
+.application-title p { color: #f6c4ae; }
+.engine-badges span { color: #bfccdc; }
+.oil-filter-card, .catalog-match-panel { border: 1px solid #d9e4ee; background: #f7fafd; }
+.oil-filter-icon { width: 64px; height: 64px; border: 0; border-radius: 15px; background: #e5eff9; color: #3e668a; }
+.oil-filter-card h3 { font-family: inherit; font-size: 28px; font-weight: 800; letter-spacing: -.03em; }
+.catalog-match-row { border-color: #dce6ef; border-radius: 11px; }
+.filter-row a { background: #eff4fa; color: #476480; }
+.part-links a { min-height: 38px; background: #2b4058; }
+.lookup-disclaimer > svg { color: #4b7a65; }
+.app-download-card img { border: 1px solid #dce4ee; border-radius: 14px; }
+.app-download-card .primary-button { margin-top: 5px; }
+.service-blank { border-color: #dfe6ef; }
+.service-blank-head { border-bottom: 1px solid #d4dce7; }
+.service-blank-head h1 { letter-spacing: -.025em; }
+.service-blank-stamp strong { border: 1px solid #cdd8e5; background: #f5f8fb; border-radius: 7px; }
+.service-blank-filters { border-color: #d6e0ea; background: #f9fbfd; }
+
+
+@media (max-width: 1180px) {
+  .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .owner-grid, .registration-grid, .registration-hero { grid-template-columns: minmax(0, 1fr); }
+  .registration-steps { width: fit-content; max-width: 100%; }
+  .registration-preview { min-height: 360px; }
+  .confirm-card { position: static; }
+  .client-layout { grid-template-columns: minmax(0, 1fr); }
+  .payment-panel, .qr-success { position: static; }
+}
+
+@media (max-width: 900px) {
+  .panel, .dark-card { padding: 22px; }
+  .page-intro h1, .page-intro.compact h1 { font-size: 29px; }
+  .manager-fluid-row { grid-template-columns: minmax(0, 1fr) 140px; }
+  .manager-fluid-row > .icon-tile { display: none; }
+  .manager-final-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lookup-input-row.vehicle-search-grid { grid-template-columns: 1fr 1fr; }
+  .lookup-input-row.vehicle-search-grid button { min-height: 46px; justify-content: center; }
+  .fitment-grid { grid-template-columns: minmax(0, 1fr); }
+  .registration-grid { gap: 18px; }
+}
+
+@media (max-width: 600px) {
+  .app-shell { padding-top: 23px; padding-bottom: 32px; }
+  .page-intro { align-items: flex-start; flex-wrap: wrap; gap: 15px; margin-bottom: 21px; }
+  .page-intro h1, .page-intro.compact h1, .registration-hero h1, .lookup-hero h1 { font-size: 27px; }
+  .page-intro p { font-size: 12px; }
+  .panel, .dark-card, .manager-step { padding: 18px; border-radius: 14px; }
+  .panel-heading h2, .manager-step-title h2 { font-size: 17px; }
+  .panel-heading { flex-wrap: wrap; }
+  .manager-step-title { gap: 10px; margin-bottom: 18px; }
+  .manager-step-title > span { width: 30px; height: 30px; border-radius: 9px; }
+  .manager-step-title p { font-size: 11px; }
+  .manager-queue .manager-step-title { flex-wrap: wrap; }
+  .manager-queue .manager-step-title > div { flex: 1; }
+  .manager-queue .manager-step-title > .ghost-button { margin-left: 40px; }
+  .manager-phone-row { grid-template-columns: minmax(0, 1fr); }
+  .manager-phone-row button { justify-content: center; }
+  .manager-fluid-row, .manager-final-grid, .manager-filters-grid, .manager-job-items,
+  .field-grid, .registration-fields.two-cols, .owner-settings-form, .oil-evidence-grid,
+  .fluid-spec-card, .catalog-match-row, .catalog-oil-row, .post-service-mileage,
+  .vehicle-access-grid, .mechanic-grid, .registration-grid, .job-filters { grid-template-columns: minmax(0, 1fr); }
+  .manager-fluid-row, .manager-filters, .ravenol-picker { padding: 14px; }
+  .manager-final-grid { gap: 14px; }
+  .manager-vehicle-item { flex-basis: 100%; }
+  .manager-vehicle-item .vehicle-actions { flex-direction: row; flex-wrap: wrap; }
+  .manager-vehicle-item .vehicle-actions button { min-height: 40px; }
+  .manager-vehicle-item > button:first-child { flex-basis: 100%; }
+  .vehicle-account-row { gap: 10px; }
+  .manager-reissued-qr { flex-direction: column; align-items: flex-start; }
+  .manager-queue-row { padding: 14px; }
+  .manager-queue-actions { width: 100%; }
+  .manager-queue-actions button { flex: 1 1 125px; }
+  .manager-intro-actions { width: 100%; gap: 8px; }
+  .service-scope-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-scope-switch button { padding: 9px 7px; font-size: 11px; }
+  .input-with-action { flex-wrap: wrap; }
+  .input-with-action input { flex-basis: 140px; }
+  .input-with-action button { min-height: 44px; }
+  .ravenol-picker { grid-template-columns: minmax(0, 1fr); }
+  .auto-modification { grid-template-columns: auto minmax(0, 1fr); }
+  .auto-modification button { grid-column: 2; justify-self: start; }
+  .metric-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .metric-card { min-height: 140px; padding: 20px; }
+  .metric-card strong { font-size: 31px; margin: 16px 0 12px; }
+  .owner-cash-grid { grid-template-columns: minmax(0, 1fr); }
+  .owner-period-switch { width: 100%; flex-wrap: nowrap; }
+  .period-chip { flex: 1; font-size: 10px; padding-inline: 8px; }
+  .owner-grid { grid-template-columns: minmax(0, 1fr); }
+  .owner-payroll-row { align-items: flex-start; padding: 14px; }
+  .owner-payroll-row > .ghost-button { width: 100%; }
+  .barrel-cards { grid-template-columns: minmax(0, 1fr); }
+  .barrel-brand-head { align-items: flex-start; flex-wrap: wrap; }
+  th, td { padding: 12px; }
+  .owner-settings-actions > button { width: 100%; }
+  .scanner-stage { min-height: 540px; padding: 28px 17px; border-radius: 14px; }
+  .scanner-stage h1 { font-size: 26px; }
+  .scanner-visual { width: 170px; height: 170px; }
+  .token-entry { grid-template-columns: minmax(0, 1fr); }
+  .token-entry input { font-size: 12px; }
+  .camera-button, .qr-image-upload { width: 100%; }
+  .camera-hint { align-items: flex-start; }
+  .completion-stage h1 { font-size: 28px; }
+  .completion-metrics { grid-template-columns: minmax(0, 1fr); }
+  .vehicle-stats { grid-template-columns: minmax(0, 1fr); }
+  .vehicle-card { min-height: 360px; }
+  .vehicle-card h2 { font-size: 27px; }
+  .registration-complete { padding: 25px 20px; }
+  .registration-complete h1, .registration-complete h2 { font-size: 27px; }
+  .registration-fields.two-cols label.wide { grid-column: auto; }
+  .registration-steps { width: 100%; padding: 11px; }
+  .registration-steps b { width: 12px; margin-inline: 5px; }
+  .registration-preview { min-height: 360px; }
+  .registration-preview h2 { font-size: 27px; }
+  .vehicle-picker-overlay { padding: 12px; }
+  .vehicle-picker { width: 100%; max-height: 90dvh; padding: 17px; border-radius: 16px; gap: 13px; }
+  .vehicle-picker header { gap: 9px; padding-bottom: 13px; }
+  .vehicle-picker header h3 { font-size: 17px; }
+  .picker-grid.brands, .picker-grid.models { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .picker-grid button { padding: 12px 9px; min-height: 53px; font-size: 12px; }
+  .picker-list button { padding: 13px 10px; }
+  .oil-option { gap: 9px !important; }
+  .oil-option-visc { min-width: 54px; font-size: 12px; padding: 0 5px; }
+  .oil-option-copy > strong { font-size: 12px; }
+  .oil-option-copy > span { font-size: 11px; }
+  .lookup-input-row, .lookup-input-row.vehicle-search-grid { grid-template-columns: minmax(0, 1fr); }
+  .lookup-input-row button { min-height: 46px; justify-content: center; }
+  .lookup-input-row .mileage-input { max-width: none; }
+  .decoded-vehicle { grid-template-columns: minmax(0, 1fr); }
+  .decoded-stats { grid-column: auto; }
+  .application-title h2 { font-size: 24px; }
+  .oil-filter-card { grid-template-columns: minmax(0, 1fr); }
+  .last-service-box { grid-template-columns: auto minmax(0, 1fr); }
+  .service-blank-grid { grid-template-columns: minmax(0, 1fr); }
+  .app-download-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  button, a, input, select, textarea { transition: none; }
+}
+
+
+/* V2: a denser hierarchy, readable supporting text and native accessible catalogs. */
+:root {
+  --muted: #5e6c7e;
+  --line: #dde4ed;
+  --accent-focus: #b83e22;
+}
+body { line-height: 1.6; }
+button, input, select, textarea { font-feature-settings: "ss01" on; }
+:focus-visible { outline-color: var(--accent-focus); outline-width: 3px; outline-offset: 3px; }
+.panel { box-shadow: 0 2px 5px rgb(22 35 51 / 2%), 0 12px 30px rgb(22 35 51 / 3%); }
+.panel-heading h2, .manager-step-title h2 { font-size: 20px; letter-spacing: -.035em; }
+.page-intro h1, .page-intro.compact h1 { font-size: clamp(29px, 2.7vw, 40px); letter-spacing: -.05em; }
+.page-intro p, .manager-step-title p { font-size: 13px; }
+.eyebrow, .source-kicker { font-size: 11px; letter-spacing: .09em; line-height: 1.6; }
+.primary-button, .secondary-button, .camera-button, .token-entry button,
+.manager-phone-row button, .ravenol-picker button, .lookup-input-row button, .qr-token-box button {
+  min-height: 48px; font-size: 14px; font-weight: 800;
+}
+.primary-button { background: #c74220; box-shadow: 0 2px 4px rgb(121 45 23 / 12%), 0 7px 15px rgb(199 66 32 / 10%); }
+.primary-button:hover:not(:disabled) { transform: translateY(-1px); background: #b63a1b; }
+.primary-button:active:not(:disabled) { transform: translateY(0); box-shadow: 0 1px 3px rgb(121 45 23 / 15%); }
+.primary-button.massive { min-height: 56px; font-size: 15px; }
+.sound-toggle { min-height: 44px; }
+.service-scope-switch button { color: #526275; }
+.ghost-button, .manager-queue-actions button, .link-reissue, .refresh-button,
+.input-with-action button, .high-mileage-actions .ghost-button, .owner-export a { min-height: 44px; font-size: 13px; font-weight: 750; }
+.manager-vehicle-item .vehicle-actions button { min-height: 44px; font-size: 12px; }
+.dark-card .ghost-button, .dark-card .secondary-button, .dark-card .link-reissue { border-color: #748095; background: #344358; color: #fff; }
+button.danger:not(:disabled) { background: #fff1f2; border-color: #e6aeb4; color: #9e2430; }
+button.danger:hover:not(:disabled) { background: #ffe3e7; border-color: #d28c95; color: #8f1f2a; }
+button:disabled, .primary-button:disabled { transform: none; background: #e6eaf0; color: #626e7e; border-color: #d1d9e4; box-shadow: inset 0 1px 0 rgb(255 255 255 / 65%); }
+.field-grid label, .registration-fields label, .client-auth-form label, .manager-final-grid label,
+.owner-settings-form label, .manager-standin-grid label, .manager-fluid-row label { font-size: 13px; font-weight: 700; color: #4d5d72; }
+.field-grid input:not([type="checkbox"]), .field-grid select, .registration-fields input,
+.manager-fluid-row select, .manager-fluid-row input, .manager-final-grid input, .manager-final-grid select,
+.client-auth-form input, .owner-settings-form input:not([type="checkbox"]), .owner-settings-form select { min-height: 48px; }
+.field-hint, .manager-fields label small, .security-note, .camera-hint, .job-approvals,
+.manager-filter-copy small, .manager-filter-copy > span, .manager-vehicle-list span,
+.manager-vehicle-item .last-visit, .manager-without-document small, .ravenol-picker small,
+.oil-select-hint, .oil-brand-copy small, .history-row small, .manager-queue-row span,
+.owner-payroll-row small, .metric-card small, .metric-card > span, td small, .table-status {
+  font-size: 12px; line-height: 1.6;
+}
+.vehicle-stats span, .fluid-spec-card span, .vehicle-access-grid span, .qr-token-box > span { font-size: 11px; }
+.vehicle-stats strong { font-size: 15px; }
+.vehicle-stats > div { padding: 15px; backdrop-filter: blur(6px); }
+.vehicle-card { border-color: #2d3b50; }
+.vehicle-photo-shade { background: linear-gradient(90deg, rgb(14 24 39 / 94%), rgb(14 24 39 / 69%) 50%, rgb(14 24 39 / 36%)), linear-gradient(0deg, rgb(14 24 39 / 72%), transparent 70%); }
+.muted-light, .dark-card .eyebrow { color: #c3cedd; }
+.soft-badge { font-size: 12px; line-height: 1.5; white-space: normal; }
+.plate { font-size: 14px; line-height: 1.4; }
+.scanner-stage { background: radial-gradient(ellipse at 50% 8%, #fff7f2 0, transparent 42%), #fff; }
+.scanner-visual { background: #f6f7fa; border-radius: 23px; box-shadow: 0 0 0 13px rgb(246 247 250 / 50%); }
+.scanner-stage h1 { font-size: clamp(28px, 3vw, 37px); }
+.scanner-stage > p { font-size: 14px; line-height: 1.75; }
+.big-field > span { font-size: 13px; }
+.tolerance-line { font-size: 12px; line-height: 1.6; gap: 12px; flex-wrap: wrap; }
+.barrel-code { font-size: 13px; flex-wrap: wrap; }
+.barrel-code span { font-size: 12px; }
+.metric-card > span svg { width: 20px; height: 20px; }
+.metric-card strong { margin-top: 19px; }
+th { font-size: 11px; letter-spacing: .05em; }
+td { font-size: 13px; }
+.barrel-card-copy > span, .barrel-card-tags em, .barrel-reserved { font-size: 12px; }
+.manager-step-title > span { width: 39px; height: 39px; border-radius: 12px; }
+.volume-edit > span button { width: 44px; height: 44px; }
+.manager-filter-card > a { width: 44px; height: 44px; }
+.filter-reserve-sources > a { min-height: 36px; padding: 6px 10px; font-size: 12px; }
+.source-strip span, .stock-chip { font-size: 12px; }
+.registration-complete > p, .client-auth-switch button { font-size: 13px; }
+.registration-complete h1, .registration-complete h2 { font-size: 31px; }
+.client-auth-form input { font-size: 15px; }
+.client-auth-switch { margin-top: 20px; }
+.qr-token-box button { min-height: 48px; }
+.qr-token-box code { font-size: 12px; line-height: 1.6; }
+.service-blank-grid dt, .service-blank-stamp span, .service-blank-foot { font-size: 12px; }
+
+/* The dialog itself covers the viewport; only the catalog results scroll. */
+dialog.vehicle-picker-overlay {
+  position: fixed; inset: 0; margin: 0; width: 100%; height: 100dvh;
+  max-width: none; max-height: none; padding: 28px;
+  background: transparent; border: 0; color: var(--ink); overflow: hidden;
+  align-items: center; justify-content: center; backdrop-filter: none;
+}
+dialog.vehicle-picker-overlay:not([open]) { display: none; }
+dialog.vehicle-picker-overlay::backdrop { background: rgb(13 22 35 / 64%); backdrop-filter: blur(7px); }
+dialog.vehicle-picker-overlay[open] .vehicle-picker { animation: picker-arrive .18s ease-out both; }
+.vehicle-picker {
+  width: min(880px, 100%); max-height: min(90dvh, 880px); min-height: 0;
+  padding: 26px; gap: 17px; border-radius: 24px; border: 1px solid #e4e9f0;
+  background: #fff; box-shadow: 0 40px 120px rgb(6 15 31 / 40%); overflow: hidden;
+}
+.vehicle-picker > :not(.picker-scroll) { flex-shrink: 0; }
+.vehicle-picker header { gap: 14px; padding: 0 0 17px; margin: 0; border-bottom: 1px solid #e6ebf2; }
+.vehicle-picker header > div { min-width: 0; }
+.vehicle-picker header .eyebrow { font-size: 11px; color: #6b7a8f; }
+.vehicle-picker header h3 { font-size: 26px; line-height: 1.3; margin-top: 4px; color: #172438; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.picker-title-icon { display: grid; place-items: center; width: 50px; height: 50px; flex: 0 0 50px; border-radius: 15px; background: #fff0e8; color: #b64022; border: 1px solid #f6d3c5; }
+.picker-nav { width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 11px; color: #43536b; background: #f6f8fb; border-color: #dfe6ef; }
+.picker-nav:hover { color: #a43a21; border-color: #e5aa95; background: #fff2eb; }
+.picker-steps { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.picker-steps li { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; font-size: 12px; font-weight: 700; color: #67778c; }
+.picker-steps li:not(:last-child)::after { content: ""; height: 1px; background: #e0e6ed; min-width: 12px; flex: 1; margin: 0 4px 0 9px; }
+.picker-steps li > span { display: grid; place-items: center; width: 27px; height: 27px; flex: 0 0 27px; border-radius: 50%; background: #eef2f7; color: #6c7c90; font-size: 11px; }
+.picker-steps li.is-current { color: #a23a21; }
+.picker-steps li.is-current > span { background: #c74220; color: #fff; box-shadow: 0 0 0 4px #fff3ed; }
+.picker-steps li.is-complete > span { color: #216d50; background: #e8f5ec; }
+.picker-search { min-height: 54px; padding: 4px 8px 4px 15px; background: #f7f9fc; border: 1px solid #d4deea; border-radius: 12px; gap: 11px; }
+.picker-search input { font-size: 15px; font-weight: 500; min-height: 44px; padding: 6px 0; color: #203249; }
+.picker-search input:focus-visible { outline: none; }
+.vehicle-picker .picker-search input,
+.vehicle-picker .picker-search input:focus {
+  width: auto; min-width: 0; border: 0; border-radius: 0;
+  background: transparent; box-shadow: none; outline: none;
+}
+.picker-clear { display: grid; place-items: center; border: 0; background: #e9eef5; color: #55677e; min-width: 42px; width: 42px; height: 42px; border-radius: 9px; padding: 0; }
+.picker-clear:hover { background: #dde5ef; color: #26384f; }
+.picker-results-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; color: #68788d; line-height: 1.5; }
+.picker-results-meta > span { display: inline-flex; align-items: center; gap: 6px; }
+.picker-results-meta strong { color: #263a52; font-weight: 800; }
+.picker-scroll { flex: 1 1 auto; min-height: 90px; overflow-y: auto; overscroll-behavior: contain; padding: 3px 5px 3px 3px; margin: -3px -5px -3px -3px; scrollbar-width: thin; scrollbar-color: #b7c5d5 #f4f7fb; }
+.picker-scroll > .picker-grid, .picker-scroll > .picker-list { overflow: visible; padding: 0; }
+.picker-grid { gap: 11px; }
+.picker-grid.brands { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.picker-grid.models { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.picker-grid button { min-height: 64px; padding: 15px; border: 1px solid #dde5ef; border-radius: 12px; background: #f9fbfe; color: #24384f; font-size: 14px; gap: 10px; line-height: 1.45; }
+.picker-grid button > svg:first-child { color: #697f99; }
+.picker-grid button:hover:not(:disabled) { color: #a23b23; border-color: #e5aa94; background: #fff5ef; box-shadow: 0 4px 12px rgb(146 62 31 / 7%); }
+.picker-grid button:hover:not(:disabled) > svg { color: #b2492c; }
+.picker-option-arrow { margin-left: auto; color: #90a0b4; }
+.picker-grid button > span, .oil-brand-copy { min-width: 0; }
+.picker-grid button:disabled { background: #edf1f6; color: #6d7c8f; border-color: #dce3ec; cursor: progress; }
+.picker-list { gap: 11px; }
+.picker-list button { min-height: 70px; padding: 18px; border-radius: 12px; border-color: #dde6f0; background: #fafcfe; }
+.picker-list button strong { color: #22364d; font-size: 15px; font-weight: 800; line-height: 1.45; }
+.picker-list button span { font-size: 13px; color: #5f7289; }
+.picker-list button:hover { border-color: #e2aa95; background: #fff6f0; }
+.picker-notice { padding: 12px 14px; border: 1px solid #e8d9bb; border-radius: 10px; background: #fff9ec; color: #81591e; font-size: 13px; }
+.picker-empty { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 200px; padding: 26px 18px; border: 1px dashed #d9e2ee; border-radius: 12px; background: #f8fafd; color: #75879e; }
+.picker-empty > strong { color: #344b64; font-size: 16px; margin-top: 12px; }
+.picker-empty > p { font-size: 13px; color: #65788f; margin: 7px 0 17px; max-width: 390px; }
+.picker-empty > .ghost-button { min-height: 44px; padding: 11px 17px; font-size: 13px; background: #fff; color: #405a75; }
+.picker-footer { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin: 0; padding-top: 16px; border-top: 1px solid #e3e9f1; }
+.picker-keyboard-hint { color: #6c7d92; font-size: 11px; white-space: nowrap; }
+.picker-keyboard-hint kbd { display: inline-block; padding: 3px 6px; background: #f3f6fa; border: 1px solid #dbe3ed; border-radius: 5px; color: #576c83; font: inherit; font-size: 10px; font-weight: 750; }
+.picker-secondary { min-height: 44px; padding: 10px 17px; font-size: 13px; border-radius: 10px; color: #40546c; background: #f4f7fb; border-color: #d9e2ed; }
+.picker-scroll > .oil-matches-shortcut { width: 100%; padding: 15px 17px; margin-bottom: 16px; border-radius: 12px; text-align: left; gap: 12px; min-height: 74px; }
+.oil-matches-shortcut > span { display: grid; gap: 4px; flex: 1; }
+.oil-matches-shortcut strong { font-size: 14px; }
+.oil-matches-shortcut small { font-size: 12px; color: #3c785b; font-weight: 600; }
+.oil-picker .picker-grid.brands { grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); }
+.oil-picker .picker-grid button { min-height: 90px; }
+.oil-brand-copy strong { font-size: 15px; }
+.oil-brand-copy small { font-size: 12px; line-height: 1.55; }
+.picker-list .oil-option { align-items: flex-start; gap: 16px !important; padding: 19px; }
+.picker-list .oil-option-visc { min-width: 72px; min-height: 58px; padding: 10px; border-radius: 12px; background: #253a52; color: #fff; font-size: 14px; font-weight: 800; }
+.picker-list .oil-option-copy { flex: 1; gap: 8px; }
+.picker-list .oil-option-copy > strong { font-size: 15px; }
+.picker-list .oil-option-copy > span { font-size: 12px; line-height: 1.6; }
+.picker-list .oil-option-copy small { gap: 7px; }
+.oil-tag { padding: 5px 8px; border-radius: 6px; font-size: 11px; line-height: 1.5; font-weight: 700; }
+.oil-tag.price { background: #fff; color: #314861; border-color: #d2dce8; }
+.oil-tag.approvals { background: #e8f1fb; color: #24527f; }
+.picker-list .oil-option > .picker-option-arrow { margin-top: 18px; }
+
+/* Ручной подбор по вязкости — плитки рядом с производителями. Штатная
+   вязкость подсвечена зелёным, вязкости советника по пробегу — янтарным. */
+.oil-viscosity-block { display: grid; gap: 12px; padding: 16px 17px; margin-bottom: 16px; border-radius: 12px; border: 1px solid #dbe3ec; background: #f7f9fc; }
+.oil-viscosity-head { display: flex; align-items: flex-start; gap: 10px; color: #253a52; }
+.oil-viscosity-head > div { display: grid; gap: 3px; }
+.oil-viscosity-head strong { font-size: 14px; }
+.oil-viscosity-head small { font-size: 12px; color: #5b6b7f; line-height: 1.5; }
+.oil-viscosity-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 9px; }
+.oil-viscosity-tile { position: relative; display: grid; gap: 4px; min-height: 66px; padding: 11px 12px; border-radius: 10px; border: 1px solid #d9e1ea; background: #fff; text-align: left; font-size: 12px; }
+.oil-viscosity-tile:hover { border-color: #e4a28c; background: #fff5ef; box-shadow: 0 2px 8px rgb(181 64 27 / 5%); }
+.oil-viscosity-tile strong { font-size: 16px; font-weight: 800; color: #253a52; font-variant-numeric: tabular-nums; }
+.oil-viscosity-tile small { font-size: 11px; color: #5b6b7f; line-height: 1.45; }
+.oil-viscosity-tile em { position: absolute; top: 8px; right: 8px; display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; border-radius: 5px; font-size: 10px; font-style: normal; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; }
+.oil-viscosity-tile.is-required { border-color: #b8ddc9; background: #f3faf6; }
+.oil-viscosity-tile.is-required em { background: var(--success-soft); color: #146c4e; }
+.oil-viscosity-tile.is-advised { border-color: #eddbb4; background: #fffaf0; }
+.oil-viscosity-tile.is-advised em { background: #fff1d6; color: #8a5916; }
+.oil-requirement.manual-pick { background: #eef4fb; color: #24527f; }
+/* Казахстанская сборка — справка, не тревога: масло и фильтры как у донора. */
+.assembly-note { display: flex; align-items: flex-start; gap: 9px; margin: 6px 0 10px; padding: 10px 12px; border-radius: 10px; background: #eef4fb; color: #24527f; font-size: 12.5px; line-height: 1.55; }
+.assembly-note svg { flex: none; margin-top: 2px; }
+@keyframes picker-arrive { from { opacity: 0; transform: translateY(10px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (max-width: 600px) {
+  .oil-viscosity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .oil-viscosity-block { padding: 13px; }
+  .page-intro h1, .page-intro.compact h1 { font-size: 29px; }
+  .panel-heading h2, .manager-step-title h2 { font-size: 19px; }
+  .eyebrow, .source-kicker { font-size: 11px; }
+  .page-intro p, .manager-step-title p { font-size: 13px; }
+  .manager-step-title > span { width: 34px; height: 34px; }
+  .field-grid input:not([type="checkbox"]), .field-grid select, .registration-fields input,
+  .manager-fluid-row select, .manager-fluid-row input, .manager-final-grid input, .manager-final-grid select,
+  .client-auth-form input, .owner-settings-form input:not([type="checkbox"]), .owner-settings-form select,
+  .manager-phone-row input, .token-entry input, .lookup-input-row input, .lookup-input-row select { font-size: 16px; }
+  .manager-vehicle-item .vehicle-actions button { min-height: 44px; font-size: 12px; }
+  .service-scope-switch button { min-height: 44px; font-size: 12px; }
+  .period-chip { min-height: 44px; font-size: 12px; }
+  .registration-complete h1, .registration-complete h2 { font-size: 28px; }
+  .scanner-stage h1 { font-size: 29px; }
+  .scanner-stage > p { font-size: 13px; }
+  .security-note, .camera-hint { font-size: 12px; }
+  .vehicle-card { min-height: 382px; }
+  .vehicle-stats strong { font-size: 15px; }
+  .vehicle-stats span { font-size: 11px; }
+  dialog.vehicle-picker-overlay { padding: 12px; align-items: center; }
+  .vehicle-picker { max-height: calc(100dvh - 24px); padding: 18px; border-radius: 20px; gap: 14px; }
+  .vehicle-picker header { gap: 10px; padding-bottom: 14px; }
+  .vehicle-picker header h3 { font-size: 21px; }
+  .vehicle-picker header .eyebrow { font-size: 10px; }
+  .picker-title-icon { width: 44px; height: 44px; flex-basis: 44px; border-radius: 12px; }
+  .picker-steps { gap: 5px; }
+  .picker-steps li { font-size: 10px; gap: 5px; }
+  .picker-steps li > span { width: 23px; height: 23px; flex-basis: 23px; font-size: 10px; }
+  .picker-steps li:not(:last-child)::after { min-width: 4px; margin-left: 3px; margin-right: 0; }
+  .picker-search { min-height: 52px; padding-left: 11px; gap: 8px; }
+  .picker-search input { font-size: 16px; }
+  .picker-results-meta { align-items: flex-start; font-size: 11px; gap: 15px; }
+  .picker-results-meta > span:first-child { white-space: nowrap; }
+  .picker-results-meta > span:last-child { text-align: right; }
+  .picker-scroll { min-height: 110px; }
+  .picker-grid.brands, .picker-grid.models { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .picker-grid button { min-height: 64px; padding: 12px 10px; font-size: 12px; gap: 7px; }
+  .picker-grid button > svg:first-child { width: 16px; height: 16px; }
+  .picker-grid .picker-option-arrow { display: none; }
+  .picker-footer { padding-top: 13px; gap: 9px; }
+  .picker-keyboard-hint { display: none; }
+  .picker-footer .picker-secondary { width: 100%; min-height: 46px; font-size: 13px; }
+  .oil-picker .picker-grid.brands { grid-template-columns: minmax(0, 1fr); }
+  .oil-picker .picker-grid button { min-height: 76px; padding: 14px; }
+  .oil-brand-copy strong { font-size: 15px; }
+  .oil-picker .picker-grid .picker-option-arrow { display: block; }
+  .picker-list .oil-option { gap: 11px !important; padding: 14px 12px; flex-wrap: wrap; }
+  .picker-list .oil-option-visc { min-width: 60px; min-height: 50px; padding: 8px; font-size: 12px; }
+  .picker-list .oil-option-copy { gap: 7px; }
+  .picker-list .oil-option-copy > strong { font-size: 14px; }
+  .picker-list .oil-option > .picker-option-arrow { display: none; }
+  .oil-tag { font-size: 11px; padding: 4px 6px; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.vehicle-picker-overlay[open] .vehicle-picker { animation: none; }
+  .primary-button:hover:not(:disabled), .primary-button:active:not(:disabled) { transform: none; }
+}
+
+@media print {
+  body, .panel, .service-blank { background: #fff; color: #000; }
+  .app-shell { padding: 0; }
+  .service-blank { box-shadow: none; border: 0; padding: 0; }
+  .service-blank-stamp strong, .service-blank-filters { background: #fff; }
+}
+
+/* Склад: прогноз «хватит на N дней» под остатком; красным — пора заказывать. */
+td small.forecast-alert { color: #b3261e; font-weight: 700; }
+.ow-refunds { border-top: 1px dashed #e3d9c8; padding-top: 10px; }
+
+/* Стойка: рекомендации механика по закрытым работам. */
+.manager-recommendations-panel .whatsapp-box.is-critical { border-left: 4px solid #b3261e; }
+.recommendation-items { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 13px; }
+.recommendation-items li { padding-left: 14px; position: relative; }
+.recommendation-items li::before { content: ""; position: absolute; left: 0; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: #dba451; }
+.recommendation-items li.critical::before { background: #b3261e; }
+.recommendation-items li em { color: #6b7785; font-style: normal; }
+.recommendation-inline { color: #8d5b1a; }
+
+/* Механик: чек-лист осмотра — три состояния на пункт, крупные кнопки под палец. */
+.inspection-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.inspection-list li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 12px; padding: 10px 12px; border-radius: 12px; background: #f6f7f9; }
+.inspection-list li.is-ok { background: #edf7f0; }
+.inspection-list li.is-attention { background: #fff7e9; }
+.inspection-list li.is-critical { background: #fdeeed; }
+.inspection-label { font-weight: 700; font-size: 14px; }
+.inspection-states { display: flex; gap: 6px; }
+.inspection-state { min-width: 56px; min-height: 40px; border-radius: 10px; border: 1.5px solid #d5dde6; background: #fff; font-weight: 800; font-size: 12.5px; color: #6b7785; cursor: pointer; }
+.inspection-state.is-on.ok { background: #1f7a3f; border-color: #1f7a3f; color: #fff; }
+.inspection-state.is-on.attention { background: #dba451; border-color: #dba451; color: #fff; }
+.inspection-state.is-on.critical { background: #b3261e; border-color: #b3261e; color: #fff; }
+.inspection-note { grid-column: 1 / -1; width: 100%; box-sizing: border-box; border: 1px solid #d5dde6; border-radius: 10px; padding: 9px 11px; font: inherit; font-size: 13px; }
+
+/* Клиенты: сегменты по сроку замены — плитки и раскрытый список. */
+.client-segments { margin: 4px 0 14px; display: grid; gap: 10px; }
+.client-segment-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.client-segment-tile { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; border: 1px solid #e3e6eb; background: #fff; text-align: left; font: inherit; cursor: pointer; }
+.client-segment-tile strong { font-size: 22px; line-height: 1; }
+.client-segment-tile span { font-size: 12px; font-weight: 700; color: #6b7785; }
+.client-segment-tile.due_soon strong { color: #8d5b1a; }
+.client-segment-tile.overdue strong { color: #b3261e; }
+.client-segment-tile.lost strong { color: #5b6470; }
+.client-segment-tile.active { cursor: default; background: #f6f7f9; }
+.client-segment-tile.active strong { color: #1f7a3f; }
+.client-segment-tile.is-open { border-color: #202d3e; box-shadow: 0 0 0 2px rgba(32,45,62,.08); }
+.client-segment-list { display: grid; gap: 8px; }
+.client-segment-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.client-segment-head p { margin: 0; color: #6b7785; font-size: 13px; }
+
+/* Склад: состояние тары бейджем, цена в строке, группы канистр и итог по маслу. */
+.stock-status { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; }
+.stock-status.is-sealed { background: #e6efff; color: #1f4fa3; }
+.stock-status.is-open { background: #e3f4e8; color: #1f7a3f; }
+.stock-status.is-quarantine { background: #fff1d6; color: #8d5b1a; }
+.stock-status.is-empty { background: #eef0f3; color: #6b7785; }
+.stock-table td .stock-status { display: block; width: max-content; }
+.stock-row.is-sealed td:first-child { box-shadow: inset 3px 0 0 #1f4fa3; }
+.stock-row.is-open td:first-child { box-shadow: inset 3px 0 0 #1f7a3f; }
+.stock-row.is-quarantine td:first-child { box-shadow: inset 3px 0 0 #dba451; }
+.stock-group-row td { background: #f6f7f9; padding: 8px 12px; font-size: 13px; }
+.stock-group-row small { display: block; color: #6b7785; font-weight: 600; }
+.stock-group-note { font-weight: 500 !important; }
+.stock-subrow td { background: #fbfbfc; font-size: 12.5px; }
+.stock-price-cell { display: grid; gap: 4px; min-width: 120px; }
+.stock-price-cell input { width: 104px; border: 1px solid var(--line, #d5dde6); border-radius: 9px; padding: 6px 8px; font: inherit; font-weight: 700; }
+.stock-price-cell small { color: #6b7785; font-size: 11.5px; }
+.stock-price-cell .refresh-button { justify-self: start; padding: 4px 10px; font-size: 12px; }
+tr.is-returned td { color: #8b94a1; }
+
+/* Приход из накладной: черновик позиций. */
+.invoice-table select, .invoice-table input { border: 1px solid var(--line, #d5dde6); border-radius: 9px; padding: 6px 8px; font: inherit; font-size: 13px; background: #fff; }
+.invoice-table select { max-width: 260px; }
+.invoice-table tr.is-new td:first-child { box-shadow: inset 3px 0 0 #dba451; }
+.invoice-table tr.is-fuzzy td:first-child { box-shadow: inset 3px 0 0 #8d5b1a; }
+.invoice-match { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 700; color: #6b7785; }
+.invoice-match.is-none { color: #8d5b1a; }
+.invoice-match.is-fuzzy { color: #b3261e; }
+.oil-requirement { display: flex; align-items: flex-start; gap: 8px; margin: 8px 0 4px; padding: 8px 10px; border-radius: 10px; background: #eef7f0; color: #1f5a34; font-size: 12.5px; }
+.oil-requirement small { color: inherit; opacity: .8; }
+.filter-by-number { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; margin-top: 12px; padding: 10px 12px; border: 1px dashed var(--line, #d5dde6); border-radius: 12px; }
+.filter-by-number label { display: flex; flex-direction: column; gap: 4px; flex: 1 1 260px; }
+.filter-by-number label span { font-size: 11.5px; color: var(--muted, #6b7785); }
+.filter-by-number input { border: 1px solid var(--line, #d5dde6); border-radius: 9px; padding: 8px 10px; font: inherit; font-size: 13px; background: #fff; }
+.filter-by-number small { flex-basis: 100%; color: var(--muted, #6b7785); }
+.extra-service-fluid { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.extra-service-fluid input { width: 84px; border: 1px solid var(--line, #d5dde6); border-radius: 9px; padding: 6px 8px; font: inherit; font-size: 13px; background: #fff; }
+.extra-service-fluid span { font-size: 12.5px; color: var(--muted, #6b7785); }
+.invoice-new-fields { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.invoice-new-fields .invoice-name { flex: 1; min-width: 140px; }
+.invoice-inline { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; white-space: nowrap; }
+.invoice-inline > span { color: var(--muted, #6b7785); font-size: 12px; }
+.invoice-money-label { min-width: 56px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.invoice-table td { vertical-align: top; }
+.invoice-pager { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 8px 0; font-size: 12.5px; color: var(--muted, #6b7785); }
+.invoice-pager .stock-chips { margin: 0; }
+.invoice-pager .refresh-button[aria-current="page"] { font-weight: 800; }
+.invoice-pager-gap { align-self: center; padding: 0 2px; color: var(--muted, #6b7785); }
+.accept-report { display: flex; flex-direction: column; gap: 6px; }
+.accept-report > .soft-badge { margin: 0; }
+/* Ноутбук менеджера: 5 колонок с полями не влезают — строка раскладывается карточкой,
+   подпись колонки берётся из data-label. Горизонтального скролла, который никто не видит, нет. */
+@media (max-width: 1180px) {
+  .invoice-table thead { display: none; }
+  .invoice-table, .invoice-table tbody { display: block; }
+  .invoice-table tr { display: grid; grid-template-columns: 30px minmax(0, 1fr) minmax(0, 1fr); gap: 8px 12px; padding: 12px 0; border-bottom: 1px solid var(--line, #d5dde6); }
+  .invoice-table td { display: block; padding: 0; border: none; min-width: 0; }
+  .invoice-table td[data-label]::before { content: attr(data-label); display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted, #6b7785); margin-bottom: 4px; }
+  .invoice-table td:first-child { grid-row: 1 / span 3; padding-top: 2px; }
+  .invoice-table td:nth-child(2) { grid-column: 2 / -1; }
+  .invoice-table td:nth-child(5) { grid-column: 2 / -1; }
+  .invoice-table tr.is-new td:first-child, .invoice-table tr.is-fuzzy td:first-child { box-shadow: none; }
+  .invoice-table tr.is-new { box-shadow: inset 3px 0 0 #dba451; padding-left: 8px; }
+  .invoice-table tr.is-fuzzy { box-shadow: inset 3px 0 0 #8d5b1a; padding-left: 8px; }
+  .invoice-table select.invoice-product { max-width: 100%; width: 100%; }
+}
+@media (max-width: 720px) {
+  .invoice-table tr { grid-template-columns: 30px minmax(0, 1fr); }
+  .invoice-table td:first-child { grid-row: 1 / span 4; }
+  .invoice-table td:nth-child(2), .invoice-table td:nth-child(3), .invoice-table td:nth-child(4), .invoice-table td:nth-child(5) { grid-column: 2 / -1; }
+}
+.invoice-check { display: inline-flex; align-items: center; justify-content: center; padding: 4px; cursor: pointer; }
+.invoice-check input { width: 18px; height: 18px; accent-color: #202d3e; cursor: pointer; }
+.invoice-table tr.is-skipped td { opacity: .45; }
+.invoice-table tr.is-skipped td:first-child { opacity: 1; }

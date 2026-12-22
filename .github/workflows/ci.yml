@@ -1,0 +1,44 @@
+# Проверка каждого пуша и pull request: типы, линтер, тесты.
+#
+# До этого единственной проверкой был `next build` на Vercel — он ловит типы,
+# но не тесты: 830 проверок склада, денег и подбора жили только на машине
+# разработчика. Теперь красный коммит виден в GitHub до того, как уехал на бой.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Типы, линтер, тесты
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Тесты поднимают SQLite сами; секреты подставляют свои. Ничего боевого здесь нет.
+      CI: "true"
+      TZ: Asia/Almaty
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Зависимости
+        run: npm ci
+
+      - name: Типы
+        run: npx tsc --noEmit -p tsconfig.json
+
+      - name: Линтер
+        run: npx eslint . --max-warnings=1000
+
+      - name: Тесты
+        run: node --test --experimental-strip-types --test-reporter=spec tests/*.test.ts tests/actions/*.test.ts

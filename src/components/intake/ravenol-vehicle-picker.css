@@ -1,0 +1,598 @@
+/*
+ * Окно «Подбор как у RAVENOL» (ravenol-vehicle-picker.tsx). Только внешний
+ * вид. Все классы с префиксом rvp-, цвета — токены CRM (--ink, --paper,
+ * --surface, --line, --muted, --lime/--accent): окно перекрашивается вместе
+ * с кабинетом и не спорит со старым .vehicle-picker.
+ *
+ * Структура та же, что на podbor.ravenol.ru: панель поиска (у них жёлтая, у
+ * нас тёмная --ink с кнопкой-акцентом), крошки, дальше сетка картинок или
+ * таблица «Тип | Производство». Телефон — полноэкранный лист, десктоп —
+ * окно до 1200 px.
+ */
+
+.rvp-dialog {
+  --rvp-accent: var(--accent-strong, var(--lime));
+  --rvp-accent-soft: var(--accent-soft, #eef6dc);
+  --rvp-radius: 14px;
+  --rvp-pic-bg: #fff;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  overflow: hidden;
+}
+.rvp-dialog:not([open]) { display: none; }
+.rvp-dialog[open] { display: flex; align-items: stretch; justify-content: center; }
+.rvp-dialog::backdrop { background: rgb(13 22 35 / 62%); backdrop-filter: blur(6px); }
+
+.rvp-sheet {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--paper);
+}
+
+@media (min-width: 900px) {
+  .rvp-dialog[open] { align-items: center; padding: 24px; }
+  .rvp-sheet {
+    flex: 0 1 1200px;
+    height: min(92vh, 940px);
+    height: min(92dvh, 940px);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 32px 110px rgb(5 17 36 / 34%);
+  }
+  .rvp-dialog[open] .rvp-sheet { animation: rvp-arrive .18s ease-out both; }
+}
+
+/* ---------- Шапка ---------- */
+
+.rvp-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: max(10px, env(safe-area-inset-top)) 16px 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.rvp-head-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.rvp-eyebrow { font-size: 10px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; color: var(--muted); }
+.rvp-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rvp-head h2:focus { outline: none; }
+.rvp-head h2:focus-visible { outline: 3px solid var(--rvp-accent); outline-offset: 2px; border-radius: 4px; }
+.rvp-head-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--surface);
+}
+.rvp-icon-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.rvp-icon-button:hover { border-color: var(--ink); background: var(--paper); }
+
+/* ---------- Панель поиска (как жёлтая у RAVENOL) ---------- */
+
+.rvp-searchbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 10px;
+  padding: 14px 16px 12px;
+  background: var(--ink);
+  color: #fff;
+}
+.rvp-search-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 50px;
+  padding: 0 6px 0 14px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--muted);
+}
+.rvp-search-field:focus-within { box-shadow: 0 0 0 3px var(--rvp-accent); }
+.rvp-search-field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  /* 16px — чтобы iPhone не увеличивал страницу при фокусе. */
+  font-size: 16px;
+  font-weight: 600;
+}
+.rvp-search-field input::-webkit-search-cancel-button { display: none; }
+.rvp-clear {
+  display: grid;
+  place-items: center;
+  /* 44 px — минимум касания; поле высотой 50 px его вмещает. */
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+}
+.rvp-clear:hover { background: var(--paper); color: var(--ink); }
+.rvp-search-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--rvp-accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+}
+.rvp-search-button:hover { filter: brightness(1.08); }
+/* Белая обводка видна только на тёмной панели — у кнопки «Поиск». */
+.rvp-search-button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+/*
+ * Крестик стоит внутри белого поля: белая обводка на нём не видна, а кольцо
+ * focus-within у поля одинаковое и для input, и для крестика. Поэтому у
+ * крестика своя тёмная обводка внутрь — видно, что фокус ушёл с текста на него.
+ */
+.rvp-clear:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+/* Фокус поля показывает рамка вокруг всей строки (focus-within), а не контур самого input внутри неё. */
+.rvp-search-field input:focus-visible { outline: none; }
+.rvp-search-hint { grid-column: 1 / -1; margin: 0; font-size: 12px; line-height: 1.45; color: rgb(255 255 255 / 74%); }
+
+/* ---------- Крошки и статус ---------- */
+
+.rvp-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 2px;
+  margin: 0;
+  padding: 6px 12px 0;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+.rvp-crumbs li { display: inline-flex; align-items: center; min-width: 0; max-width: 100%; }
+.rvp-crumbs button {
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--rvp-accent);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.rvp-crumbs button:hover { background: var(--rvp-accent-soft); }
+.rvp-crumbs span[aria-current], .rvp-crumbs li > span { padding: 10px 6px; color: var(--ink); overflow-wrap: anywhere; }
+.rvp-crumb-sep { flex: 0 0 auto; color: var(--muted); }
+.rvp-status { display: flex; align-items: center; gap: 6px; min-height: 22px; padding: 0 18px 6px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.rvp-searchbar + .rvp-status { padding-top: 10px; }
+
+/* ---------- Прокрутка ---------- */
+
+.rvp-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 16px calc(28px + env(safe-area-inset-bottom));
+  scrollbar-width: thin;
+}
+/*
+ * На шаге марок сверху липнет шапка «Все марки + буквы» (~100 px). Без отступа
+ * прокрутки браузер при Shift+Tab ставит фокусную марку ровно под неё — и её
+ * не видно. scroll-padding учитывают и прокрутка к фокусу, и scrollIntoView.
+ */
+.rvp-scroll:has(.rvp-section-head) { scroll-padding-top: 112px; }
+.rvp-section + .rvp-section { margin-top: 22px; }
+.rvp-section-title { margin: 0 0 10px; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.rvp-section-head {
+  position: sticky;
+  top: -4px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 0 10px;
+  background: var(--paper);
+}
+.rvp-section-head .rvp-section-title { margin: 0; }
+
+/* ---------- Картинки ---------- */
+
+.rvp-pic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--rvp-pic-bg);
+  color: var(--muted);
+}
+.rvp-pic-car { aspect-ratio: 4 / 3; }
+.rvp-pic-logo { aspect-ratio: 1; }
+.rvp-pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.rvp-silhouette { width: 72%; height: auto; }
+.rvp-logo-fallback { font-weight: 800; font-size: 13px; letter-spacing: .02em; color: var(--muted); }
+
+/* ---------- Марки ---------- */
+
+/* Популярных у сервера десятки — на телефоне четыре в ряд, чтобы «Все марки» были недалеко. */
+.rvp-popular { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.rvp-popular-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--rvp-radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+.rvp-popular-tile .rvp-pic { width: 44px; height: 44px; background: transparent; }
+.rvp-popular-tile .rvp-brand-name { max-width: 100%; overflow-wrap: anywhere; }
+
+.rvp-letters { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 2px; margin: -2px; }
+.rvp-letters::-webkit-scrollbar { display: none; }
+.rvp-letters button {
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 13px;
+}
+.rvp-letters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+/* Лента букв прокручивается (overflow-x) и обрезает всё, что снаружи кнопки: обводку фокуса рисуем внутрь. */
+.rvp-letters button:focus-visible { outline-offset: -4px; }
+
+.rvp-letter-block + .rvp-letter-block { margin-top: 14px; }
+.rvp-letter { margin: 0 0 6px; font-size: 15px; font-weight: 800; color: var(--ink); }
+.rvp-brand-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.rvp-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+}
+.rvp-brand-row .rvp-pic { width: 32px; height: 32px; flex: 0 0 32px; border-radius: 6px; background: transparent; }
+.rvp-brand-row .rvp-logo-fallback { font-size: 11px; }
+.rvp-brand-row .rvp-brand-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.rvp-badges { display: inline-flex; flex-wrap: wrap; gap: 3px; }
+.rvp-badge { padding: 1px 5px; border-radius: 5px; background: var(--ink); color: var(--surface); font-size: 9px; font-weight: 800; letter-spacing: .06em; line-height: 1.5; }
+
+/* ---------- Модели: сетка картинок, как .rav_model_group_item ---------- */
+
+.rvp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.rvp-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--rvp-radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: center;
+}
+.rvp-tile-title { font-size: 13px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+.rvp-tile-meta { font-size: 11px; font-weight: 700; color: var(--muted); }
+
+/* Подсветка по наведению только там, где есть мышь: на телефоне :hover «залипает» после тапа. */
+@media (hover: hover) {
+  :is(.rvp-tile, .rvp-popular-tile, .rvp-brand-row, .rvp-hit):not(:disabled, [aria-disabled="true"]):hover {
+    border-color: var(--ink);
+    box-shadow: 0 6px 18px rgb(23 33 45 / 8%);
+  }
+  button.rvp-tile:not(:disabled):hover .rvp-pic img { transform: scale(1.04); }
+  .rvp-types tbody tr:hover { background: var(--rvp-accent-soft); }
+}
+.rvp-pic img { transition: transform .18s ease; }
+
+/* ---------- Модификации: таблица «Тип | Производство» ---------- */
+
+.rvp-model-head {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  padding: 10px 14px 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.rvp-model-head strong { display: block; font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.rvp-model-head p { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+.rvp-types {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--rvp-radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.rvp-types th {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--muted);
+}
+.rvp-types td { padding: 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.rvp-types tbody tr:last-child td { border-bottom: 0; }
+/* Вся строка кликабельна: ::after кнопки растянут на строку. */
+.rvp-types tbody tr { position: relative; }
+.rvp-types tbody tr.is-busy { background: var(--rvp-accent-soft); }
+.rvp-type-button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+}
+.rvp-type-button::after { content: ""; position: absolute; inset: 0; }
+.rvp-type-button:focus-visible { outline-offset: -3px; }
+.rvp-type-name { overflow-wrap: anywhere; }
+.rvp-type-years { width: 1%; padding: 12px 16px !important; white-space: nowrap; font-size: 13px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rvp-type-years-inline { display: none; font-size: 12px; font-weight: 700; color: var(--muted); }
+.rvp-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.rvp-chip {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-2, var(--ink));
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+.rvp-chip.is-engine { border-color: transparent; background: var(--ink); color: var(--surface); }
+
+/*
+ * Пока грузится карточка, строки помечены aria-disabled (не disabled — чтобы не
+ * терять фокус) и не серые: видно, что таблица на месте, просто ждём ответ.
+ */
+:is(.rvp-type-button, .rvp-hit)[aria-disabled="true"] { cursor: progress; }
+
+/* ---------- Поиск ---------- */
+
+.rvp-vin {
+  margin: 0 0 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--success-soft, #eaf7f0);
+  color: var(--success, #167454);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.rvp-hits { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.rvp-hit {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 6px 12px 6px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--rvp-radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+}
+.rvp-hit .rvp-pic-logo { width: 56px; height: 56px; margin: 0 auto; background: transparent; }
+.rvp-hit-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rvp-hit-text strong { font-size: 14px; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
+.rvp-hit-sub { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.rvp-hit-text .rvp-chips { margin-top: 3px; }
+.rvp-more { margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); text-align: center; }
+.rvp-hit-kind { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.rvp-hit-arrow { color: var(--muted); }
+
+/* ---------- Сообщения ---------- */
+
+.rvp-notice {
+  margin: 0 0 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--rvp-accent-soft);
+  font-size: 13px;
+  font-weight: 700;
+}
+.rvp-error {
+  margin: 0 0 12px;
+  padding: 14px 16px;
+  border: 1px solid rgb(185 45 53 / 30%);
+  border-radius: var(--rvp-radius);
+  background: #fff6f5;
+}
+.rvp-error strong { display: block; color: var(--red); font-size: 14px; }
+.rvp-error p { margin: 4px 0 12px; font-size: 13px; line-height: 1.5; }
+.rvp-error-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.rvp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 34px 18px;
+  border: 1px dashed var(--line);
+  border-radius: var(--rvp-radius);
+  text-align: center;
+}
+.rvp-empty strong { font-size: 15px; overflow-wrap: anywhere; }
+.rvp-empty p { max-width: 460px; margin: 0 0 6px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.rvp-retry, .rvp-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.rvp-retry { border: 0; background: var(--ink); color: var(--surface); }
+.rvp-retry:hover { background: var(--ink-2, var(--ink)); }
+.rvp-ghost { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+
+/* ---------- Скелетоны ---------- */
+
+.rvp-skeleton {
+  display: block;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #e9e9e3 25%, #f5f5f0 37%, #e9e9e3 63%);
+  background-size: 400% 100%;
+  animation: rvp-shimmer 1.3s ease infinite;
+}
+.rvp-skeleton-tile { pointer-events: none; }
+.rvp-skeleton-tile .rvp-pic { aspect-ratio: 4 / 3; }
+.rvp-skeleton-line { width: 70%; height: 14px; margin: 4px auto 0; }
+.rvp-skeleton-rows { display: flex; flex-direction: column; gap: 8px; }
+.rvp-skeleton-row { height: 58px; }
+
+.rvp-spin { animation: rvp-spin .9s linear infinite; flex: 0 0 auto; }
+
+@keyframes rvp-shimmer { from { background-position: 100% 50%; } to { background-position: 0 50%; } }
+@keyframes rvp-spin { to { transform: rotate(360deg); } }
+@keyframes rvp-arrive { from { opacity: 0; transform: translateY(10px) scale(.99); } to { opacity: 1; transform: none; } }
+
+/* ---------- Адаптив ---------- */
+
+@media (min-width: 560px) {
+  .rvp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rvp-popular { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .rvp-popular-tile { padding: 12px 8px 10px; font-size: 13px; }
+  .rvp-popular-tile .rvp-pic { width: 56px; height: 56px; }
+  .rvp-brand-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rvp-model-head { grid-template-columns: 180px minmax(0, 1fr); }
+}
+
+@media (min-width: 820px) {
+  .rvp-head { padding: 14px 22px; }
+  .rvp-head h2 { font-size: 20px; }
+  .rvp-searchbar { padding: 16px 22px 12px; }
+  .rvp-crumbs ol { padding-inline: 18px; }
+  .rvp-status { padding-inline: 24px; }
+  .rvp-scroll { padding-inline: 22px; }
+  /* 4–6 колонок: у окна 1200 px выходит шесть плиток, как у RAVENOL. */
+  .rvp-grid { grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); gap: 14px; }
+  .rvp-popular { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); }
+  .rvp-brand-list { grid-template-columns: repeat(auto-fill, minmax(184px, 1fr)); }
+  .rvp-model-head { grid-template-columns: 240px minmax(0, 1fr); padding: 12px 20px 12px 12px; }
+  .rvp-model-head strong { font-size: 22px; }
+  .rvp-hit { grid-template-columns: 104px minmax(0, 1fr) auto; }
+}
+
+/* Телефон: таблица модификаций превращается в карточки. */
+@media (max-width: 640px) {
+  .rvp-types, .rvp-types tbody, .rvp-types tr, .rvp-types td { display: block; width: 100%; }
+  .rvp-types { border: 0; border-radius: 0; background: transparent; overflow: visible; }
+  .rvp-types thead { display: none; }
+  .rvp-types tbody { display: flex; flex-direction: column; gap: 8px; }
+  .rvp-types tbody tr { border: 1px solid var(--line); border-radius: var(--rvp-radius); background: var(--surface); overflow: hidden; }
+  .rvp-types td { border-bottom: 0; }
+  .rvp-types td.rvp-type-years { display: none; }
+  .rvp-type-years-inline { display: block; }
+  .rvp-search-button { padding: 0 14px; }
+}
+
+@media (max-width: 380px) {
+  .rvp-search-button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .rvp-search-button { width: 50px; padding: 0; }
+  .rvp-hit { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rvp-skeleton, .rvp-spin, .rvp-dialog[open] .rvp-sheet { animation: none; }
+  .rvp-pic img { transition: none; }
+  button.rvp-tile:not(:disabled):hover .rvp-pic img { transform: none; }
+}

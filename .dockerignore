@@ -1,0 +1,27 @@
+# Что не должно попасть в образ.
+#
+# Главное — секреты и локальная база: образ уезжает на сервер и может
+# оказаться в реестре, а в data/oil-crm.db лежат телефоны и машины клиентов.
+
+.env
+.env.*
+data/
+backups/
+
+node_modules
+.next
+.git
+.github
+.vercel
+
+tests/
+*.test.ts
+docs/
+scratch/
+*.md
+!README.md
+
+.vscode
+.idea
+.DS_Store
+Thumbs.db

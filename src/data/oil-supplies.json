@@ -1,0 +1,36 @@
+{
+  "note": "Demo data: product names and prices are invented. Replace with your own supplier price list.",
+  "supplies": [
+    {
+      "orderNumber": "DEMO-1",
+      "orderedAt": "2026-01-01",
+      "supplier": "Example supplier",
+      "supplierNote": "",
+      "document": "example.pdf",
+      "discountPercent": 10,
+      "currency": "KZT",
+      "totalBeforeDiscountTiyn": 20000000,
+      "discountTiyn": 2000000,
+      "totalTiyn": 18000000,
+      "litersTotal": 200,
+      "lines": [
+        {
+          "row": 1,
+          "documentName": "200 L drum Kroon-Oil Example 5W-30",
+          "catalogName": "Kroon-Oil Example 5W-30",
+          "brand": "Kroon-Oil",
+          "volumeLiters": 200,
+          "quantity": 1,
+          "litersTotal": 200,
+          "unitPriceTenge": 200000,
+          "unitPriceTiyn": 20000000,
+          "totalBeforeDiscountTiyn": 20000000,
+          "discountTiyn": 2000000,
+          "totalTiyn": 18000000,
+          "costPerLiterTiyn": 90000,
+          "listPricePerLiterTiyn": 100000
+        }
+      ]
+    }
+  ]
+}

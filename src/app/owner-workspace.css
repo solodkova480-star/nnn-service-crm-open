@@ -1,0 +1,119 @@
+/* Owner workspace V2 — route-specific composition and data visualizations. */
+.owner-theme [hidden] { display:none!important; }
+.owner-theme { padding-bottom:64px; }
+.owner-theme .owner-intro { margin-bottom:26px;padding-bottom:0;border:0; }
+.owner-theme .owner-intro h1 { font-size:clamp(29px,2.7vw,42px);letter-spacing:-.055em; }
+.owner-theme .owner-intro p { font-size:14px; }
+.ow-header-actions { display:flex;align-items:center;gap:10px;flex-shrink:0; }
+.ow-intake-action { display:inline-flex;align-items:center;justify-content:center;gap:20px;color:#fff;background:#c74220;border:1px solid #c74220;border-radius:12px;min-height:46px;font-size:13px;font-weight:750;padding:11px 18px;text-decoration:none; }
+.ow-intake-action:hover { background:#ab3418; }
+.ow-tabs { display:flex;gap:5px;border-bottom:1px solid #dde3e9;margin:0 0 0;padding-bottom:0; }
+/* Быстрый переход по блокам раздела — липкая полоса под вкладками: страница
+   владельца длинная, склад и аудит лежат внизу, а листать через всё — долго. */
+.ow-quicknav { position:sticky;top:0;z-index:12;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 22px;padding:8px 0;background:rgba(244,246,249,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e4e9ef; }
+.ow-quicknav button, .ow-quicknav a { border:1px solid #dde3e9;background:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;color:#3c4a5c;display:inline-flex;align-items:center;gap:6px;text-decoration:none;cursor:pointer; }
+.ow-quicknav button:hover, .ow-quicknav a:hover { background:#fff1eb;border-color:#e4a28c;color:#af361a; }
+.ow-quicknav .ow-quicknav-link { margin-left:auto;background:#17212d;color:#fff;border-color:#17212d; }
+.ow-quicknav .ow-quicknav-link:hover { background:#2a3648;color:#fff; }
+.ow-quicknav .ow-quicknav-top { min-width:34px;justify-content:center; }
+.barrel-list-summary { grid-template-columns:1fr !important; }
+.barrel-list-summary small { grid-column:1; }
+@media (max-width: 720px) { .ow-quicknav { top:0; } .ow-quicknav .ow-quicknav-link { margin-left:0; } }
+.ow-tabs button { display:flex;align-items:center;gap:10px;min-height:56px;padding:14px 19px;border:0;border-bottom:3px solid transparent;border-radius:10px 10px 0 0;background:transparent;color:#5a687a;font-size:13px;font-weight:700;white-space:nowrap; }
+.ow-tabs button:hover { background:#eef1f5;color:#17212d; }
+/* Счётчик на вкладке: заканчивающиеся фильтры. */
+.ow-tabs button .ow-tab-alert { min-width:20px;padding:1px 6px;border-radius:999px;background:#c2410c;color:#fff;font-size:11px;font-style:normal;font-weight:800;line-height:18px;text-align:center; }
+/* Остаток детали: заканчивается / закончилось. */
+.stock-low { color:#b45309 !important;font-weight:750; }
+.ow-tabs button[aria-pressed=true] { background:#fff1eb;border-bottom-color:#c74220;color:#af361a; }
+.ow-tabs em { font-style:normal;font-size:11px;min-width:22px;border-radius:5px;background:#e6eaf0;color:#536173;padding:2px 6px; }
+.ow-period-row { display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 22px; }
+.ow-period-row .owner-period-switch { margin:0; }
+.ow-period-caption { display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#748090; }
+.ow-period-caption>span { width:6px;height:6px;border-radius:50%;background:#ba7450;margin-right:4px; }
+.ow-period-caption strong { color:#465568;font-weight:650; }
+.owner-theme .metric-grid { gap:16px;margin-bottom:24px; }
+.owner-theme .metric-grid .metric-card { padding:23px;min-height:178px;border-radius:18px;box-shadow:0 4px 18px #10182804; }
+.owner-theme .metric-grid .metric-card>span { font-size:13px; }
+/* Клиенты СТО: три плитки внутри панели — компактнее общих метрик, без пустой четвёртой колонки. */
+.owner-theme .ow-clients-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px; }
+.owner-theme .ow-clients-grid .metric-card { min-height:112px;padding:14px 16px;border-radius:14px; }
+.owner-theme .ow-clients-grid .metric-card>strong { font-size:clamp(20px,1.8vw,28px);margin:8px 0 6px; }
+.owner-theme .ow-clients-grid .metric-card small { font-size:12px; }
+@media (max-width:760px) { .owner-theme .ow-clients-grid { grid-template-columns:1fr; } }
+.owner-theme .metric-grid .metric-card>strong { margin:23px 0 17px;font-size:clamp(29px,2.8vw,40px);letter-spacing:-.06em; }
+.owner-theme .metric-grid .metric-card.dark { background:linear-gradient(135deg,#253448,#151d2a);border-color:#2d3a4c;position:relative;overflow:hidden; }
+.owner-theme .metric-grid .metric-card.dark::after { content:"";position:absolute;right:-25px;bottom:-60px;width:180px;height:180px;border:1px solid #ffffff16;border-radius:50%;box-shadow:0 0 0 25px #ffffff04,0 0 0 50px #ffffff03;pointer-events:none; }
+.ow-global-notice { margin-bottom:22px; }
+.ow-insights { display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:22px;margin-bottom:24px; }
+.ow-insights>.panel { padding:26px;min-width:0; }
+.ow-payment-total { display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;margin:24px 0; }
+.ow-payment-total>strong { font-size:31px;letter-spacing:-.05em;line-height:1.1; }
+.ow-payment-total>span { font-size:12px;color:#708093; }
+.ow-payment-stack { display:flex;gap:4px;height:18px;border-radius:6px;overflow:hidden;margin:0 0 22px;background:#edf0f4; }
+.ow-payment-stack>span { min-width:0; }
+.ow-payment-legend { display:grid;gap:17px; }
+.ow-payment-legend>div { display:flex;gap:10px;align-items:flex-start; }
+.ow-payment-legend i { width:9px;height:9px;border-radius:3px;margin-top:4px;flex-shrink:0; }
+.ow-payment-legend span { font-size:13px;font-weight:650; }
+.ow-payment-legend strong { font-size:14px;margin-left:auto;text-align:right; }
+.ow-payment-legend small { display:block;margin-top:5px;font-size:11px;color:#6c7a8b;font-weight:450; }
+.ow-chart-note { font-size:11px;line-height:1.65;color:#6f7b8a;border-top:1px solid #e9edf1;padding-top:17px;margin:20px 0 0; }
+.ow-team-bar { display:flex;gap:14px;align-items:flex-start;margin:27px 0; }
+.ow-avatar { display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#edf0f5;color:#53657d;font-size:16px;font-weight:750;flex-shrink:0; }
+.ow-team-bar>div { flex:1;min-width:0; }
+.ow-team-bar-title { display:flex;gap:12px;align-items:baseline;justify-content:space-between; }
+.ow-team-bar-title strong { font-size:13px; }
+.ow-team-bar-title b { font-size:16px;white-space:nowrap; }
+.ow-team-bar-title b small { font-weight:450;font-size:11px;color:#778594; }
+.ow-team-track { height:7px;background:#edf1f5;border-radius:10px;overflow:hidden;margin:12px 0 9px; }
+.ow-team-track i { display:block;height:100%;border-radius:10px; }
+.ow-team-bar>div>small { font-size:11px;color:#6c7a8b; }
+.ow-text-action { display:flex;align-items:center;gap:13px;padding:11px 0;min-height:44px;border:0;background:transparent;color:#bc3d1d;font-size:12px;font-weight:750; }
+.ow-text-action:hover { color:#8e2b15; }
+.owner-theme .ow-content-grid { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px; }
+.ow-content-grid>.orders-table-card { grid-column:1/-1;min-width:0;max-width:100%; }
+.ow-content-grid>.stack { display:contents; }
+.owner-theme[data-owner-view=team] .ow-content-grid { grid-template-columns:minmax(0,1fr); }
+.owner-theme[data-owner-view=settings] .ow-content-grid { align-items:start; }
+.owner-theme[data-owner-view=inventory] .ow-content-grid { display:none; }
+.ow-content-grid .owner-mechanics .owner-settings-form { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.ow-content-grid .owner-mechanics .owner-settings-actions { grid-column:1/-1; }
+.ow-content-grid .owner-mechanics .mechanic-row { align-items:start; }
+.ow-content-grid .owner-mechanics .mechanic-row>div { flex:1;min-width:0; }
+.ow-content-grid .owner-mechanics .mechanic-actions { margin-top:14px; }
+.ow-search { display:flex;align-items:center;gap:11px;max-width:100%;border:1px solid #dbe2eb;background:#f8fafc;border-radius:12px;padding:0 14px;min-height:48px;margin:16px 0 23px;color:#7b8898; }
+.ow-search svg { flex-shrink:0; }
+.ow-search input { flex:1;min-width:0;width:100%;border:0!important;background:transparent!important;box-shadow:none!important;outline:0;min-height:46px;padding:10px 0;font-size:13px;font-weight:450; }
+.ow-search:focus-within { border-color:#c74220;box-shadow:0 0 0 3px #e8552e12; }
+.ow-result-count { white-space:nowrap;color:#6b7b8d;background:#f1f4f7;border-radius:7px;padding:6px 9px;font-size:12px; }
+.ow-disclosure>summary { display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;min-height:60px; }
+.ow-disclosure>summary::-webkit-details-marker { display:none; }
+.ow-disclosure>summary>span:not(.ow-disclosure-icon) { flex:1; }
+.ow-disclosure>summary>svg { flex-shrink:0;color:#75849a;transition:transform .18s; }
+.ow-disclosure[open]>summary>svg { transform:rotate(180deg); }
+.ow-disclosure>summary strong { display:block;font-size:15px;line-height:1.4; }
+.ow-disclosure>summary small { display:block;margin-top:5px;color:#6e7d90;font-size:12px; }
+.ow-disclosure-icon { display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fff0e8;color:#bd3f20;flex-shrink:0; }
+.ow-disclosure-body { padding-top:23px;margin-top:19px;border-top:1px solid #e2e7ed; }
+.ow-disclosure-inset { margin:21px 0;padding:14px 17px;border-radius:14px;background:#f8fafc;border:1px solid #e0e6ee; }
+.ow-disclosure-inset .ow-disclosure-body { background:transparent; }
+.ow-inline-message { color:#46637c;background:#edf5fb;border:1px solid #d6e5f0;padding:13px 16px;border-radius:12px;font-size:13px;margin:16px 0; }
+.owner-theme .orders-table-card th { white-space:nowrap;font-size:11px;letter-spacing:.04em; }
+.owner-theme .orders-table-card td { padding:16px 12px; }
+.owner-theme .orders-table-card tr:hover td { background:#f8fafc; }
+.owner-theme .owner-settings-form>label input,.owner-theme .field-grid>label input { min-height:46px; }
+@media(max-width:1200px) { .owner-theme .owner-intro { align-items:flex-start; }.ow-header-actions { flex-wrap:wrap;justify-content:flex-end; }.ow-tabs button { padding:13px;gap:8px;font-size:12px; }.ow-period-caption { display:none; }.ow-insights { grid-template-columns:1fr 1fr;gap:16px; }.ow-insights>.panel { padding:21px; }.owner-theme .metric-grid .metric-card { padding:20px; } }
+@media(max-width:760px) { .owner-theme .owner-intro h1 { font-size:30px; }.ow-header-actions { justify-content:flex-start;width:100%; }.ow-tabs { display:grid;grid-template-columns:1fr 1fr;gap:7px;border:0;margin-bottom:23px; }.ow-tabs button { border:1px solid #dde4ec;border-radius:11px;justify-content:flex-start;background:white;font-size:12px;min-height:51px;padding:12px; }.ow-tabs button[aria-pressed=true] { border:1px solid #e4ad9d;box-shadow:inset 3px 0 #c74220; }.ow-tabs em { margin-left:auto; }.ow-period-row { margin-bottom:18px; }.ow-insights { grid-template-columns:1fr;gap:17px; }.owner-theme .ow-content-grid { grid-template-columns:1fr;gap:17px; }.owner-theme .metric-grid { gap:12px; }.owner-theme .metric-grid .metric-card { min-height:156px; }.ow-content-grid .owner-mechanics .owner-settings-form { grid-template-columns:1fr; }.ow-search input { font-size:16px; }.ow-disclosure>summary strong { font-size:14px; }.ow-disclosure>summary small { font-size:11px; }.ow-disclosure-inset { padding:12px; }.ow-payment-total { margin:22px 0; }.ow-payment-total>strong { font-size:30px; } }
+@media(prefers-reduced-motion:reduce) { .ow-disclosure>summary>svg { transition:none; } }
+
+/* Оценки клиентов: разбивка по звёздам и свежие комментарии. */
+.ow-rating-bars { display: grid; gap: 6px; margin: 8px 0 12px; }
+.ow-rating-bars > div { display: grid; grid-template-columns: 36px 1fr 32px; align-items: center; gap: 10px; font-size: 13px; }
+.ow-rating-bars i { display: block; height: 8px; border-radius: 6px; background: #eef0f3; overflow: hidden; }
+.ow-rating-bars b { display: block; height: 100%; border-radius: 6px; }
+.ow-rating-bars small { text-align: right; color: #6b7785; }
+.ow-rating-row { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; background: #f6f7f9; margin-top: 8px; font-size: 13px; }
+.ow-rating-row.is-low { background: #fdeeed; }
+.ow-rating-row strong { color: #f2a51a; letter-spacing: 1px; }
+.ow-rating-row small { color: #6b7785; }

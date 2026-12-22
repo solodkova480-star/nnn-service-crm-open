@@ -1,0 +1,221 @@
+/*
+ * «День по операциям» (/owner/day). Все классы с приставкой dr-: стили
+ * страницы подгружаются вместе с маршрутом и остаются в документе после
+ * перехода на другой экран, поэтому общие имена задели бы соседние страницы.
+ * Цвета — из токенов CRM (redesign.css); свои только цвета ролей, чтобы
+ * менеджер, механик, владелец и система различались с первого взгляда.
+ */
+.dr-page {
+  --dr-manager-dot: #3d8fd6; --dr-manager-soft: #e6f1fb; --dr-manager-ink: #245f93;
+  --dr-mechanic-dot: #5fa52a; --dr-mechanic-soft: #eaf6df; --dr-mechanic-ink: #2f6b12;
+  --dr-owner-dot: #e0a02e; --dr-owner-soft: #fff1dc; --dr-owner-ink: #8a4f06;
+  --dr-system-dot: #9aa5b3; --dr-system-soft: #eef1f5; --dr-system-ink: #4f5d6e;
+  --dr-warn-soft: #fff7e9; --dr-warn-line: #eed8b5; --dr-warn-ink: #8d5b1a; --dr-warn-mark: #e39a1c;
+  --dr-bad-soft: #fff0f0; --dr-bad-line: #f1cbcf; --dr-bad-ink: #a52b34; --dr-bad-mark: #c2303a;
+  --dr-row-line: #edf0f4;
+}
+
+.dr-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* Шапка: название, крупная дата, листание дней. */
+.dr-page .dr-intro { align-items: flex-end; flex-wrap: wrap; gap: 16px 24px; }
+.dr-intro-text { min-width: 0; }
+.dr-page .dr-intro .dr-date { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin: 4px 0 0; font-size: clamp(20px, 2.1vw, 26px); font-weight: 800; letter-spacing: -.03em; line-height: 1.25; color: var(--ink); }
+.dr-date > svg { color: var(--accent-strong); }
+.dr-today { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); }
+.dr-controls { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; min-width: 0; }
+.dr-daynav, .dr-controls-row { display: flex; gap: 6px; min-width: 0; }
+.dr-nav-button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 46px; min-width: 46px; padding: 8px 13px; border: 1px solid #d5dce5; border-radius: 10px; background: #fff; color: #344258; font-size: 13px; font-weight: 750; white-space: nowrap; }
+.dr-nav-button:hover:not(:disabled) { border-color: #aebbc9; background: #f2f5f9; color: var(--ink); }
+.dr-nav-button:disabled { color: #8b96a5; background: #f4f6f9; cursor: default; }
+.dr-date-field { display: flex; min-width: 0; }
+.dr-date-field input { min-height: 46px; width: 100%; min-width: 150px; padding: 0 12px; border: 1px solid #d5dce5; border-radius: 10px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dr-date-field input:hover { border-color: #aebbc9; }
+.dr-page .dr-refresh { min-height: 46px; padding-inline: 14px; }
+
+/* Состояния: вход, ошибка, устаревший снимок. */
+.dr-page .dr-state { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 10px 12px; margin: 0 0 22px; padding: 14px 16px; }
+.dr-state > div { flex: 1; min-width: min(100%, 220px); }
+.dr-state strong { display: block; font-weight: 800; }
+.dr-state small { display: block; margin-top: 3px; font-size: 13px; font-weight: 600; line-height: 1.5; }
+
+.dr-body { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+.dr-section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.dr-section h2 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -.025em; line-height: 1.3; }
+.dr-section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.dr-calm { margin: 0; font-size: 14px; color: var(--muted); }
+
+.dr-summary { margin: 0; max-width: 90ch; padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 14px; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--ink-2); overflow-wrap: anywhere; }
+
+/* Плитки итогов. */
+.dr-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+.dr-tile { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 3px 9px rgb(23 33 45 / 2%); }
+.dr-tile-label { font-size: 12px; font-weight: 750; color: #5e6c7e; }
+.dr-tile strong { font-size: clamp(21px, 2vw, 27px); font-weight: 800; letter-spacing: -.04em; line-height: 1.2; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; color: var(--ink); }
+.dr-tile small { font-size: 12px; font-weight: 600; line-height: 1.45; color: var(--muted); }
+.dr-tile.is-warn { background: var(--dr-warn-soft); border-color: var(--dr-warn-line); }
+.dr-tile.is-warn strong { color: var(--dr-warn-ink); }
+.dr-tile.is-bad { background: var(--dr-bad-soft); border-color: var(--dr-bad-line); }
+.dr-tile.is-bad strong { color: var(--dr-bad-ink); }
+
+/* По людям. */
+.dr-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; align-items: start; }
+.dr-person { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 3px 9px rgb(23 33 45 / 2%); }
+.dr-person-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dr-person-head h3 { display: inline-flex; align-items: center; gap: 9px; min-width: 0; margin: 0; font-size: 16px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+.dr-dot { flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--dr-system-dot); }
+.dr-person.is-manager .dr-dot { background: var(--dr-manager-dot); }
+.dr-person.is-mechanic .dr-dot { background: var(--dr-mechanic-dot); }
+.dr-person.is-owner .dr-dot { background: var(--dr-owner-dot); }
+.dr-count { flex-shrink: 0; padding: 4px 9px; border-radius: 999px; background: var(--dr-system-soft); color: #46566a; font-size: 12px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dr-acts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.dr-acts li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; font-size: 14px; line-height: 1.45; }
+.dr-acts time { padding-top: 1px; font-size: 13px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dr-acts .dr-money { display: inline-block; margin-top: 4px; }
+/* display:flex у summary убирает родной треугольник раскрытия — рисуем свою
+   стрелку, как у раскрывашек CRM, и меняем надпись на «Скрыть», когда открыто. */
+.dr-person-more > summary { display: flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; list-style: none; font-size: 13px; font-weight: 750; color: #344258; }
+.dr-person-more > summary::-webkit-details-marker { display: none; }
+.dr-person-more > summary:hover { color: var(--ink); }
+.dr-more-chevron { flex-shrink: 0; transition: transform .15s; }
+.dr-person-more[open] .dr-more-chevron { transform: rotate(90deg); }
+.dr-person-more:not([open]) .dr-more-hide, .dr-person-more[open] .dr-more-show { display: none; }
+.dr-person-more[open] > summary { margin-bottom: 10px; }
+
+/* Общие кусочки события. */
+.dr-what { font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.dr-sub { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+.dr-money { font-weight: 750; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink); }
+.dr-money.is-paid { color: var(--success); }
+.dr-money.is-debt { color: var(--dr-warn-ink); font-weight: 800; }
+.dr-money.is-refund { color: var(--dr-bad-ink); }
+.dr-money.is-neutral { color: var(--muted); }
+.dr-tone { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; vertical-align: 1px; }
+.dr-tone.is-error { background: var(--dr-bad-mark); }
+.dr-tone.is-warning { background: var(--dr-warn-mark); }
+.dr-who { display: inline-block; padding: 3px 9px; border-radius: 8px; font-size: 12px; font-weight: 800; white-space: nowrap; background: var(--dr-system-soft); color: var(--dr-system-ink); }
+.dr-who.is-manager { background: var(--dr-manager-soft); color: var(--dr-manager-ink); }
+.dr-who.is-mechanic { background: var(--dr-mechanic-soft); color: var(--dr-mechanic-ink); }
+.dr-who.is-owner { background: var(--dr-owner-soft); color: var(--dr-owner-ink); }
+
+/* На что посмотреть: цветная полоса слева по важности. */
+.dr-flags { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.dr-flag { position: relative; overflow: hidden; padding: 14px 16px 14px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.dr-flag::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--dr-system-dot); }
+.dr-flag.is-bad { background: #fffafa; border-color: var(--dr-bad-line); }
+.dr-flag.is-bad::before { background: var(--dr-bad-mark); }
+.dr-flag.is-warn { background: #fffdf8; border-color: var(--dr-warn-line); }
+.dr-flag.is-warn::before { background: var(--dr-warn-mark); }
+.dr-flag strong { display: block; margin-bottom: 3px; font-size: 15px; font-weight: 800; line-height: 1.4; color: var(--ink); }
+.dr-flag p { margin: 0; font-size: 14px; line-height: 1.55; color: #3c4a5c; overflow-wrap: anywhere; }
+
+/* Лента: чипы-фильтры, таблица на широком экране, карточки на узком. */
+.dr-feed { container-type: inline-size; }
+.dr-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.dr-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #d5dce5; border-radius: 999px; background: #fff; color: #344258; font-size: 13px; font-weight: 750; }
+.dr-chip:hover { border-color: #aebbc9; background: #f2f5f9; color: var(--ink); }
+.dr-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.dr-chip-count { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--dr-system-soft); color: #46566a; font-size: 11px; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; }
+.dr-chip[aria-pressed="true"] .dr-chip-count { background: rgb(255 255 255 / 18%); color: #fff; }
+.dr-page .dr-system-toggle { min-height: 44px; }
+
+.dr-table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.dr-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+.dr-table thead th { padding: 12px 14px; background: #f7f9fb; border-bottom: 1px solid var(--line); text-align: left; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.dr-table tbody th, .dr-table tbody td { padding: 11px 14px; border-bottom: 1px solid var(--dr-row-line); text-align: left; vertical-align: top; }
+.dr-table tbody tr:last-child > * { border-bottom: 0; }
+/* Глобальные th/td CRM (globals.css, redesign.css) задают заголовочный вид:
+   11 px, серый, капс, фон шапки. Время строки — то, по чему владелец
+   пробегает ленту глазами, поэтому здесь всё это сбрасывается явно. */
+.dr-table tbody th { width: 1%; font-size: 14px; font-weight: 800; color: var(--ink); background: transparent; text-transform: none; letter-spacing: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dr-table tbody td { font-size: inherit; }
+.dr-table tbody td:nth-child(2) { width: 1%; white-space: nowrap; }
+.dr-table tbody td:last-child { width: 1%; text-align: right; white-space: nowrap; }
+.dr-table thead th:last-child { text-align: right; }
+.dr-table tbody .dr-run td:last-child { width: auto; text-align: left; white-space: normal; }
+.dr-row.is-system > * { background: #fafbfc; }
+.dr-row.is-system .dr-what, .dr-card.is-system .dr-what { font-weight: 650; color: #4f5d6e; }
+.dr-row.is-warning > th { box-shadow: inset 3px 0 var(--dr-warn-mark); }
+.dr-row.is-error > th { box-shadow: inset 3px 0 var(--dr-bad-mark); }
+.dr-row.is-error .dr-what, .dr-card.is-error .dr-what { color: var(--dr-bad-ink); }
+
+.dr-run-button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 44px; padding: 8px 12px; border: 1px dashed #cfd7e1; border-radius: 10px; background: #fff; color: inherit; text-align: left; font: inherit; }
+.dr-run-button:hover { border-color: #9aa8b8; background: #f2f5f9; }
+/* Обёртки ленты режут всё, что за краем: рамку фокуса рисуем внутрь. */
+.dr-run-button:focus-visible { outline-offset: -3px; }
+
+.dr-cards { display: none; list-style: none; margin: 0; padding: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.dr-card { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 12px 14px; border-bottom: 1px solid var(--dr-row-line); font-size: 14px; line-height: 1.45; }
+.dr-card:last-child { border-bottom: 0; }
+.dr-card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
+.dr-card-top time, .dr-card-time { font-weight: 800; font-variant-numeric: tabular-nums; }
+.dr-card-top .dr-money { margin-left: auto; }
+.dr-card .dr-who { white-space: normal; }
+.dr-card.is-system { background: #fafbfc; }
+.dr-card.is-warning { box-shadow: inset 3px 0 var(--dr-warn-mark); }
+.dr-card.is-error { box-shadow: inset 3px 0 var(--dr-bad-mark); }
+.dr-card.dr-run { padding: 8px 10px; }
+
+@container (max-width: 640px) {
+  .dr-table-wrap { display: none; }
+  .dr-cards { display: block; }
+}
+
+.dr-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 40px 20px; background: var(--surface); border: 1px dashed #cfd7e1; border-radius: 18px; text-align: center; color: var(--muted); }
+.dr-empty svg { color: #9aa5b3; }
+.dr-empty strong { font-size: 18px; font-weight: 800; color: var(--ink); }
+.dr-empty p { margin: 0; max-width: 52ch; font-size: 14px; line-height: 1.55; }
+.dr-empty.is-incomplete { background: var(--dr-warn-soft); border: 1px solid var(--dr-warn-line); }
+.dr-empty.is-incomplete svg { color: var(--dr-warn-mark); }
+.dr-empty.is-incomplete .refresh-button { margin-top: 6px; }
+
+.dr-note { margin: 0; max-width: 90ch; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.6; color: var(--muted); }
+.dr-note strong { color: var(--ink-2); }
+
+/* Скелет загрузки: те же сетки, что у отчёта, — экран не прыгает, когда приходят данные. */
+.dr-sk { display: block; border-radius: 12px; background: linear-gradient(90deg, #e9edf2 25%, #f4f6f9 37%, #e9edf2 63%); background-size: 400% 100%; animation: dr-shimmer 1.4s ease-in-out infinite; }
+.dr-sk-date { display: inline-block; width: 220px; max-width: 60vw; height: 26px; border-radius: 8px; }
+.dr-sk-line { width: min(100%, 640px); height: 18px; }
+.dr-skeleton .dr-sk-line.is-short { width: min(70%, 420px); margin-top: -18px; }
+.dr-sk-tile { height: 112px; border-radius: 16px; }
+.dr-sk-card { height: 220px; border-radius: 16px; }
+.dr-sk-table { height: 280px; border-radius: 16px; }
+@keyframes dr-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+@media (max-width: 760px) {
+  .dr-controls { width: 100%; justify-content: stretch; }
+  .dr-daynav { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); width: 100%; }
+  .dr-nav-button { min-width: 0; padding-inline: 10px; }
+  .dr-controls-row { width: 100%; }
+  .dr-date-field { flex: 1; }
+  .dr-date-field input { min-width: 0; font-size: 16px; }
+}
+
+@media (max-width: 560px) {
+  .dr-body { gap: 24px; }
+  .dr-summary { padding: 12px 14px; font-size: 14px; }
+  .dr-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .dr-tile { padding: 13px 14px; border-radius: 14px; }
+  .dr-tile strong { font-size: 19px; }
+  .dr-person { padding: 15px; border-radius: 14px; }
+  .dr-acts li { grid-template-columns: 44px minmax(0, 1fr); gap: 8px; }
+  .dr-flag { padding: 12px 14px 12px 20px; }
+  /* На 360 px пять чипов укладываются в две строки, а не в три. */
+  .dr-chips { gap: 6px; }
+  .dr-chip { gap: 6px; padding: 0 10px; }
+  .dr-chip-count { min-width: 20px; padding: 1px 6px; }
+}
+
+@media (max-width: 340px) {
+  .dr-tiles { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dr-sk { animation: none; }
+}
+
+@media print {
+  .dr-controls, .dr-chips, .dr-system-toggle { display: none !important; }
+  .dr-table-wrap { display: block !important; overflow: visible; }
+  .dr-cards { display: none !important; }
+}

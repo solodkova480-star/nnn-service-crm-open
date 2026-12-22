@@ -1,0 +1,70 @@
+{
+  "note": "Demo data: product names and prices are invented. Replace with your own supplier price list.",
+  "sourceFile": "example",
+  "sourcePages": 1,
+  "extractedAt": "2026-01-01T00:00:00.000Z",
+  "pricingRule": "Use 1 L package when available",
+  "productCount": 2,
+  "products": [
+    {
+      "brand": "CWORKS",
+      "name": "CWORKS Example 5W-30",
+      "viscosity": "5W-30",
+      "approvals": "API SP; ACEA C3",
+      "category": "engine_oil",
+      "pricePerLiterTiyn": 100000,
+      "sourcePage": 1,
+      "sourceFile": "example",
+      "packages": [
+        {
+          "volumeLiters": 1,
+          "priceTenge": 1000,
+          "pricePerLiterTiyn": 100000,
+          "sourceRow": 1
+        },
+        {
+          "volumeLiters": 4,
+          "priceTenge": 4000,
+          "pricePerLiterTiyn": 100000,
+          "sourceRow": 2
+        },
+        {
+          "volumeLiters": 200,
+          "priceTenge": 180000,
+          "pricePerLiterTiyn": 90000,
+          "sourceRow": 3
+        }
+      ]
+    },
+    {
+      "brand": "CWORKS",
+      "name": "CWORKS Example 0W-20",
+      "viscosity": "0W-20",
+      "approvals": "API SP; ILSAC GF-6A",
+      "category": "engine_oil",
+      "pricePerLiterTiyn": 100000,
+      "sourcePage": 1,
+      "sourceFile": "example",
+      "packages": [
+        {
+          "volumeLiters": 1,
+          "priceTenge": 1000,
+          "pricePerLiterTiyn": 100000,
+          "sourceRow": 4
+        },
+        {
+          "volumeLiters": 4,
+          "priceTenge": 4000,
+          "pricePerLiterTiyn": 100000,
+          "sourceRow": 5
+        },
+        {
+          "volumeLiters": 200,
+          "priceTenge": 180000,
+          "pricePerLiterTiyn": 90000,
+          "sourceRow": 6
+        }
+      ]
+    }
+  ]
+}

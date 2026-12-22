@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="128" fill="#10231b"/>
+  <rect x="66" y="154" width="380" height="204" rx="46" fill="#b8f34a"/>
+  <text x="256" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="112" font-weight="900" fill="#10231b">NNN</text>
+  <text x="256" y="326" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="9" fill="#10231b">SERVICE</text>
+</svg>

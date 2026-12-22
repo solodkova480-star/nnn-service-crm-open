@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": [
+    "bom1"
+  ],
+  "crons": [
+    {
+      "path": "/api/reminders/process",
+      "schedule": "*/15 4-15 * * *"
+    },
+    {
+      "path": "/api/maintenance/cleanup",
+      "schedule": "30 22 * * 6"
+    },
+    {
+      "path": "/api/owner/daily-digest",
+      "schedule": "0 15 * * *"
+    },
+    {
+      "path": "/api/cron/close-shifts",
+      "schedule": "5 18 * * *"
+    }
+  ]
+}

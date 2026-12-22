@@ -1,0 +1,1769 @@
+{
+  "note": "Допуски масел, сверенные с сайтами и техлистами производителей 18.09.2026 (каталог целиком: United Oil, Kroon-Oil, Divinol, Euro Gulf, CWORKS; первая сверка позиций со склада — 14.09.2026). Источник — только документ производителя (карточка каталога, PDS/TDS): магазины и агрегаторы не в счёт. В approvals — классы качества (API/ACEA/ILSAC/JASO) и официальные одобрения OEM; в meets — то, что производитель в техлисте называет «соответствует требованиям / подходит для» без одобрения: подбор показывает такое совпадение как заявление производителя масла, а не как допуск. Позиции not_found (карточки у производителя больше нет) сюда не записаны — их каталожная строка остаётся как есть.",
+  "checkedOn": "2026-09-18",
+  "statuses": {
+    "verified": "Каталог сходится с документом производителя; строка допусков уточнена по нему.",
+    "corrected": "У производителя иначе, чем было в каталоге (меньше, больше или другие классы). Строка заменена на подтверждённую.",
+    "unconfirmed": "Производитель такой продукт или такую спецификацию не подтверждает. Допуски сняты: подбор не должен обещать то, чего нет."
+  },
+  "products": [
+    {
+      "name": "CWORKS SUPERIA 0W-20",
+      "status": "verified",
+      "approvals": "API SP; ILSAC GF-6A",
+      "warning": "Производитель также рекомендует: Бензиновые и гибридные двигатели, авто с системой Старт-Стоп, где предписаны SAE 0W-20 и API SP/ILSAC GF-6A или более ранние.",
+      "sourceUrl": "https://cworks-ru.com/catalog/oils/motornoe-maslo-cworks-superia-oil/superia-0w-20/",
+      "pdsUrl": "https://cworks-ru.com/upload/iblock/e75/CWORKS%20SUPERIA%200W-20%20SP%20Rus.pdf",
+      "officialName": "SUPERIA CWORKS MOTOR OIL 0W-20 SP/GF-6A (CWORKS OIL SUPERIA 0W-20, арт. A11SR1001/1004/1020/1200)"
+    },
+    {
+      "name": "CWORKS SUPERIA 5W-30",
+      "status": "verified",
+      "approvals": "API SP; API CF; ILSAC GF-6A",
+      "warning": "OEM-допусков нет (ни ACEA, ни MB/VW/GM dexos). Только API SP/CF + ILSAC GF-6A — для японцев/корейцев по API норм, для европейцев с требованием ACEA C3/dexos2 не подходит. Производитель также рекомендует: Бензиновые и дизельные двигатели легковых авто, в т.ч. большого объёма, Старт-Стоп и гибриды, где предписаны SAE 5W-30 и API SP/CF или более ранние.",
+      "sourceUrl": "https://cworks-ru.com/catalog/oils/motornoe-maslo-cworks-superia-oil/superia-5w-30/",
+      "pdsUrl": "https://cworks-ru.com/upload/iblock/784/CWORKS%20SUPERIA%205W-30%20SP%20Rus.pdf",
+      "officialName": "SUPERIA CWORKS MOTOR OIL 5W-30 SP/CF (CWORKS OIL SUPERIA 5W-30, арт. A13SR1001/1004/1020/1200)"
+    },
+    {
+      "name": "CWORKS SUPERIA 5W-40",
+      "status": "verified",
+      "approvals": "API SP; API CF",
+      "warning": "Нет ACEA A3/B4, MB 229.x, VW 502/505 — для европейских авто с такими требованиями не подбирать. Карточка example.com пишет «API SP/GF» — это ошибка магазина, ILSAC у 5W-40 нет. Производитель также рекомендует: Современные бензиновые и дизельные двигатели, где предписаны SAE 5W-40 и API SP/CF или более ранние.",
+      "sourceUrl": "https://cworks-ru.com/catalog/oils/motornoe-maslo-cworks-superia-oil/superia%205w-40/",
+      "pdsUrl": "https://cworks-ru.com/upload/iblock/83a/CWORKS%20SUPERIA%205W-40%20Rus.pdf",
+      "officialName": "SUPERIA CWORKS MOTOR OIL 5W-40 SP/CF (CWORKS OIL SUPERIA 5W-40, арт. A13SR2001/2004/2020/2200)"
+    },
+    {
+      "name": "CWORKS SUPERIA ATF WS",
+      "status": "unconfirmed",
+      "approvals": "",
+      "warning": "Продукта «SUPERIA ATF WS» у CWORKS нет — в линейке SUPERIA только Multi ATF, Multi CVTF и 80W-90. Отдельная ATF WS есть лишь в корейской линейке CWORKS HANGUK OIL. Уточни по канистре, что реально на складе: Hanguk ATF WS или Superia Multi ATF. Toyota WS и весь список OEM в техлисте — «соответствует требованиям», а не одобрение Toyota/ZF/Honda.",
+      "sourceUrl": "https://cworks-ru.com/catalog/oils/transmissionnoe-maslo-cworks-hanguk-oil/hanguk-atf-ws/",
+      "pdsUrl": "https://cworks-ru.com/upload/iblock/e19/9t4xw5wlj2kohthp3pj064oh81s0f8be/CWORKS%20HANGUK%20OIL%20ATF%20WS.pdf",
+      "officialName": "Не существует. Ближайшие: CWORKS HANGUK OIL ATF WS (Корея, арт. A22HR3001/3004/3020/3200) или CWORKS OIL SUPERIA Multi ATF (Toyota WS в списке совместимости)"
+    },
+    {
+      "name": "CWORKS SUPERIA MULTI ATF",
+      "status": "corrected",
+      "approvals": "JASO M315 Type 1A; JASO M315 Type 1A-LV; JASO M315 Type 2A",
+      "meets": "Toyota Auto Fluid D-II/D-III, Type T-II/T-III/T-IV, WS, JWS 3309/3314/3317; Nissan Matic Fluid C/D/J/S, Matic Special N4; Honda Ultra ATF, ATF II, ATF-Z1, ATF DW-1; Mazda D2, D3, ATF S1, M-III, F-1, MV, N1, JWS3317, ATF-FZ; Isuzu Dexron-II, ATF-SP, ATF-II, ATF-III; Suzuki Dexron-II, AT Oil 5D06/2384K/3314/3317, JWS 3309; Subaru Dexron-II, Subaru ATF, ATF (5A/T), ECVT Fluid (AT); Hino Blue Ribbon ATF; Fuso ATF, ATF-A4; Hyundai/Kia SP-III, SP-IV; Allison C-4; Esso LT71141",
+      "warning": "В каталоге допусков не было — добавлены. Единственная спецификация — JASO M315 Type 1A/1A-LV/2A; весь список OEM (Toyota WS, Hyundai SP-IV, Dexron и т.д.) — это «◎ можно применять» от производителя, а не официальные одобрения OEM. Для DCT/роботов не применять. Нет Dexron VI, Mercon LV, ZF 8HP. Производитель также рекомендует: Mitsubishi DiaQueen ATF-II, SP, SP-II, SP-IIM, SP-III (AT), ATF-AW, ATF-PA, ATF J2/J3, ATF SK; Daihatsu Amix D-II, D-III, D-III SP; GM авто до 2005 м.г. включительно; Ford авто до 2006 м.г. включительно, кроме Type F и др..",
+      "sourceUrl": "https://cworks-ru.com/catalog/oils/transmissionnoe-maslo-cworks-oil-superia/superia%20multi-atf/",
+      "pdsUrl": "https://cworks-ru.com/upload/iblock/69e/CWORKS%20SUPERIA%20ATF%20Rus.pdf",
+      "officialName": "SUPERIA CWORKS MULTI ATF (CWORKS OIL SUPERIA Multi ATF, арт. A22SR1001/1004/1020/1200)"
+    },
+    {
+      "name": "CWORKS SUPERIA MULTI CVTF",
+      "status": "corrected",
+      "approvals": "",
+      "meets": "Toyota CVTF TC, CVTF FE; Nissan NS-1, NS-2, NS-3; Honda Z-1, HMMF, HCF-2; Mitsubishi DiaQueen SP-III, CVTF-J1, CVTF-J4, CVTF-J4+; Mazda JWS 3320; Subaru ECVT, iCVT, Lineartronic Chain CVT, CVT Lineartronic II; Daihatsu Ammix CVT, CVT Fluid DC, CVT Fluid DFE; Suzuki CVTF TC/3320, NS-2, CVT Green 1&2; Hyundai/Kia CVT J1; GM DEX-CVT; Dodge/Jeep/Chrysler NS-2, CVTF+4; BMW Mini Cooper EZL 799; Audi Multitronic Chain CVT",
+      "warning": "Весь список в каталоге стоял как допуски — на деле это таблица «◎ Рекомендовано к применению» из техлиста (2021.3 ver), официальных одобрений Nissan/Honda/Toyota нет, спецификаций JASO для CVT не заявлено. Не лить в Honda Fit/Jazz 2001–2007 со стартовым сцеплением (Z-1/HMMF) — прямой запрет производителя. На свежих вариаторах с гарантией лучше оригинал.",
+      "sourceUrl": "https://cworks-ru.com/catalog/oils/transmissionnoe-maslo-cworks-oil-superia/superia%20multi-cvtf/",
+      "pdsUrl": "https://cworks-ru.com/upload/iblock/2b7/CWORKS%20SUPERIA%20CVTF%20Rus.pdf",
+      "officialName": "SUPERIA CWORKS MULTI CVTF (CWORKS OIL SUPERIA Multi CVTF, арт. A22SR2001/2004/2020/2200)"
+    },
+    {
+      "name": "Divinol ATF Premium VI",
+      "status": "corrected",
+      "approvals": "Dexron VI; Dexron III G/H; Dexron II D; Dexron TASA; Ford Mercon V; JASO 1A",
+      "meets": "Allison C4/TES 295/TES 389/TES 468; DTFR 13C150/13C160/13C170/13C180; MB 236.3/236.5/236.6/236.7/236.8/236.9/236.10/236.11/236.41/236.81/236.91; MAN 339A/339D/339F/339 L1/339 V1/V2/339 Z2/Z3; Chrysler ATF+/+2/+3/+4; Honda ATF-Z1; ZF 5-speed (S671 090 170), ZF 6-speed (S671 090 255); Suzuki 3314, Suzuki 3317; JWS 3309; Voith 55.6336.XX (G1363), Voith 55.6335.XX (G607); Isuzu ATF III, Isuzu; Renault Matic D2; Saab 3309 – T-IV; SsangYong DSIH 5M-66; Porsche , 000 043 204 63, 000 043 210 54, 000 043 305 42, 999 917 547 00, 958 300 901 00; Idemitsu K17, ATF HP; Jaguar JLM 20238, JLM 21044, K17, WSSM2C922-A1; Stellantis 68218925AB; Hyundai/Kia SP-II/SP-III/SP-IV; Iveco 500042124; Mazda ATF M III, ATF M V, Type T-IV, F-1; Mitsubishi ATF-J2, SP (MS991156), SP-II, SP-III; Nissan/Infiniti N402, Matic D/J/K; Toyota/Lexus/Scion D-II/T-III/T-IV; Subaru ATF HP, Subaru; Volvo , 1161540; Volvo 6-Speed; Volvo CE 97340/97341/97342; VW G 052 025/G 052 162/G 052 540/G 052 990/G 055 025/G US 000 162; ZF TE-ML 03D/03M/05L/09/11A/11B/14B/14C/21L",
+      "warning": "Официальных одобрений OEM нет — все Allison/Chrysler/Honda/Hyundai/Toyota/ZF и пр. это рекомендации Divinol. Dexron VI и Mercon V помечены звёздочкой: по вязкости не соответствуют (это не низковязкостная ATF), Hyundai/Kia SP-IV RR у производителя не заявлен (он у версии VI LV). Производитель также рекомендует: BMW/MINI , 81 22 9 407 858/859, 83 22 0 024 249/359, 83 22 0 026 922, 83 22 0 402 413, 83 22 0 403 248/249, 83 22 7 542 290, 83 22 9 407 765, 83 22 9 407 807; PSA.",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-atf-premium-vi/",
+      "officialName": "Divinol ATF Premium VI (Art. 51810)"
+    },
+    {
+      "name": "Divinol ATF Premium VI LV",
+      "status": "corrected",
+      "approvals": "Dexron VI; Dexron HP; Mercon LV; JASO 1-A; JASO 1-A-LV",
+      "meets": "MB 236.12/236.14/236.15/236.41; MB 236.82; VW G 052 162; VW G 055 005; VW G 055 162; VW G 055 540; VW G 060 162; Porsche ; 000 043 305 43; 000 043 305 54; 000 043 306 24; 958 300 540 00; Chrysler 68043742AA; Toyota WS; Nissan Matic-S; Nissan Matic-W; Mitsubishi SP-IV; Dia Queen ATF-PA; ATF-J3; Fiat 9.55550-AV5; Hyundai/Kia SP-IV; SPH-IV; SP-IV M; SP-IV RR; Hyundai NWS-9638; Honda DW-1; Honda Type 3 & 3.1; JWS 3324; Aisin Warner AW-1; Saab 93 165 147 AW1; Bentley JNV 862 564; Mazda ATF FZ; Mazda ATF 3.1; Jaguar 02JDE26444; Land Rover LR023288; ZF 6 Speed (S671 090 255); ZF 8 Speed (S671 090 312); Volvo ; Volvo 31246675",
+      "warning": "Состав списка в каталоге совпал с производителем, но MB 236.12/14/15/41, VW G 052/055/060, BMW, Toyota WS, Matic-S/W, SP-IV, Honda DW-1, JWS 3324, ZF 6/8HP — это рекомендации Divinol, а не одобрения. Официальные спецификации только Dexron VI / Dexron HP / Mercon LV / JASO 1-A(-LV). Карточка на сайте только на немецком. Производитель также рекомендует: BMW 83 22 2 305 397; 83 2 22 152 426; 83 22 0 142 516; 83 22 2 355 599; 83 22 2 289 720; BMW M-1375.4.",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-atf-premium-vi-lv/?lang=de",
+      "officialName": "Divinol ATF Premium VI LV (Art. 51760)"
+    },
+    {
+      "name": "Divinol ATF Pro 9G LV",
+      "status": "corrected",
+      "approvals": "JASO 1-A-LV; Dexron ULV; Mercon ULV",
+      "meets": "MB 236.16; MB 236.17; ATF AT-2; BMW 83222413477; BMW/Mini GA8F22AW; Citroën EAT8; Ford WSS-M2C949-A; PSA AMN8/ATN8/AXN8; Volvo & 31 492 173; VW G 053 001 (AQ300-8F); ZF 9 Speed (AA01.500.001)",
+      "warning": "В каталоге вместо допусков был битый текст (мойибейк) — заменить. Это ультранизковязкая ATF (ULV) для MB 9G-Tronic (MB 236.16/236.17), ZF 9HP, Aisin AWF8 — не путать с обычной Dexron VI. Все OEM-пункты, включая MB 236.17, у производителя идут как рекомендации, официальных одобрений нет.",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-atf-pro-9g-lv/?lang=de",
+      "officialName": "Divinol ATF Pro 9G LV (Art. 51710)"
+    },
+    {
+      "name": "Divinol CVT Fluid",
+      "status": "corrected",
+      "approvals": "",
+      "meets": "MB 236.20; Nissan NS-1, NS-2, NS-3; BMW Mini Cooper EZL799; Punch CVT; Daihatsu Ammix CVT DFE/DC/DFC; Shell Green 1V; Dodge/Jeep/Chrysler NS-2; Mopar CVT+4; GM/Saturn DEX-CVT; Honda HMMF; Honda HCF2; Honda Z-1; Suzuki CVTF TC; CVTF 3320; NS-2; CVT Green 1&2; Hyundai/Kia SP III (CVT); Toyota CVTF TC; Toyota CVTF FE; Idemitsu CVTS-EX1; Mazda JWS 3320; VW TL 521 16 (G 052 516); VW TL 521 80 (G 052 180); Audi Multitronic; Mitsubishi Diaqueen CVTF-J1; CVTF-J4 и J4+; SP-III",
+      "warning": "В каталоге «MB-Approval 236.20» — у производителя это рекомендация Divinol, официального одобрения MB нет; вообще все OEM-пункты — рекомендации. Ford CVT23/CVT30/Mercon C и Hyundai/Kia SP-CVT 1 из каталога у производителя не заявлены — убрать. Для ремённых/цепных CVT, не для тороидальных. Производитель также рекомендует: Subaru iCVT; iCVT FG; ECVT; Lineartronic chain CVT и CVT II Fluid; Lineartronic High Torque (HT) CVT Fluid.",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-cvt-fluid/?lang=de",
+      "officialName": "Divinol CVT Fluid (Art. 51870)"
+    },
+    {
+      "name": "Divinol DSG Fluid",
+      "status": "corrected",
+      "approvals": "Dual clutch transmission oil",
+      "meets": "MB 236.21; MB 236.22; MB 236.24; MB 236.25; MB 239.21; MB 239.22; DTFR 13C130; BMW DCTF-1; DCTF-1+; DCTF 2 (83 22 2 433 157); BMW MTF LT-5 (83222167666); Renault BOT 450; Renault EDC 6/7; Renault DW5 & DW6; Renault DC4; BOT 341; BOT 341LV; Volvo 1161838; Volvo 1161839; Volvo Dual Clutch Oil D1 & D2; Volvo Powershift 6-speed; Chrysler 68044345 EA/GA; Chrysler Powershift 6-speed; Fiat 9.55550-MZ6; Hyundai/Kia 04300-2N100/04300-2N110 WDHO-1; Hyundai 00232-19100/00232-19101 WDCTF; Mitsubishi MZ320065 Dia-Queen SSTF-I; TC-SST 6-speed; Nissan KLE26-00003; PSA DCS 6-speed; PSA 9734 S2; Porsche 00004320729; 00004330634; 99991708001; 99991708000; Getrag Ford 6-speed (GFT); Getrag 7-speed; Magna/Getrag DCT; Ferrari 7-speed; Ferrari TF DCT-F3; TREMEC TR-9070/9080 DCT; Punch DT2; FFL-3/4; Eaton PS-278; Borg Warner; E-mobility: Fiat 9.55550-HE2/HE3; Lynk & Co 01; Stellantis 1693483780; VW GTE DQ400E",
+      "warning": "Продукт переименован в Divinol DCT Fluid (тот же арт. 51790). Весь список VW G 052/055, MB 236.21–25, BMW DCTF, Ford, Renault, Volvo — рекомендации Divinol, официальных одобрений нет. Только для мокрых DSG/DCT; для сухих DQ200 — по указанию производителя (G 052 512 в списке есть). Производитель также рекомендует: VW G 052 182; G 052 512; G 052 529; G 055 524; G 055 529; G 052 536; G 055 512; G 055 536; VW 6-/7-ступ. DSG; Ford WSS-M2C936-A; WSS-M2C200-D2; WSS-M2C218-A1; Ford/Nissan Powershift 6-speed; Ford GT500 DCTF; Smart Twinamic; BYD DCT (Q/BYD-A1909.0058-2013); Chery DCT; FAW 7DCT220F; Geely 7-speed; Great Wall DCT; GSMC 7WF35; JAC DTF630; SAIC SHDT 360 & SHDT280.",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-dct-fluid/",
+      "officialName": "Divinol DCT Fluid (ранее Divinol DSG Fluid, Art. 51790)"
+    },
+    {
+      "name": "Divinol GL 4 80W-90",
+      "status": "corrected",
+      "approvals": "API GL-4",
+      "meets": "MAN 341 E2/Z2; DTFR 13B100; MB 235.1; ZF TE-ML 02B/06L/08/16A/17A",
+      "warning": "В каталоге «MB-Approval 235.1» — у производителя это рекомендация Divinol, официального одобрения нет; MAN 341 и ZF TE-ML тоже рекомендации. Только GL-4 (МКПП/легконагруженные мосты), в гипоидные GL-5 редукторы не лить.",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-gl-4-80w-90/?lang=de",
+      "officialName": "Divinol GL 4 80W-90 (Art. 52110)"
+    },
+    {
+      "name": "Divinol Multilight 10W-40",
+      "status": "verified",
+      "approvals": "API SN/CF; ACEA A3/B4; JASO MA; MB-Approval 229.1",
+      "meets": "MB 229.3; VW 501.01/505.00; VW 502.00/505.00; PSA B71 2294; PSA B71 2292; PSA B71 2300; Renault RN 0700/0710; FIAT 9.55535-G2",
+      "warning": "Совпало. MB 229.1 — единственное официальное одобрение (раздел Manufacturer approvals); MB 229.3, VW 502/505, RN 0700/0710, PSA, Fiat — рекомендации Divinol. Официальные одобрения производителя: MB-Approval 229.1.",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-multilight-10w-40/",
+      "officialName": "Divinol Multilight 10W-40 (Art. 49610)"
+    },
+    {
+      "name": "Divinol Multilight FO 5W-30",
+      "status": "corrected",
+      "approvals": "API SL/CF; ACEA A5/B5",
+      "meets": "Ford WSS-M2C912-A; Ford WSS-M2C913-A/B",
+      "warning": "В каталоге было API SN/CF и ACEA C2/C3 — неверно: у производителя API SL/CF, ACEA A5/B5 (полнозольное Ford-масло, не Low SAPS, для DPF не подходит). Ford 912-A/913-A/B — рекомендации, старые нормы; под 913-C/D и 950-A не заявлено.",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-multilight-fo-5w-30/",
+      "officialName": "Divinol Multilight FO 5W-30 (Art. 49200)"
+    },
+    {
+      "name": "Divinol Multilight FO2 5W-30",
+      "status": "corrected",
+      "approvals": "API SL; ACEA A5/B5; Ford WSS-M2C913-D",
+      "meets": "Ford WSS-M2C913-A; Ford WSS-M2C913-B; Ford WSS-M2C913-C; Ford WSS-M2C925-A; Renault RN0700; STJLR.03.5003",
+      "warning": "Официальный допуск только Ford WSS-M2C913-D; 913-A/B/C, 925-A и Renault RN0700 — рекомендации Divinol. PSA B71 2296 и Iveco 18-1811 из каталога у производителя отсутствуют. В каталоге не было API SL. Допуск VWC 53036 указан как «в процессе» — не считать. Официальные одобрения производителя: Ford WSS-M2C913-D.",
+      "sourceUrl": "https://www.zeller-gmelin.de/zgSite/en/Lubricants/Automotive-Aftersales/Engine-Oil-Car/Divinol-Multilight-FO-2-5W-30/p/49170",
+      "officialName": "Divinol Multilight FO 2 5W-30"
+    },
+    {
+      "name": "Divinol Multimax Plus 10W-40",
+      "status": "corrected",
+      "approvals": "API CJ-4; ACEA E8; ACEA E7; ACEA E6; JASO DH-2; DTFR 15C110 (MB 228.51); Volvo VDS-4.5; Renault RLD-3; Mack EOS-4.5; Deutz DQC IV-18 LA",
+      "meets": "MAN 3477; MAN 3271-1; Caterpillar ECF-1A/ECF-2; DTFR 15C100; DTFR 13D100; MB 228.51; MB 228.31; MB 235.27; MB 226.9; CNH MAT 3521; DAF HP 2/LA; Cummins CES 20076/20077; MTU Type 3.1",
+      "warning": "У производителя API CJ-4, а не CI-4. Официальный Mercedes-допуск — DTFR 15C110 (= MB 228.51); MB 228.31/235.27, MAN 3477/3271-1 (устаревшие) и Cummins CES — только рекомендации («meets»), не допуски. Официальные одобрения производителя: DTFR 15C110 (MB 228.51), Volvo VDS-4.5, Renault RLD-3, Mack EOS-4.5, Deutz DQC IV-18 LA. Производитель также рекомендует: Scania LDF-LA; Renault Truck RXD.",
+      "sourceUrl": "https://www.zeller-gmelin.de/zgSite/en/Lubricants/Automotive-Aftersales/Engine-Oil-Commercial-Vehicles/Divinol-Multimax-Plus-10W-40/p/49750",
+      "officialName": "Divinol Multimax Plus 10W-40"
+    },
+    {
+      "name": "Divinol Multimax Premium 10W-40",
+      "status": "corrected",
+      "approvals": "API CK-4; ACEA E11; ACEA E9; ACEA E8; ACEA E7; ACEA E6; JASO DH-2; DTFR 15C110 (MB 228.51); Deutz DQC IV-18 LA; Volvo VDS-4.5; Renault RLD-3; Mack EOS-4.5",
+      "meets": "Caterpillar ECF-3; MAN 3477; DTFR 15C100; MB 228.51; MB 228.31; MB 226.9; CNH MAT 3571; CNH MAT 3521/3522; Cummins CES 20086; DAF PQSL 2.4 LD; Detroit Diesel DDC 93K222; Ford WSS-M2C171-E; MAN 3775; MTU Type 3.1",
+      "warning": "Официальные допуски только DTFR 15C110 (= MB 228.51), Deutz DQC IV-18 LA, Volvo VDS-4.5, Renault RLD-3, Mack EOS-4.5. Cat ECF-3 и MAN 3477 у производителя «meets specification» (самосертификация / устаревшая) — как и MAN 3775, Cummins CES 20086, Detroit Diesel 93K222 из каталога, это рекомендации, а не допуски. Официальные одобрения производителя: DTFR 15C110 (MB 228.51), Deutz DQC IV-18 LA, Volvo VDS-4.5, Renault RLD-3, Mack EOS-4.5. Производитель также рекомендует: Scania LA.",
+      "sourceUrl": "https://www.zeller-gmelin.de/zgSite/en/Lubricants/Automotive-Aftersales/Engine-Oil-Commercial-Vehicles/Divinol-Multimax-Premium-10W-40/p/49110",
+      "officialName": "Divinol Multimax Premium 10W-40"
+    },
+    {
+      "name": "Divinol Multimax Synth 10W-40",
+      "status": "corrected",
+      "approvals": "API CI-4; ACEA E7; ACEA E4; MAN 3277; DTFR 15B120 (MB 228.5); Volvo VDS-III; Renault Truck RLD-2; Mack EO-N",
+      "meets": "Caterpillar ECF-1A/ECF-2; MB 228.5; Deutz DQC III-18; Iveco 18-1804 T2 E7; MTU Type 3; Scania LDF-2; SDFG OM 1901-A; Cummins CES 20078",
+      "warning": "Официальные допуски: MAN 3277, DTFR 15B120 (= MB 228.5), Volvo VDS-III, Renault RLD-2, Mack EO-N. MAN 3377 у производителя нет; Deutz в каталоге был DQC IV-18, у производителя DQC III-18 и это рекомендация; Cat ECF-1A/ECF-2 — «meets», самосертификация. Scania LDF-2, MTU Type 3, Iveco 18-1804 — рекомендации, не допуски. Официальные одобрения производителя: MAN 3277, DTFR 15B120 (MB 228.5), Volvo VDS-III, Renault Truck RLD-2, Mack EO-N.",
+      "sourceUrl": "https://www.zeller-gmelin.de/zgSite/en/Lubricants/Automotive-Aftersales/Engine-Oil-Commercial-Vehicles/Divinol-Multimax-Synth-10W-40/p/49740",
+      "officialName": "Divinol Multimax Synth 10W-40"
+    },
+    {
+      "name": "Divinol Multimax Top 15W-40",
+      "status": "corrected",
+      "approvals": "API CI-4; API SL; ACEA E7; JASO DH-1; Global DHD-1; DTFR 15B110 (MB 228.3); Volvo VDS-III; Renault RLD-2; Mack EO-N",
+      "meets": "MAN M 3275-1; Caterpillar ECF-1A; John Deere JDQ 78 A; MB 228.3; MB 229.1; Deutz DQC III-18; CNH MAT 3507; Cummins CES 20076/20077/20078; Detroit Diesel DDC 93K215; Komatsu EO15W40DH; MTU Type 2; ZF TE-ML 04P/07D",
+      "warning": "«MB-Approval 229.1» из каталога — на самом деле рекомендация; официальный Mercedes-допуск — DTFR 15B110 (= MB 228.3, грузовой). MAN M 3275-1 устаревший и «meets», Cat ECF-1A самосертификация, Cummins CES и MTU Type 2 — рекомендации. Спецификации сходятся. Официальные одобрения производителя: DTFR 15B110 (MB 228.3), Volvo VDS-III, Renault RLD-2, Mack EO-N. Производитель также рекомендует: Valtra CR; Scania LDF.",
+      "sourceUrl": "https://www.zeller-gmelin.de/zgSite/en/Lubricants/Automotive-Aftersales/Engine-Oil-Commercial-Vehicles/Divinol-Multimax-Top-15W-40/p/49720",
+      "officialName": "Divinol Multimax Top 15W-40"
+    },
+    {
+      "name": "Divinol Super 10W-40",
+      "status": "corrected",
+      "approvals": "API SL; API CF; JASO MA",
+      "meets": "VW 505.00; VW 501.01",
+      "warning": "На карточке производителя только API SL/CF, JASO MA и рекомендация VW 505.00/501.01. ACEA A3/B4/E2, API CF-4, MAN 271, «MB-Freigabe 228.1» и Volvo VDS из каталога у производителя сейчас отсутствуют. Официальных OEM-допусков нет — масло базовое, для старых моторов.",
+      "sourceUrl": "https://www.zeller-gmelin.de/zgSite/en/Lubricants/Engine-Oil-Car/Divinol-Super-10W-40/p/49625",
+      "officialName": "Divinol Super 10W-40"
+    },
+    {
+      "name": "Divinol Super 15W-40",
+      "status": "corrected",
+      "approvals": "API SL; API CF; JASO MA",
+      "meets": "ACEA E2-98; MAN 271; MB 228.1",
+      "warning": "Официальных допусков нет: MB 228.1, MAN 271, Volvo VDS и ACEA E2-98 (устаревший класс) производитель даёт как рекомендации, а не «MB-Approval». В каталоге ACEA E2-96, у производителя E2-98. Минеральное масло для старых бензиновых/дизельных моторов. Производитель также рекомендует: Volvo VDS.",
+      "sourceUrl": "https://www.zeller-gmelin.de/zgSite/en/Lubricants/Automotive-Aftersales/Engine-Oil-Car/Divinol-Super-15W-40/p/49623",
+      "officialName": "Divinol Super 15W-40"
+    },
+    {
+      "name": "Divinol Synthogear 75W",
+      "status": "verified",
+      "approvals": "API GL-4; MIL-L-2105",
+      "meets": "BMW MTF LT-2; BMW MTF LT-3; BMW MTF LT-4; Ford WSD-M2C200-C; Ford WSS-M2C200-D2; Fiat MZ1/MZ6/MZ7; GM 1940182/1940764/1940768; MB 235.10; PSA B71 2330/B71 2315/B71 2316 (HBVFE)/9730 A8; Volvo 97308/97309; VW G 009 317/G 052 171/G 052 178/G 052 512/G 052 527/G 052 726/G 060 726/G 50 (VW 501.50); MTF 94",
+      "warning": "Спецификации сошлись. Официальных OEM-допусков нет — длинный список VW G 052 xxx, BMW MTF LT, Honda MTF, PSA и т.п. это только рекомендации Divinol. Для МКПП/DSG подбирать как GL-4 75W с оговоркой. Производитель также рекомендует: Nissan MT-XZ/MT-XZ TL; Honda MTF/MTF-II/MTF-III; Tranself NFJ/NFP/TRJ/TRT/TRZ/TRP/TRX.",
+      "sourceUrl": "https://www.zeller-gmelin.de/zgSite/en/Lubricants/Automotive-Aftersales/Transmission-Oil/Divinol-Synthogear-75W/p/52060",
+      "officialName": "Divinol Synthogear 75W"
+    },
+    {
+      "name": "Divinol Synthogear Extra LS 75W-90",
+      "status": "corrected",
+      "approvals": "API GL-4; API GL-5 LS; MIL-L-2105D; MIL-PRF-2105E",
+      "meets": "MAN 341 E2; MAN 341 Z2; MAN 342 M2; Arvin Meritor 0-76-N; DTFR 12B100 (MB 235.0); MB 235.0; DTFR 12B130 (MB 235.6); Scania STO 1:0; JCB Standard 4000/3900; ZF TE-ML 05C/12C/16E/21C",
+      "warning": "Спецификации API GL-4/GL-5 LS и MIL сошлись, но официальных допусков у продукта нет — MAN 341/342, MB 235.0, ZF TE-ML, Scania STO 1:0, Mack GO-J и остальное производитель даёт только как рекомендации. Плюс у производителя есть ZF TE-ML 05C, MB 235.6 (DTFR 12B130) и JCB, которых в каталоге не было. Масло с LS-присадкой — для дифференциалов повышенного трения. Производитель также рекомендует: DAF; Iveco; Mack GO-J.",
+      "sourceUrl": "https://www.zeller-gmelin.de/zgSite/en/Lubricants/Automotive-Aftersales/Transmission-Oil/Divinol-Synthogear-Extra-LS-75W-90/p/52000",
+      "officialName": "Divinol Synthogear Extra LS 75W-90"
+    },
+    {
+      "name": "Divinol Synthogear SAE 75W-90",
+      "status": "corrected",
+      "approvals": "API GL-4; API GL-5; MIL-L-2105D; MIL-PRF-2105E",
+      "meets": "DTFR 12B100; MB 235.0; DTFR 12B130 (MB 235.6); DAF (GL-5); Iveco 18-1805; MAN 3343 Type M; MAN 342 M2; Scania STO 1:0; Volvo 1273.10; Volvo 1273.21; VW G 052 911; ZF TE-ML 05A/07A/08/12E/12N/16B/16C/16D/17B/19B/21A",
+      "warning": "В каталоге MB 235.0/235.6 записаны как MB-Approval — у производителя это только рекомендации, официальных одобрений у масла нет. Caterpillar ECF-3 и MAN 3775 на карточке отсутствуют; вместо них MAN 3343 Type M / 342 M2 и VW G 052 911.",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-synthogear-75w-90/",
+      "officialName": "Divinol Synthogear 75W-90 (арт. 52010)"
+    },
+    {
+      "name": "Divinol Syntholight 03 5W-30",
+      "status": "verified",
+      "approvals": "API SN; ACEA C2; ACEA C3",
+      "meets": "VW 504.00/507.00; MB 229.51; BMW Longlife-04; dexos2; Porsche C30; PSA B71 2290; PSA B71 2297; FPW 9.55535/03",
+      "warning": "Спецификации сошлись. VW 504/507, MB 229.51, BMW LL-04, dexos2, Porsche C30 — только рекомендации Divinol, официальных одобрений нет. Не для VW R5/V10 до 2007 г.",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-syntholight-03-5w-30/",
+      "officialName": "Divinol Syntholight 03 5W-30 (арт. 49251)"
+    },
+    {
+      "name": "Divinol Syntholight 03 FE 0W-30",
+      "status": "corrected",
+      "approvals": "ACEA C2; ACEA C3",
+      "meets": "VW 504.00/507.00; VW 506.00/506.01; MB 229.51; MB 229.31; BMW Longlife-04; BMW Longlife-19 FE; Porsche C30; Iveco 18-1811 SC1 LV-21; PSA B71 2297",
+      "warning": "В каталоге допусков не было (мусор из PDF). У производителя раздела Specification нет: ACEA C2/C3 заявлено в названии и в рекомендациях, официальные одобрения OEM отсутствуют — VW 504/507, MB 229.51/229.31, BMW LL-04/LL-19 FE, Porsche C30 только рекомендации.",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-syntholight-03-fe-0w-30/",
+      "officialName": "Divinol Syntholight 03 FE 0W-30 (арт. 49970)"
+    },
+    {
+      "name": "Divinol Syntholight 0W-16",
+      "status": "corrected",
+      "approvals": "API SP; API SN; API SN Plus; ILSAC GF-6B",
+      "warning": "В каталоге «ILSAC GF-6» — у производителя точно ILSAC GF-6B (для 0W-16 только B-класс, не взаимозаменяем с GF-6A). Honda/Lexus/Suzuki/Toyota — рекомендации «по сервисной книжке», а не одобрения. Только бензин/гибрид. Производитель также рекомендует: Honda; Lexus; Suzuki; Toyota.",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-syntholight-0w-16/",
+      "officialName": "Divinol Syntholight 0W-16 (арт. 49810)"
+    },
+    {
+      "name": "Divinol Syntholight 0W-40",
+      "status": "corrected",
+      "approvals": "ACEA A3/B4; API SP; API CF",
+      "meets": "BMW Longlife-01; Fiat 9.55535-M2; Fiat 9.55535-N2; Fiat 9.55535-Z2; MB 229.5; MB 229.3; MB 226.5; Opel GM-LL-A-025; Opel GM-LL-B-025; Porsche A40; PSA B71 2296; Renault RN0700; Renault RN0710; VW 502.00/505.00",
+      "warning": "В каталоге API SN — у производителя уже API SP/CF. MB 229.5/226.5 записаны как MB-Approval — на карточке это только рекомендации, раздела «Manufacturer approvals» у масла нет. Добавлены MB 229.3, PSA B71 2296, Fiat N2/Z2.",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-syntholight-0w-40/",
+      "officialName": "Divinol Syntholight 0W-40 (арт. 49530)"
+    },
+    {
+      "name": "Divinol Syntholight 10W-60",
+      "status": "verified",
+      "approvals": "API SL; API CF; JASO MA-2",
+      "warning": "Сверено с техлистом производителя 18.09.2026: классы качества и одобрения совпали с каталогом (у производителя — «Divinol Syntholight 10W-60 (арт. 49390)»).",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-syntholight-10w-60/",
+      "officialName": "Divinol Syntholight 10W-60 (арт. 49390)"
+    },
+    {
+      "name": "Divinol Syntholight 5W-40",
+      "status": "corrected",
+      "approvals": "API SQ; API CF; ACEA A3/B4; MB-Approval 229.3",
+      "meets": "Porsche A40; Renault RN0700; Renault RN0710; VW 502.00/505.00; GM-LL-A-025; GM-LL-B-025; BMW Longlife-01; Fiat 9.55535-N2; PSA B71 2296",
+      "warning": "Актуальная карточка (на неё ссылается каталог моторных масел) — API SQ/CF; на сайте параллельно висит старая карточка с API SP/CF, партии на полке могут быть обоих составов. Официальное одобрение одно — MB-Approval 229.3; Porsche A40, VW 502/505, BMW LL-01, Renault, GM-LL — только рекомендации. Официальные одобрения производителя: MB-Approval 229.3.",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-syntholight-5w-40-2/",
+      "officialName": "Divinol Syntholight 5W-40 (арт. 49520)"
+    },
+    {
+      "name": "Divinol Syntholight ASN 5W-30",
+      "status": "verified",
+      "approvals": "API SQ Plus; ILSAC GF-7A",
+      "meets": "dexos1 Gen 3; Chrysler MS-6395; GM 6094M; Ford WSS-M2C961-A1; Ford WSS-M2C946-B1",
+      "warning": "Спецификации сошлись с официальной карточкой (API SQ Plus; ILSAC GF-7A). Старые техлисты у дистрибьюторов ещё показывают API SP / GF-6A — ориентируйся на этикетку канистры. dexos1 Gen 3, Ford, Chrysler — рекомендации, не лицензии. Только бензин/гибрид.",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-syntholight-asn-5w-30/",
+      "officialName": "Divinol Syntholight ASN 5W-30 (арт. 49150)"
+    },
+    {
+      "name": "Divinol Syntholight C2 0W-30",
+      "status": "corrected",
+      "approvals": "ACEA C2",
+      "meets": "MB 229.61; BMW Longlife-12 FE; PSA B71 2312; Ford WSS-M2C950-A; Iveco 18-1811 SC1 LV-16; Jaguar Land Rover STJLR.03.5007; Fiat 9.55535-S1; Fiat 9.55535-GS1; Fiat 9.55535-DS1; FPW 9.55535/DH1",
+      "warning": "Все позиции из каталога (PSA B71 2312, Fiat S1/GS1/DS1, Renault, Honda, Mazda, Citroen) — рекомендации, официальных одобрений у масла нет; Renault/Honda/Mazda/Citroen/SsangYong производитель помечает звёздочкой «только по сервисной книжке OEM». Раздела Specification на карточке нет, ACEA C2 заявлено в названии; добавлены MB 229.61, BMW LL-12 FE, Ford WSS-M2C950-A, JLR, Iveco, SsangYong. Производитель также рекомендует: Renault; Honda; Mazda; Citroen и др..",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-syntholight-c2-0w-30/",
+      "officialName": "Divinol Syntholight C2 0W-30 (арт. 49910)"
+    },
+    {
+      "name": "Divinol Syntholight C2 5W-30",
+      "status": "corrected",
+      "approvals": "API SQ; ACEA C2",
+      "meets": "Fiat 9.55535-S1; Iveco 18-1811 SC1; PSA B71 2288; PSA B71 2290; PSA B71 2295; Renault RN0700",
+      "warning": "У производителя API SQ (в каталоге устаревшее SN/CF), ILSAC GF-5 не заявлен. PSA, Fiat, Iveco, RN0700 — только рекомендации Divinol, официальных допусков OEM у масла нет. Производитель также рекомендует: Citroën/Toyota/Honda/Mazda.",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-syntholight-c2-5w-30/",
+      "officialName": "Divinol Syntholight C2 5W-30 (арт. 49700)"
+    },
+    {
+      "name": "Divinol Syntholight C5 0W-20",
+      "status": "corrected",
+      "approvals": "API SQ; ACEA C5; MB-Approval 229.71",
+      "meets": "BMW Longlife-17 FE; Chrysler MS-13340; dexos D; Ford WSS-M2C952-A1; Ford WSS-M2C954-A1; Fiat 9.55535-DSX; Fiat 9.55535-GSX; Fiat 9.55535-DM1; Jaguar Land Rover STJLR 51.5122; Opel OV0401547-A20; PSA B71 2010; Renault RN17 FE; Stellantis FPW9.55535/01; Volvo VCC RBS0-2AE",
+      "warning": "У производителя API SQ (в каталоге SP/SN/SN Plus), ILSAC GF-6A не заявлен. Единственный официальный допуск — MB 229.71; BMW LL-17 FE, dexos D, Ford, Volvo, JLR и прочие — рекомендации Divinol, не допуски. Официальные одобрения производителя: MB-Approval 229.71.",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-syntholight-c5-0w-20/",
+      "officialName": "Divinol Syntholight C5 0W-20 (арт. 49800)"
+    },
+    {
+      "name": "Divinol Syntholight FE 5W-20",
+      "status": "verified",
+      "approvals": "API SP; API SN Plus; ILSAC GF-6A",
+      "meets": "dexos1 Gen3; Chrysler MS-6395; Ford WSS-M2C960-A1; Ford WSS-M2C945-A1; GM 6094M",
+      "warning": "Спецификации совпали. dexos1 Gen3, Chrysler, Ford, GM 6094M — рекомендации Divinol, официальных допусков (в т.ч. лицензии dexos) у масла нет.",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-syntholight-fe-5w-20/",
+      "officialName": "Divinol Syntholight FE 5W-20 (арт. 49370)"
+    },
+    {
+      "name": "Divinol Syntholight HC-FE 5W-30",
+      "status": "corrected",
+      "approvals": "API SQ; ACEA C2; ACEA C3; MB-Approval 229.51; MB-Approval 229.52",
+      "meets": "BMW Longlife-04; VW 505.00/505.01; dexos2; Opel OV 040 1547-D30; Opel OV 040 1547-G30; Ford WSS-M2C917-A; Fiat 9.55535-S3; PSA B71 2290; Chrysler MS 11106; Stellantis FPW9.55535/03",
+      "warning": "В каталоге не было классов качества: у производителя API SQ и ACEA C2/C3. Официальные допуски только MB 229.51/229.52; VW 505.00/505.01, BMW LL-04, dexos2, Ford, PSA, Fiat — рекомендации. Fiat 9.55535-S2 у производителя нет (только S3). Официальные одобрения производителя: MB-Approval 229.51, MB-Approval 229.52. Производитель также рекомендует: Hyundai/Kia.",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-syntholight-hc-fe-5w-30/",
+      "officialName": "Divinol Syntholight HC-FE 5W-30 (арт. 49260)"
+    },
+    {
+      "name": "Divinol Syntholight LV 0W-20",
+      "status": "verified",
+      "approvals": "API SP; API SN Plus; ILSAC GF-6A",
+      "meets": "dexos1 Gen3; GM 6094M; Chrysler MS-6395; Ford WSS-M2C962-A1",
+      "warning": "Спецификации совпали. Официальных допусков OEM нет; dexos1 Gen3, GM 6094M, Chrysler MS-6395, Ford WSS-M2C962-A1 — только рекомендации Divinol. Производитель также рекомендует: Subaru.",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-syntholight-lv-0w-20/",
+      "officialName": "Divinol Syntholight LV 0W-20 (арт. 49710)"
+    },
+    {
+      "name": "Divinol Syntholight MBX 5W-30",
+      "status": "corrected",
+      "approvals": "ACEA A3/B4; API SL/CF; JASO MA-2; MB-Approval 229.5",
+      "meets": "VW 502.00/505.00; Renault RN0700; Renault RN0710; GM-LL-A-025; GM-LL-B-025; BMW Longlife-01",
+      "warning": "В каталоге пропущен официальный допуск MB-Approval 229.5 — это главный допуск масла. VW 502/505, BMW LL-01, Renault, GM-LL — рекомендации Divinol, не допуски. API SL — старый класс. Официальные одобрения производителя: MB-Approval 229.5.",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-syntholight-mbx-5w-30/",
+      "officialName": "Divinol Syntholight MBX 5W-30 (арт. 49210)"
+    },
+    {
+      "name": "Divinol Syntholight Top 5W-40",
+      "status": "corrected",
+      "approvals": "API SQ/CF; ACEA A3/B4; MB-Approval 229.5",
+      "meets": "MB 226.5; BMW Longlife-01; Fiat 9.55535-M2; GM-LL-A-025; GM-LL-B-025; Porsche A40; PSA B71 2296; Renault RN0700; Renault RN0710; VW 502.00/505.00",
+      "warning": "У производителя API SQ/CF (в каталоге SP/CF). Официальный допуск только MB 229.5; MB 226.5 в каталоге записан как допуск, но у производителя это рекомендация. Porsche A40, VW 502/505, BMW LL-01 — тоже рекомендации. Добавлена PSA B71 2296. Официальные одобрения производителя: MB-Approval 229.5.",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-syntholight-top-5w-40/",
+      "officialName": "Divinol Syntholight Top 5W-40 (арт. 49430)"
+    },
+    {
+      "name": "Divinol Syntholight WV 0W-20",
+      "status": "corrected",
+      "approvals": "ACEA C5; VW 508.00/509.00",
+      "meets": "Porsche C20",
+      "warning": "В каталоге грубая ошибка: указано ACEA A5/B5 и VW 503/506 — по факту это масло VW 508.00/509.00 (ACEA C5) для новых моторов VAG. Производитель прямо запрещает лить его в моторы с требованием VW 504.00/507.00. Porsche C20 — рекомендация. Официальные одобрения производителя: VW 508.00/509.00.",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-syntholight-wv-0w-20/",
+      "officialName": "Divinol Syntholight WV 0W-20 (арт. 49460)"
+    },
+    {
+      "name": "Divinol Zentralhydraulikfluid S",
+      "status": "corrected",
+      "approvals": "",
+      "meets": "Audi/VW G 002 000/TL 52146; Audi/VW G 002 012; Chrysler MS-1872; Chrysler MS-5931; Chrysler MS-9602 (ATF+4); Chrysler MS-10838; Ford M2C195-A; Ford M2C204-A; GM 9985010; GM 9985835; Hyundai/Kia PSF-3; Hyundai/Kia PSF-4; MB 236.3 (DTFR 38B100); MB 345.0 (DTFR 31B120); MAN M 3289; Nissan PSF-II; Pentosin CHF 7.1; Pentosin CHF 11S; Pentosin CHF 202; Saab 30 09 800/30 32 380; Subaru K0209A0080; Toyota PSF Type EH; Volvo 1161529",
+      "warning": "Официальных допусков и классов качества у жидкости нет — весь список (VW G002000/G002012, MB 236.3/345.0, Pentosin CHF 11S, Toyota PSF EH и т.д.) производитель даёт только как рекомендации. В каталоге список неполный, добавлены MAN M 3289, Mitsubishi, Nissan PSF-II, GM, Saab, Subaru. Производитель также рекомендует: Mitsubishi PS Fluid; Mitsubishi Diamond SP III.",
+      "sourceUrl": "https://zeller-gmelin.de/products/divinol-zentralhydraulikfluid-s/",
+      "officialName": "Divinol Zentralhydraulikfluid S / Divinol Central Hydraulic Fluid S (арт. 28360)"
+    },
+    {
+      "name": "Euro Gulf 0W-20 API SQ",
+      "status": "unconfirmed",
+      "approvals": "",
+      "warning": "У Euro Gulf нет 0W-20 API SQ — единственный 0W-20 бренда это API SN, в TDS подтверждён только API SN (ILSAC GF-5, JASO DL-1, ACEA A1/B1 — только с карточки; A1/B1 отозван ACEA в 2016, DL-1 — дизельный класс, на бензиновом 0W-20 выглядит маркетингом). Для машин с требованием SP/SQ, GF-6/GF-7 не подходит; OEM-допусков нет.",
+      "sourceUrl": "https://eurogulf.net/product/0w20-api-sn/",
+      "pdsUrl": "https://eurogulf.net/wp-content/uploads/2025/09/EURO-GULF-MO-SAE-0W20-API-SN-TDS.pdf",
+      "officialName": "Euro Gulf Ultra Pro Motor Oil SAE 0W-20 API SN"
+    },
+    {
+      "name": "Euro Gulf 5W-40 API SP",
+      "status": "unconfirmed",
+      "approvals": "",
+      "warning": "В каталоге API SP, а у производителя только API SN (TDS: только API SN; ACEA A3/B4 — с карточки). На карточке под заголовком «Recommendation» написано «MB-Approval 229.5», VW 502/505, BMW LL-01, Porsche A40 — без номера одобрения и без подтверждения в TDS, это не допуск, в подбор по допускам не брать.",
+      "sourceUrl": "https://eurogulf.net/product/5w40-api-sn/",
+      "pdsUrl": "https://eurogulf.net/wp-content/uploads/2025/09/EURO-GULF-MO-SAE-5W40-API-SN-TDS.pdf",
+      "officialName": "Euro Gulf Pro Life 5W-40 API SN"
+    },
+    {
+      "name": "Euro Gulf DEXRON III",
+      "status": "corrected",
+      "approvals": "Dexron III",
+      "meets": "Allison C-4; Toyota ATF D-III; Ford Mercon V",
+      "warning": "Список совпал с карточкой, но всё это рекомендации «с этикетки» (в TDS только DEX-III), официальных одобрений GM/Ford/Allison/Toyota нет. Allison C-4, Toyota D-III, Mercon V — как «подходит для», не как допуск.",
+      "sourceUrl": "https://eurogulf.net/product/dex-iii/",
+      "pdsUrl": "https://eurogulf.net/wp-content/uploads/2025/09/EURO-GULF-ATF-OIL-DEX-III-TDS.pdf",
+      "officialName": "EURO GULF ATF DEX III"
+    },
+    {
+      "name": "Euro Gulf SAE 10W-40 CI-4 ACEA E4/E7",
+      "status": "corrected",
+      "approvals": "API CI-4; API SL",
+      "meets": "ACEA E5; ACEA A3/B4; MB 228.3; MB 229.3; MAN M3275; VW 502.00/505.00",
+      "warning": "ACEA E4/E7 производитель не заявляет — в TDS только API CI-4/SL; минеральное масло, для моторов с требованием E4/E7 (удлинённые интервалы) не подходит. На сайте две карточки одного масла с разными «рекомендациями» (ACEA A3/B4 + MB 229.3 + VW 502/505 и ACEA E5 + MB 228.3 + MAN M3275 + Renault RLD — https://eurogulf.net/product/10w40-api-cl-4-sl/); фраза «MB 228.3 – Approved for» на второй карточке без номера одобрения и без TDS — допуском не считать. Производитель также рекомендует: Renault RLD.",
+      "sourceUrl": "https://eurogulf.net/product/sae-10w40-api-ci-4-sl/",
+      "pdsUrl": "https://eurogulf.net/wp-content/uploads/2025/09/EURO-GULF-DIESEL-ENGINE-OIL-SAE-10W40-API-CI-4-SL-TDS.pdf",
+      "officialName": "EURO GULF ECO 10000 Diesel Oil SAE 10W40 API CI-4/SL"
+    },
+    {
+      "name": "Euro Gulf SAE 5W-30 API SQ ILSAC GF-7A",
+      "status": "unconfirmed",
+      "approvals": "",
+      "warning": "API SQ / ILSAC GF-7A у Euro Gulf нет — единственный 5W-30 бренда это API SN / ILSAC GF-5 (TDS: только API SN). Chrysler MS-6395 и Ford WSS-M2C946-A — рекомендации, не допуски. Для машин, требующих SP/SQ, GF-6/GF-7 или dexos1 — не подходит.",
+      "sourceUrl": "https://eurogulf.net/product/5w30-api-sn/",
+      "pdsUrl": "https://eurogulf.net/wp-content/uploads/2025/09/EURO-GULF-MO-SAE-5W30-API-SN-TDS.pdf",
+      "officialName": "Euro Gulf Platinum Motor Oil SAE 5W-30 API SN"
+    },
+    {
+      "name": "Euro Gulf SAE 75W-90",
+      "status": "corrected",
+      "approvals": "API GL-5; API GL-4",
+      "meets": "MIL-L-2105D; MIL-L-2105E; MAN 342 Type M1; MB 235.8; SAE J2360; ZF TE-ML 05B/12B/17B/19C/21B; GM 9986115",
+      "warning": "API MT-1 производитель не заявляет — убрано. В TDS только API GL-5; GL-4, MIL-L-2105D/E, MAN 342 M1, MB 235.8, ZF TE-ML, GM 9986115 (на сайте с опечаткой «GLR 9986115») — с карточки как «Recommendation», без официальных одобрений. Осторожно с МКПП, где нужен чистый GL-4 (латунные синхронизаторы): масло заявлено как GL-5.",
+      "sourceUrl": "https://eurogulf.net/product/sae-75w90/",
+      "pdsUrl": "https://eurogulf.net/wp-content/uploads/2025/09/EG-GEAR-OIL-SAE-75W90-API-GL-5-TDS.pdf",
+      "officialName": "EURO GULF ULTRA GEAR SAE 75W90 (EG Gear Oil SAE 75W90 API GL-5)"
+    },
+    {
+      "name": "Euro Gulf SAE 80W-90",
+      "status": "corrected",
+      "approvals": "API GL-5; API GL-4",
+      "meets": "MIL-L-2105D; MIL-L-2105E; MAN 342 M1; MB 235.8; GM 9986115; SAE J2360",
+      "warning": "В каталоге MIL-L-2105F и API MT-1 — производитель их не заявляет (на карточке MIL-L-2105D/E), убраны. В TDS только API GL-5; GL-4, MAN 342 M1, MB 235.8, GM 9986115, SAE J2360 — рекомендации без официальных одобрений. Минеральное масло.",
+      "sourceUrl": "https://eurogulf.net/product/sae-80w90/",
+      "pdsUrl": "https://eurogulf.net/wp-content/uploads/2025/09/EG-GEAR-OIL-SAE-80W90-API-GL-5-TDS.pdf",
+      "officialName": "EURO GULF STURDY SAE 80W90 (EG Gear Oil SAE 80W90 API GL-5)"
+    },
+    {
+      "name": "Kroon-Oil Armado Synth LSP 10W-40",
+      "status": "corrected",
+      "approvals": "ACEA E6; ACEA E7; ACEA E8; ACEA E9; ACEA E11; API CI-4; JASO DH-2",
+      "meets": "Deutz DQC IV-18 LA; DTFR 15C110; DTFR 15C120; Renault VI RLD-2; Volvo VDS-3; Cat ECF-2; Cat ECF-1-a; Cummins CES 20077; Cummins CES 20076; MAN M 3477; MAN M 3271-1; MAN M 3271-3; MB 228.51; MB 228.52; MTU Type 3.1; Iveco 18-1804 TLS E9",
+      "warning": "В каталоге не было MB 228.52, DTFR 15C120, Cat ECF-2, DAF Extended Drain, Iveco 18-1804 TLS E9 и Renault VI RXD/RGD. Все OEM (MB, MAN, Volvo и др.) у производителя идут как «соответствует требованиям» без номеров одобрений. API только CI-4 (не CK-4) — для Euro 6 брать LSP Ultra. Производитель также рекомендует: Mack EO-N; Renault VI RXD; Renault VI RGD; DAF Extended Drain.",
+      "sourceUrl": "https://www.kroon-oil.com/en/armado-synth-lsp-10w-40-1-x-15-l-bag-in-box-39901/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/8477/BNL/PI-013055-armado-synth-lsp-10w-40-1-x-15-l-bag-in-box-EN.pdf",
+      "officialName": "Armado Synth LSP 10W-40"
+    },
+    {
+      "name": "Kroon-Oil Armado Synth LSP Ultra 10W-40",
+      "status": "corrected",
+      "approvals": "ACEA E6; ACEA E7; ACEA E8; ACEA E9; ACEA E11; API CK-4; JASO DH-2",
+      "meets": "Deutz DQC IV-18 LA; DTFR 15C110; DTFR 15C120; DTFR 15C100; Mack EOS-4.5; Renault VI RLD-3; Volvo VDS-4.5; Cat ECF-3; Cummins CES 20086; Detroit Diesel 93K222; Iveco 18-1804 TLS E9; MAN M 3477; MAN M 3775; MB 228.51; MB 228.52; MB 228.31; MTU Type 3.1",
+      "warning": "В каталоге не хватало DAF Extended Drain, Detroit Diesel 93K222, DTFR 15C120/15C100, Iveco 18-1804 TLS E9 и Scania Low Ash. Все OEM-пункты — «соответствует требованиям», официальных номеров одобрений производитель не публикует. Производитель также рекомендует: DAF Extended Drain; Scania Low Ash.",
+      "sourceUrl": "https://www.kroon-oil.com/en/armado-synth-lsp-ultra-10w-40-4-x-5-l-can-38309/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/1366/BNL/PI-013077-armado-synth-lsp-ultra-10w-40-4-x-5-l-can-EN.pdf",
+      "officialName": "Armado Synth LSP Ultra 10W-40"
+    },
+    {
+      "name": "Kroon-Oil Armado Synth LSP Ultra 5W-30",
+      "status": "corrected",
+      "approvals": "ACEA E6; ACEA E7; ACEA E8; ACEA E9; ACEA E11; API CK-4; API SN; JASO DH-2",
+      "meets": "Deutz DQC IV-18 LA; Mack EOS-4.5; MAN M 3677; MAN M 3775; MAN M 3271-1; MAN M 3477; DTFR 15C110; DTFR 15C120; DTFR 15C100; Renault VI RLD-3; Scania LDF-4; Volvo VDS-4.5; DAF PSQL 2.4 LD; DAF PSQL 2.1E LD; Cat ECF-3; Cummins CES 20086; Detroit Diesel DFS 93K222; Ford WSS-M2C213-A1; Iveco 18-1804 TLS E9; MTU Type 3.1",
+      "warning": "В каталоге не было JASO DH-2, MAN M 3775/3271-1/3477, DAF PSQL 2.4 LD/2.1E LD, Detroit Diesel 93K222, DTFR 15C120/15C100, Ford WSS-M2C213-A1, Iveco 18-1804 TLS E9, Scania Low Ash и Voith Class B. В каталоге MB 228.51/228.52/228.31 записаны как допуски, у производителя это «соответствует требованиям» без номеров. Производитель также рекомендует: Scania Low Ash; DAF Extended Drain; Voith Class B.",
+      "sourceUrl": "https://www.kroon-oil.com/en/armado-synth-lsp-ultra-5w-30-4-x-5-l-can-39581/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/7570/BNL/PI-013079-armado-synth-lsp-ultra-5w-30-4-x-5-l-can-EN.pdf",
+      "officialName": "Armado Synth LSP Ultra 5W-30"
+    },
+    {
+      "name": "Kroon-Oil Asyntho 5W-30",
+      "status": "verified",
+      "approvals": "API SP; API CF; ACEA A3/B4",
+      "meets": "BMW Longlife-01; MB 229.5; MB 229.3; MB 226.5; Renault RN0700; VW 502.00; VW 505.00; GM LL-A-025; GM LL-B-025",
+      "warning": "Список совпал с производителем. Но BMW LL-01, MB 229.5/229.3/226.5, Renault RN0700, VW 502/505 и GM LL-A/B-025 у Kroon-Oil идут одним списком «Specifications» без номеров одобрений — считать как «соответствует требованиям». Full SAPS (зола 1,32 %) — не для машин с DPF под ACEA C3.",
+      "sourceUrl": "https://www.kroon-oil.com/en/asyntho-5w-30-12-x-1-l-bottle-37463/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/504/BNL/PI-014060-asyntho-5w-30-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Asyntho 5W-30"
+    },
+    {
+      "name": "Kroon-Oil ATF Dexron II-D",
+      "status": "corrected",
+      "approvals": "Dexron IID; Ford Mercon; Ford M2C138-CJ; Ford M2C166-H",
+      "meets": "Allison C4; Cat TO-2; DTFR 13C140; MAN 339 Typ Z1; MAN 339 Typ V1; MB 236.6; MB 236.7; Voith 55.6335 (G607); ZF TE-ML 09; ZF TE-ML 11A; ZF TE-ML 14A",
+      "warning": "В каталоге не хватало MAN 339 Z1/V1, MB 236.6/236.7, Voith G607 и ZF TE-ML 09/11A/14A. Все OEM-пункты у Kroon-Oil — «соответствует требованиям», официальных номеров одобрений нет. Минеральная ATF старого типа Dexron II-D — не лить в коробки под Dexron III/VI.",
+      "sourceUrl": "https://www.kroon-oil.com/en/atf-dexron-ii-d-12-x-1-l-bottle-36989/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/26/BNL/PI-023020-atf-dexron-ii-d-12-x-1-l-bottle-EN.pdf",
+      "officialName": "ATF Dexron II-D"
+    },
+    {
+      "name": "Kroon-Oil ATF-A 31265",
+      "status": "verified",
+      "approvals": "GM Type A Suffix A; ATF Type A Suffix A (TASA); Dexron B; ATF Dexron B",
+      "meets": "Allison C3; DTFR 13C120; Ford M2C41-A; Ford M2C41-B; MB 236.2",
+      "warning": "Список совпал, но Allison C3, DTFR 13C120, Ford M2C41 и MB 236.2 — это «соответствует требованиям», а не официальные одобрения. Это очень старый тип ATF (Type A Suffix A / Dexron B) — только для старых АКПП и ГУР, где он прописан; в современные коробки не лить.",
+      "sourceUrl": "https://www.kroon-oil.com/en/atf-a-12-x-1-l-bottle-37516/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/558/BNL/PI-023010-atf-a-12-x-1-l-bottle-EN.pdf",
+      "officialName": "ATF-A (арт. 31265 = бутылка 1 л)"
+    },
+    {
+      "name": "Kroon-Oil Avanza MSP 0W-30",
+      "status": "verified",
+      "approvals": "ACEA C2; API SP",
+      "meets": "PSA B71 2312; PSA B71 2302; Fiat 9.55535-GS1; Fiat 9.55535-DS1",
+      "warning": "Совпало. PSA B71 2312/2302 и Fiat GS1/DS1 — «соответствует требованиям», без официального номера одобрения. Масло Mid SAPS ACEA C2 (низкий HTHS) — только где прописан C2, не заменяет C3.",
+      "sourceUrl": "https://www.kroon-oil.com/en/avanza-msp-0w-30-12-x-1-l-bottle-38741/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/4764/BNL/PI-014097-avanza-msp-0w-30-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Avanza MSP 0W-30"
+    },
+    {
+      "name": "Kroon-Oil Avanza RPC 5W-30",
+      "status": "corrected",
+      "approvals": "ACEA C2; ACEA C3; ACEA A5/B5; API SQ",
+      "meets": "PSA B71 2290; MB 229.52; MB 229.51; MB 229.31; MB 226.52; Renault RN17; Renault RN0700; Renault RN0710",
+      "warning": "В каталоге API SP — у производителя в текущем техлисте уже API SQ (перекрывает SP) и добавлен ACEA A5/B5. MB 229.31/229.51/229.52/226.52, Renault RN17/RN0700/RN0710 и PSA B71 2290 (для авто с 2017 г.) — «соответствует требованиям», официальных номеров одобрений нет.",
+      "sourceUrl": "https://www.kroon-oil.com/en/avanza-rpc-5w-30-12-x-1-l-bottle-39743/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/8121/BNL/PI-014111-avanza-rpc-5w-30-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Avanza RPC 5W-30"
+    },
+    {
+      "name": "Kroon-Oil Dieselfleet CD+ 15W-40",
+      "status": "corrected",
+      "approvals": "ACEA E7; API CI-4; API SL; Global DHD-1; JASO DH-1",
+      "meets": "DTFR 15B110; Deutz DQC III-18; Renault VI RLD-2; Volvo VDS-3; Cat ECF-1-a; Cat ECF-2; Cummins CES 20077; Cummins CES 20078; Detroit Diesel 93K215; MAN M 3275-1; MB 228.3; MTU Type 2; Allison C3; Cat TO-2; ZF TE-ML 04C; ZF TE-ML 04P; ZF TE-ML 07C; ZF TE-ML 07D; ZF TE-ML 21K",
+      "warning": "В каталоге допусков не было (стояла заглушка) — заполнено по техлисту производителя. MB 228.3, MAN M 3275-1, Volvo VDS-3 и прочие OEM — «соответствует требованиям», номеров одобрений нет. Full SAPS (зола 1,43 %), API CI-4 — не для моторов Euro 6 с DPF (там Dieselfleet MSP). Производитель также рекомендует: Mack EO-N; Mack EO-M Plus.",
+      "sourceUrl": "https://www.kroon-oil.com/en/dieselfleet-cd-15w-40-4-x-5-l-can-37535/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/577/BNL/PI-012060-dieselfleet-cd-15w-40-4-x-5-l-can-EN.pdf",
+      "officialName": "Dieselfleet CD+ 15W-40"
+    },
+    {
+      "name": "Kroon-Oil Duranza ECO 5W-20",
+      "status": "verified",
+      "approvals": "ACEA C5; API SP",
+      "meets": "Ford WSS-M2C948-B; Jaguar Land Rover STJLR.03.5004",
+      "warning": "Список совпал с производителем. Ford WSS-M2C948-B и JLR STJLR.03.5004 у Kroon-Oil идут как уровень свойств, без пометки «Approval» — официальными допусками не считать. Масло сделано под Ford EcoBoost; производитель допускает применение там, где требуется ACEA A1/B1 или API SN 5W-20. Официальных одобрений OEM у производителя нет; по техлисту «подходит для»: Ford WSS-M2C948-B, Jaguar Land Rover STJLR.03.5004 — в подборе это показывается как заявление производителя масла, не как допуск.",
+      "sourceUrl": "https://www.kroon-oil.com/en/duranza-eco-5w-20-12-x-1-l-bottle-38265/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/1322/BNL/PI-014088-duranza-eco-5w-20-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Duranza ECO 5W-20"
+    },
+    {
+      "name": "Kroon-Oil Duranza LSP 5W-30",
+      "status": "verified",
+      "approvals": "ACEA A5/B5; ACEA A1/B1; API SL/CF",
+      "meets": "Ford WSS-M2C913-D; Jaguar Land Rover STJLR.03.5003; Renault RN0700; VW VWC 53036",
+      "warning": "Список совпал. Ford M2C913-D, JLR 03.5003, Renault RN0700 — уровень свойств, не официальные допуски (пометки «Approval» у Kroon-Oil нет). API всего SL/CF — старый класс, для новых бензиновых моторов с требованием SN/SP не подходит. Ловушка: ACEA A5/B5 (Full SAPS) — это не C-класс, для DPF не годится, хотя описание упоминает сажевые фильтры Ford. Официальных одобрений OEM у производителя нет; по техлисту «подходит для»: Ford WSS-M2C913-D, Jaguar Land Rover STJLR.03.5003, Renault RN0700, VW VWC 53036 — в подборе это показывается как заявление производителя масла, не как допуск.",
+      "sourceUrl": "https://www.kroon-oil.com/en/duranza-lsp-5w-30-12-x-1-l-bottle-37935/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/986/BNL/PI-014087-duranza-lsp-5w-30-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Duranza LSP 5W-30"
+    },
+    {
+      "name": "Kroon-Oil Elvado LSP 5W-30",
+      "status": "verified",
+      "approvals": "ACEA C1",
+      "meets": "Jaguar Land Rover STJLR.03.5005; Ford WSS-M2C934-B",
+      "warning": "Список совпал. Единственная спецификация — ACEA C1 (Low SAPS, HTHS ≥2.9); API-класса нет вообще. JLR 03.5005 и Ford M2C934-B — уровень свойств, не допуски. Производитель отдельно указывает пригодность для Mazda с DPF (там, где требуется ACEA C1). Не подменять им масла C2/C3. Официальных одобрений OEM у производителя нет; по техлисту «подходит для»: Jaguar Land Rover STJLR.03.5005, Ford WSS-M2C934-B — в подборе это показывается как заявление производителя масла, не как допуск.",
+      "sourceUrl": "https://www.kroon-oil.com/en/elvado-lsp-5w-30-12-x-1-l-bottle-37677/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/724/BNL/PI-014085-elvado-lsp-5w-30-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Elvado LSP 5W-30"
+    },
+    {
+      "name": "Kroon-Oil Emperol 10W-40",
+      "status": "corrected",
+      "approvals": "ACEA A3/B4; API SP/CF",
+      "meets": "BMW Longlife-98; MB 229.1; VW 501.01/505.00",
+      "warning": "В каталоге API SN/CF — у производителя уже API SP/CF; в каталоге не было BMW Longlife-98. MB 229.1, VW 501.01/505.00, BMW LL-98 — уровень свойств, не официальные допуски (устаревшие листы, Kroon-Oil не помечает как Approval). Полусинтетика, Full SAPS — без DPF. Официальных одобрений OEM у производителя нет; по техлисту «подходит для»: BMW Longlife-98, MB 229.1, VW 501.01/505.00 — в подборе это показывается как заявление производителя масла, не как допуск.",
+      "sourceUrl": "https://www.kroon-oil.com/en/emperol-10w-40-12-x-1-l-bottle-37021/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/58/BNL/PI-013010-emperol-10w-40-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Emperol 10W-40"
+    },
+    {
+      "name": "Kroon-Oil Emperol 5W-40",
+      "status": "verified",
+      "approvals": "ACEA A3/B4; API SP/CF",
+      "meets": "MB 229.5; MB 229.3; MB 226.5; PSA B71 2296; Renault RN0700/RN0710; VW 502.00/505.00; BMW Longlife-01; Fiat 9.55535-M2; GM LL-B-025; Porsche A40",
+      "warning": "Список совпал с производителем, но все OEM-строки (MB, Porsche A40, BMW LL-01, VW, Renault, PSA, Fiat, GM) у Kroon-Oil идут как уровень свойств без пометки «Approval» (в отличие от Helar/Presteza с «MB-Approval») — официальными допусками не считать. Для машин на гарантии с обязательным допуском MB/Porsche/BMW не подбирать как одобренное; Full SAPS — без DPF.",
+      "sourceUrl": "https://www.kroon-oil.com/en/emperol-5w-40-12-x-1-l-bottle-37019/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/56/BNL/PI-014020-emperol-5w-40-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Emperol 5W-40"
+    },
+    {
+      "name": "Kroon-Oil Emperol 5W-50",
+      "status": "corrected",
+      "approvals": "ACEA A3/B4; API SP/CF",
+      "meets": "MB 229.3; Porsche A40; VW 502.00/505.00",
+      "warning": "В каталоге API SN/CF — у производителя API SP/CF. MB 229.3, Porsche A40, VW 502/505 — уровень свойств, не допуски: Kroon-Oil не помечает их как «Approval». Full SAPS — без DPF. Официальных одобрений OEM у производителя нет; по техлисту «подходит для»: MB 229.3, Porsche A40, VW 502.00/505.00 — в подборе это показывается как заявление производителя масла, не как допуск.",
+      "sourceUrl": "https://www.kroon-oil.com/en/emperol-5w-50-12-x-1-l-bottle-37030/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/67/BNL/PI-014025-emperol-5w-50-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Emperol 5W-50"
+    },
+    {
+      "name": "Kroon-Oil Emperol Racing 10W-60",
+      "status": "corrected",
+      "approvals": "ACEA A3/B4; API SP/CF",
+      "warning": "В каталоге API SN/CF — у производителя API SP/CF. OEM-допусков нет вообще (ни BMW M, ни других) — только ACEA A3/B4. Масло для форсированных/спортивных моторов, не путать с BMW TwinPower Turbo 10W-60.",
+      "sourceUrl": "https://www.kroon-oil.com/en/emperol-racing-10w-60-12-x-1-l-bottle-37448/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/489/BNL/PI-014035-emperol-racing-10w-60-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Emperol Racing 10W-60"
+    },
+    {
+      "name": "Kroon-Oil Enersynth (P) HEV 0W-16",
+      "status": "corrected",
+      "approvals": "API SQ Resource Conserving; ILSAC GF-7B",
+      "warning": "В каталоге API SP RC / ILSAC GF-6B — у производителя уже API SQ Resource Conserving / ILSAC GF-7B (обратно совместимо с SP/GF-6B). OEM-допусков нет. Только для моторов, где завод предписывает 0W-16 (Toyota/Honda гибриды и т.п.) — в моторы под 0W-20 и выше не лить.",
+      "sourceUrl": "https://www.kroon-oil.com/en/enersynth-phev-0w-16-12-x-1-l-bottle-39520/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/7422/BNL/PI-014103-enersynth-phev-0w-16-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Enersynth (P)HEV 0W-16"
+    },
+    {
+      "name": "Kroon-Oil Enersynth (P) HEV 0W-8",
+      "status": "verified",
+      "approvals": "JASO GLV-1",
+      "warning": "Совпало. Единственная спецификация — JASO GLV-1; API/ILSAC классов нет (для 0W-8 их пока не существует). Строго только для моторов с заводским предписанием 0W-8 (Toyota Yaris/Corolla Hybrid и т.п.).",
+      "sourceUrl": "https://www.kroon-oil.com/en/enersynth-phev-0w-8-12-x-1-l-bottle-39715/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/8033/BNL/PI-014110-enersynth-phev-0w-8-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Enersynth (P)HEV 0W-8"
+    },
+    {
+      "name": "Kroon-Oil Gearlube GL-5 80W-90",
+      "status": "verified",
+      "approvals": "API GL-5; MIL-L-2105D",
+      "meets": "ZF TE-ML 16B/17B/19B/21A; DTFR 12B100; MAN 342 Typ M1; MB 235.0",
+      "warning": "Совпало. ZF TE-ML, MAN 342 M1, MB 235.0 / DTFR 12B100 — уровень свойств, Kroon-Oil не заявляет их как официальные допуски. Минеральное GL-5 для гипоидных мостов; в МКПП с синхронизаторами (где нужен GL-4) не лить. Официальных одобрений OEM у производителя нет; по техлисту «подходит для»: ZF TE-ML 16B/17B/19B/21A, DTFR 12B100, MAN 342 Typ M1, MB 235.0 — в подборе это показывается как заявление производителя масла, не как допуск.",
+      "sourceUrl": "https://www.kroon-oil.com/en/gearlube-gl-5-80w-90-12-x-1-l-bottle-36988/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/25/BNL/PI-021030-gearlube-gl-5-80w-90-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Gearlube GL-5 80W-90"
+    },
+    {
+      "name": "Kroon-Oil Gearlube Racing 75W-140",
+      "status": "corrected",
+      "approvals": "API GL-4; API GL-5; API MT-1; MIL-L-2105D; MIL-PRF-2105E; SAE J2360",
+      "meets": "ZF TE-ML 05A/05C/07A/12B/12N/16F/19C/21A/21C",
+      "warning": "В каталоге только API GL-4/GL-5/MT-1; у производителя ещё MIL-L-2105D/MIL-PRF-2105E, SAE J2360 и перечень ZF TE-ML 05A/05C/07A/12B/12N/16F/19C/21A/21C. ZF-позиции без пометки «Approved» — уровень свойств, не подтверждённое одобрение. Гипоидное масло для дифференциалов (в т.ч. с LSD), не для МКПП.",
+      "sourceUrl": "https://www.kroon-oil.com/en/gearlube-racing-75w-140-12-x-1-l-bottle-37741/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/788/BNL/PI-022075-gearlube-racing-75w-140-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Gearlube Racing 75W-140"
+    },
+    {
+      "name": "Kroon-Oil Helar 0W-40",
+      "status": "verified",
+      "approvals": "ACEA A3/B4; API SN/CF",
+      "meets": "BMW Longlife-01; Ford WSS-M2C937-A; MB 229.3; MB 229.5; Porsche A40; Renault RN0700/RN0710; VW 502.00/505.00",
+      "warning": "Список совпал с производителем. Но ни один OEM-допуск не помечен как официальный (нет «Approved under»/«MB-Approval») — это уровень свойств, не одобрения. Full-SAPS масло, для машин с DPF не годится.",
+      "sourceUrl": "https://www.kroon-oil.com/en/helar-0w-40-12-x-1-l-bottle-37024/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/61/BNL/PI-014009-helar-0w-40-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Helar 0W-40"
+    },
+    {
+      "name": "Kroon-Oil Helar MSP+ 5W-40",
+      "status": "verified",
+      "approvals": "ACEA C3; API SN",
+      "meets": "BMW Longlife-04; MB 229.52; MB 229.51; MB 229.31; Porsche C40; VW 511.00; dexos 2; Renault RN0700/RN0710",
+      "warning": "Список совпал с производителем. OEM-позиции (Porsche C40, VW 511.00, MB 229.5x, BMW LL-04, dexos2) у Kroon-Oil без пометки «Approved» — уровень свойств, не официальные одобрения. Техлист 01.41.08 от 18.09.2026 пустой (нет описания и упаковок) — похоже на вывод из ассортимента, в линейке уже есть Helar MSP+ 0W-40; наличие 5W-40 уточнять у поставщика.",
+      "sourceUrl": "https://www.kroon-oil.com/en/helar-msp-5w-40-12-x-1-l-bottle-39580/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/7568/BNL/PI-014108-helar-msp-5w-40-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Helar MSP+ 5W-40"
+    },
+    {
+      "name": "Kroon-Oil Helar SP LL-03 0W-30",
+      "status": "corrected",
+      "approvals": "ACEA C3; VW 504.00/507.00; MB-Approval 229.51",
+      "meets": "BMW Longlife-19 FE; BMW Longlife-04; MB 229.52; MB 229.31; Porsche C30; VW 503.00/503.01/506.00/506.01",
+      "warning": "У производителя список шире: добавлены BMW Longlife-19 FE и старые VW 503.00/503.01/506.00/506.01. Официальные одобрения только VW 504.00/507.00 и MB 229.51; BMW LL-04, Porsche C30, MB 229.52/229.31 — уровень свойств без пометки. API-класса у масла нет. Официальные одобрения производителя: VW 504.00/507.00, MB-Approval 229.51.",
+      "sourceUrl": "https://www.kroon-oil.com/en/helar-sp-ll-03-0w-30-12-x-1-l-bottle-37464/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/505/BNL/PI-014040-helar-sp-ll-03-0w-30-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Helar SP LL-03 0W-30"
+    },
+    {
+      "name": "Kroon-Oil Helar SP LL-03 5W-30",
+      "status": "verified",
+      "approvals": "ACEA C3; API SQ; VW 504.00/507.00; MB-Approval 229.51",
+      "meets": "MB 229.31; MB 229.52; BMW Longlife-04; Opel OV 040 1547-D30/G30; Porsche C30",
+      "warning": "Всё совпало, API SQ подтверждён техлистом от 18.09.2026. Официальные одобрения — VW 504.00/507.00 и MB 229.51; BMW LL-04, Porsche C30, Opel OV 040 1547, MB 229.31/229.52 у производителя без пометки «Approved» — уровень свойств. Официальные одобрения производителя: VW 504.00/507.00, MB-Approval 229.51.",
+      "sourceUrl": "https://www.kroon-oil.com/en/helar-sp-ll-03-5w-30-4-x-5-l-can-37601/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/646/BNL/PI-013075-helar-sp-ll-03-5w-30-4-x-5-l-can-EN.pdf",
+      "officialName": "Helar SP LL-03 5W-30"
+    },
+    {
+      "name": "Kroon-Oil LHM+",
+      "status": "verified",
+      "approvals": "ISO 7308",
+      "meets": "PSA B71 2710",
+      "warning": "Совпало с производителем. Минеральная зелёная жидкость для гидропневматики Citroën (LHM); PSA B71 2710 указан без пометки официального одобрения. Не путать с оранжевой LDS (Hydractive 3+) — несовместимы.",
+      "sourceUrl": "https://www.kroon-oil.com/en/lhm-12-x-1-l-bottle-37063/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/101/BNL/PI-063020-lhm-12-x-1-l-bottle-EN.pdf",
+      "officialName": "LHM +"
+    },
+    {
+      "name": "Kroon-Oil Meganza MSP FE 0W-20",
+      "status": "corrected",
+      "approvals": "ACEA C5; ACEA C6; API SP",
+      "meets": "Renault RN17 FE; Jaguar Land Rover STJLR.03.5006; MB 229.71; MB 229.72",
+      "warning": "У производителя дополнительно Jaguar Land Rover STJLR.03.5006 и MB 229.71/229.72 — в каталоге их не было. Все OEM без пометки «Approved» — уровень свойств. Не лить туда, где требуется VW 508/509 или Volvo VCC RBS0-2AE — их в списке нет. Официальных одобрений OEM у производителя нет; по техлисту «подходит для»: Renault RN17 FE, Jaguar Land Rover STJLR.03.5006, MB 229.71, MB 229.72 — в подборе это показывается как заявление производителя масла, не как допуск.",
+      "sourceUrl": "https://www.kroon-oil.com/en/meganza-msp-fe-0w-20-12-x-1-l-bottle-39546/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/7494/BNL/PI-014105-meganza-msp-fe-0w-20-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Meganza MSP FE 0W-20"
+    },
+    {
+      "name": "Kroon-Oil Poly Tech 5W-30",
+      "status": "corrected",
+      "approvals": "ACEA C2; ACEA C3; API SQ",
+      "meets": "BMW Longlife-04; Fiat 9.55535-S1; dexos 2; MB 229.52; MB 229.51; MB 229.31; Opel OV 040 1547-D30/G30; VW 505.00/505.01",
+      "warning": "Продукт переименован в PolyTech MSP 5W-30 (набор спецификаций тот же); API у производителя уже SQ, а не SP. В каталоге «MB-Approval 229.51/229.52» — у Kroon-Oil MB 229.52/229.51/229.31 идут БЕЗ пометки MB-Approval, т.е. уровень свойств, не официальное одобрение. Продаётся только в регионе International.",
+      "sourceUrl": "https://www.kroon-oil.com/en/int/polytech-msp-5w-30-12-x-1-l-bottle-39822/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/8310/EXP/PI-014114-polytech-msp-5w-30-12-x-1-l-bottle-EN.pdf",
+      "officialName": "PolyTech MSP 5W-30 (ранее PolyTech 5W-30, код 01.40.93 → 01.41.14)"
+    },
+    {
+      "name": "Kroon-Oil Poly Tech 5W-40",
+      "status": "corrected",
+      "approvals": "ACEA A3/B4; API SP/CF",
+      "meets": "BMW Longlife-01; Fiat 9.55535-M2; GM LL-B-025; MB 229.5; MB 229.3; MB 226.5; Porsche A40; PSA B71 2296; Renault RN0700/RN0710; VW 502.00/505.00",
+      "warning": "В каталоге ошибочно стоит ACEA C3 — у производителя его НЕТ (Full-SAPS, зольность 1,42%, для DPF не годится). API у производителя SP/CF, а не SN/CF; добавлены MB 229.5, Fiat 9.55535-M2, PSA B71 2296. Все OEM без пометки «Approved» — уровень свойств. Официальных одобрений OEM у производителя нет; по техлисту «подходит для»: BMW Longlife-01, Fiat 9.55535-M2, GM LL-B-025, MB 229.5, MB 229.3, MB 226.5, Porsche A40, PSA B71 2296 и ещё 2 — в подборе это показывается как заявление производителя масла, не как допуск.",
+      "sourceUrl": "https://www.kroon-oil.com/en/int/polytech-5w-40-12-x-1-l-bottle-39334/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/6561/EXP/PI-014003-polytech-5w-40-12-x-1-l-bottle-EN.pdf",
+      "officialName": "PolyTech 5W-40"
+    },
+    {
+      "name": "Kroon-Oil Poly Tech FE 0W-20",
+      "status": "corrected",
+      "approvals": "ACEA C5; ACEA C6; API SQ Resource Conserving; ILSAC GF-7A",
+      "meets": "BMW Longlife-17 FE+; Ford WSS-M2C954-A1; Ford WSS-M2C947-B1; Ford WSS-M2C962-A1; Jaguar Land Rover STJLR.03.5006; MB 229.71; MB 229.72; Opel OV 040 1547-A20; Volvo VCC C6SP; VW VWC 53057; Chrysler MS-12145; Fiat 9.55535-GSX",
+      "warning": "У производителя уже API SQ RC и ILSAC GF-7A (в каталоге SP/GF-6A), добавлены Volvo VCC C6SP, VW VWC 53057, Chrysler MS-12145, Ford WSS-M2C954-A1. MB 229.71/229.72 на этой карточке БЕЗ пометки MB-Approval (в отличие от Presteza MSP 0W-20) — считать уровнем, не допуском. Пишется PolyTech (одно слово). Официальных одобрений OEM у производителя нет; по техлисту «подходит для»: BMW Longlife-17 FE+, Ford WSS-M2C954-A1, Ford WSS-M2C947-B1, Ford WSS-M2C962-A1, Jaguar Land Rover STJLR.03.5006, MB 229.71, MB 229.72, Opel OV 040 1547-A20 и ещё 4 — в подборе это показывается как заявление производителя масла, не как допуск.",
+      "sourceUrl": "https://www.kroon-oil.com/en/int/polytech-fe-0w-20-4-x-5-l-can-39855/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/8422/EXP/PI-014115-polytech-fe-0w-20-4-x-5-l-can-EN.pdf",
+      "officialName": "PolyTech FE 0W-20"
+    },
+    {
+      "name": "Kroon-Oil Presteza MSP 0W-20",
+      "status": "corrected",
+      "approvals": "ACEA C5; ACEA C6; API SQ Resource Conserving; ILSAC GF-7A; MB-Approval 229.71; MB-Approval 229.72",
+      "meets": "BMW Longlife-17 FE+; Jaguar Land Rover STJLR.03.5006; Ford WSS-M2C954-A1; Ford WSS-M2C947-B1; Ford WSS-M2C962-A1; Opel OV 040 1547-A20; Volvo VCC C6SP; VW VWC 53057; Volvo VCC RBS0-2AE; Chrysler MS-12145; Fiat 9.55535-GSX",
+      "warning": "Производитель поднял до API SQ RC / ILSAC GF-7A (в каталоге SP/GF-6A), добавил Volvo VCC C6SP, VW VWC 53057, Chrysler MS-12145, Ford WSS-M2C954-A1. Официальное одобрение только MB-Approval 229.71/229.72; BMW LL-17 FE+, Ford, JLR, Opel, Volvo, VW — уровень соответствия без номера одобрения. Официальные одобрения производителя: MB-Approval 229.71, MB-Approval 229.72.",
+      "sourceUrl": "https://www.kroon-oil.com/en/int/presteza-msp-0w-20-12-x-1-l-bottle-39408/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/7103/EXP/PI-014100-presteza-msp-0w-20-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Presteza MSP 0W-20"
+    },
+    {
+      "name": "Kroon-Oil Presteza MSP 0W-30",
+      "status": "corrected",
+      "approvals": "ACEA C2; ACEA A5/B5; API SQ Resource Conserving; API SP Resource Conserving; ILSAC GF-6A; MB-Approval 229.61",
+      "meets": "BMW Longlife-12 FE; DTFR 15D100; Ford WSS-M2C957-A; Ford WSS-M2C950-A; MB 227.61; VW VWC 53035",
+      "warning": "Продукт теперь называется Presteza MSP FE 0W-30 (тот же код 01.40.89 и артикулы 37319/37320, на канистре может быть старое или новое имя). У производителя добавлены API SQ RC и Ford WSS-M2C957-A/950-A. Официальный допуск только MB-Approval 229.61; BMW LL-12 FE, MB 227.61, DTFR 15D100, VW VWC 53035 — уровень соответствия. Официальные одобрения производителя: MB-Approval 229.61. Остальное — «соответствует требованиям» по техлисту, без официального одобрения OEM: BMW Longlife-12 FE, DTFR 15D100, Ford WSS-M2C957-A, Ford WSS-M2C950-A, MB 227.61, VW VWC 53035.",
+      "sourceUrl": "https://www.kroon-oil.com/en/int/presteza-msp-fe-0w-30-12-x-1-l-bottle-39774/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/8182/EXP/PI-014089-presteza-msp-fe-0w-30-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Presteza MSP FE 0W-30"
+    },
+    {
+      "name": "Kroon-Oil Presteza MSP 5W-30",
+      "status": "verified",
+      "approvals": "ACEA C2; ACEA C3; API SQ; MB-Approval 229.52; MB-Approval 229.51",
+      "meets": "BMW Longlife-04; Opel OV 040 1547-D30; Opel OV 040 1547-G30; MB 229.31; Fiat 9.55535-S1; dexos2; VW 505.00; VW 505.01",
+      "warning": "Список каталога совпал с производителем. Продукт теперь называется Presteza MSP+ 5W-30 (тот же код 01.40.75 и артикулы 33228/35137/33229). Официальный допуск только MB-Approval 229.51/229.52; BMW LL-04, GM dexos2, VW 505.00/505.01, Opel, Fiat, MB 229.31 — уровень соответствия без номера одобрения. Официальные одобрения производителя: MB-Approval 229.52, MB-Approval 229.51.",
+      "sourceUrl": "https://www.kroon-oil.com/en/int/presteza-msp-5w-30-4-x-5-l-can-37638/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/683/EXP/PI-014075-presteza-msp-5w-30-4-x-5-l-can-EN.pdf",
+      "officialName": "Presteza MSP+ 5W-30"
+    },
+    {
+      "name": "Kroon-Oil Seal Tech 10W-40",
+      "status": "corrected",
+      "approvals": "ACEA A3/B4; API SP; API CF",
+      "meets": "MB 229.3; PSA B71 2300; Renault RN0700; Renault RN0710; VW 501.01; VW 505.00",
+      "warning": "В каталоге API SL/CF — у производителя API SP/CF. Кроме ACEA A3/B4 производитель заявляет уровни MB 229.3, PSA B71 2300, Renault RN0700/RN0710, VW 501.01/505.00 (без официальных одобрений). Масло для пробега 120 000+ км с уплотнителями сальников.",
+      "sourceUrl": "https://www.kroon-oil.com/en/int/seal-tech-10w-40-4-x-5-l-can-38367/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/1425/EXP/PI-014091-seal-tech-10w-40-4-x-5-l-can-EN.pdf",
+      "officialName": "Seal Tech 10W-40"
+    },
+    {
+      "name": "Kroon-Oil SP Fluid 3013",
+      "status": "verified",
+      "approvals": "DIN 51524-T3; ISO 7308",
+      "meets": "MAN M 3289; PSA S71 2710; VW G 002 000 (TL 52146); MB 345.0",
+      "warning": "Совпало с производителем. Синтетическая жидкость ГУР/гидроподвески (зелёная CHF-типа): MB 345.0, VW G 002 000, PSA S71 2710 — уровень соответствия, номеров одобрений производитель не указывает.",
+      "sourceUrl": "https://www.kroon-oil.com/en/int/sp-fluid-3013-12-x-1-l-bottle-37066/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/104/EXP/PI-063021-sp-fluid-3013-12-x-1-l-bottle-EN.pdf",
+      "officialName": "SP Fluid 3013"
+    },
+    {
+      "name": "Kroon-Oil SP Fluid 3023",
+      "status": "corrected",
+      "approvals": "",
+      "meets": "MB 343.0",
+      "warning": "В каталоге ошибка: у производителя MB 343.0 (жидкость систем регулировки уровня/гидроподвески Mercedes), а не MB 345.0. Для ГУР по MB 345.0 брать SP Fluid 3013. Без официального номера одобрения.",
+      "sourceUrl": "https://www.kroon-oil.com/en/int/sp-fluid-3023-12-x-1-l-bottle-37821/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/872/EXP/PI-063022-sp-fluid-3023-12-x-1-l-bottle-EN.pdf",
+      "officialName": "SP Fluid 3023"
+    },
+    {
+      "name": "Kroon-Oil SP Gear 1011",
+      "status": "corrected",
+      "approvals": "API GL-3; API GL-4; API GL-5; API MT-1; MIL-L-2105D; MIL-PRF-2105E; SAE J2360",
+      "meets": "MAN 341 Typ Z2; MAN 342 Typ S1; DTFR 12B140; Scania STO 1:1 G; Scania STO 2:0 A FS; ZF TE-ML 02B; ZF TE-ML 05A; ZF TE-ML 12L; ZF TE-ML 12N; ZF TE-ML 16F; ZF TE-ML 17B; ZF TE-ML 19C; ZF TE-ML 21A; Arvin Meritor 076-N; MAN 3343 Typ S; MAN 341 Typ E3; MAN 341 Typ GA1; MB 235.8; MB 235.9; Scania STO 1:0; Volvo 97312; Ford WSD-M2C-200B/C; ZF TE-ML 07A; ZF TE-ML 12B; ZF TE-ML 16B",
+      "warning": "Каталог неполный: производитель дополнительно указывает Arvin Meritor 076-N, DAF, Iveco, Mack GO-J, MAN 3343 Typ S/341 Typ E3/GA1, MB 235.8/235.9, Scania STO 1:0, Volvo 97312, Ford WSD-M2C-200B/C, ZF TE-ML 07A/12B/16B. Полностью синтетическое 75W-90 для всей трансмиссии (МКПП, раздатки, редукторы). OEM-позиции — уровень соответствия, номеров одобрений нет. Производитель также рекомендует: DAF; Iveco; Mack GO-J.",
+      "sourceUrl": "https://www.kroon-oil.com/en/int/sp-gear-1011-12-x-1-l-bottle-37027/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/64/EXP/PI-022050-sp-gear-1011-12-x-1-l-bottle-EN.pdf",
+      "officialName": "SP Gear 1011"
+    },
+    {
+      "name": "Kroon-Oil SP Gear 1071",
+      "status": "verified",
+      "approvals": "API GL-5",
+      "meets": "MB 235.7; ZF TE-ML 18",
+      "warning": "Совпало. Масло SAE 75W-85 GL-5 с Limited Slip для дифференциалов Mercedes (MB 235.7) и вариаторов Audi Multitronic (VW TL 521 90 упомянут только в описании). MB 235.7 и ZF TE-ML 18 — явно «level», не одобрения.",
+      "sourceUrl": "https://www.kroon-oil.com/en/int/sp-gear-1071-12-x-1-l-bottle-37827/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/878/EXP/PI-022081-sp-gear-1071-12-x-1-l-bottle-EN.pdf",
+      "officialName": "SP Gear 1071"
+    },
+    {
+      "name": "Kroon-Oil SP Gear 1081",
+      "status": "corrected",
+      "approvals": "API GL-4",
+      "meets": "BMW MTF LT-3; Fiat 9.55550-MZ2; Fiat 9.55550-MZ6; Fiat 9.55550-MZ7; Ford WSS-M2C200-E1; Ford WSS-M2C200-D2; Ford ESD-M2C186-A; GM GMW16612; GM 1940004; GM 19259104; PSA B71 2310; PSA B71 2316; PSA B71 2317; PSA 9730 AG; BOT 350 M3; VW G 009 317; VW G 052 171; VW G 052 178; VW G 052 512; VW G 052 527; VW G 052 549; VW G 052 726; VW G 055 512; VW G 060 726; VW G 070 726",
+      "warning": "В каталоге грубая ошибка: указаны API GL-4/GL-5/MT-1, MIL-PRF-2105E, SAE J2360, ZF TE-ML 02B — у производителя этого нет. SP Gear 1081 — это SAE 75W API GL-4 масло для МКПП (VAG G 052 xxx, BMW MTF LT-3, Ford, GM, PSA, Fiat). В гипоидные редукторы GL-5 не лить. OEM-спеки — уровень соответствия, одобрений нет. Производитель также рекомендует: Tranself NFX.",
+      "sourceUrl": "https://www.kroon-oil.com/en/int/sp-gear-1081-12-x-1-l-bottle-37828/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/879/EXP/PI-021034-sp-gear-1081-12-x-1-l-bottle-EN.pdf",
+      "officialName": "SP Gear 1081"
+    },
+    {
+      "name": "Kroon-Oil SP Gear 5015",
+      "status": "corrected",
+      "approvals": "API GL-4",
+      "meets": "BMW MTF LT-2/LT-3/LT-4; Fiat 9.55550-MZ1/-MZ2/-MZ6/-MZ7; Ford WSS/WSD M2C200-E1/-D2/-C; Ford ESD-M2C186-A; GM GMW16612/1940004/19259104; GM 1940182/1940764/1940768; MB 235.10; PSA B71 2310/2315/2316/2317/2330/9730 A8/AG; Renault DC4/DW5; MTF 94/BOT 350 M3; Volvo 97308/97309; VW G 009 317/G 052 171/G 052 178/G 052 512; VW G 052 527/G 052 549/G 052 726; VW G 50/G 055 512/G 060 726/G 070 726",
+      "warning": "В каталоге неполный список: у производителя дополнительно Fiat, Ford, GM, Nissan, PSA, Renault DC4/DW5, MTF 94/BOT 350 M3 и ещё VW G-коды. Все OEM-позиции у Kroon-Oil идут одним списком «Specifications» без официальных одобрений — это «соответствует требованиям», а не допуск с номером. Производитель также рекомендует: Honda MTF/MTF-II/MTF-III; Nissan MT-XZ/MT-XZ TL; Renault Tranself NFJ/NFP/NFX/TRJ/TRP/TRT/TRX/TRZ.",
+      "sourceUrl": "https://www.kroon-oil.com/en/sp-gear-5015-12-x-1-l-bottle-39478/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/7297/BNL/PI-022099-sp-gear-5015-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Kroon-Oil SP Gear 5015 (PI 02.20.99)"
+    },
+    {
+      "name": "Kroon-Oil SP Gear LS 1015",
+      "status": "corrected",
+      "approvals": "API GL-4; API GL-5; API MT-1; MIL-L-2105D; MIL-PRF-2105E; SAE J2360",
+      "meets": "MAN 341 Typ Z2; MAN 342 Typ S1; MAN 3343 Typ S; Scania STO 1:0; Volvo 97310; ZF TE-ML 05C/07A/12B/12L/12N; ZF TE-ML 16B/16F/17B/19C/21C",
+      "warning": "Каталог почти совпал, у производителя дополнительно MAN 3343 Typ S и Liebherr. MAN/Scania/Volvo/ZF в техлисте перечислены как соответствие требованиям, отдельного раздела официальных одобрений у Kroon-Oil нет. Масло Limited Slip — для дифференциалов с блокировкой. Производитель также рекомендует: Liebherr.",
+      "sourceUrl": "https://www.kroon-oil.com/en/sp-gear-ls-1015-12-x-1-l-bottle-39140/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/6042/BNL/PI-022096-sp-gear-ls-1015-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Kroon-Oil SP Gear LS 1015 (PI 02.20.96)"
+    },
+    {
+      "name": "Kroon-Oil SP Matic 2032",
+      "status": "corrected",
+      "approvals": "Dexron IID; Dexron IIE; Dexron IIIF; Dexron IIIG; Dexron IIIH; Ford Mercon",
+      "meets": "Allison C4/TES-389; Cat TO-2; DTFR 13C100/13C140/13C170; Ford M2C138-CJ/166-H; MAN 339 Typ Z1/V1/Z2/V2; MB 236.1/236.5/236.6/236.7/236.9/236.10/236.93; Voith 55.6335/55.6336; Volvo 97340/97341; ZF TE-ML 02F/03D/04D/09/11A/11B/14A/14B/16L/17C",
+      "warning": "В каталоге не хватает MAN 339, Voith 55.6335/6336, Ford M2C138-CJ/166-H. Dexron III-класс ATF старого поколения; MB 236.x и ZF TE-ML указаны как соответствие, официальных одобрений на карточке нет.",
+      "sourceUrl": "https://www.kroon-oil.com/en/sp-matic-2032-12-x-1-l-bottle-37028/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/65/BNL/PI-023510-sp-matic-2032-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Kroon-Oil SP Matic 2032 (PI 02.35.10)"
+    },
+    {
+      "name": "Kroon-Oil SP Matic 2034",
+      "status": "corrected",
+      "approvals": "",
+      "meets": "BMW 83 22 2 152 426/83 22 2 289 720 (ATF3+); Chrysler 68157995AA; Fiat 9.55550-AV5; Honda Type 3.1; Jaguar 02JDE 26444; Land Rover LR023288/LR023289; Porsche 000 043 210 54; VW G 060 162",
+      "warning": "Специализированный ATF для ZF 8HP (аналог ZF Lifeguard 8), зелёного цвета. В каталоге не хватает Land Rover LR023289 и Porsche 000 043 210 54. Все позиции — соответствие OEM-номерам деталей, официальных одобрений производитель не заявляет. Отраслевых классов (Dexron/Mercon) нет.",
+      "sourceUrl": "https://www.kroon-oil.com/en/sp-matic-2034-12-x-1-l-bottle-38626/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/3129/BNL/PI-023542-sp-matic-2034-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Kroon-Oil SP Matic 2034 (PI 02.35.42)"
+    },
+    {
+      "name": "Kroon-Oil SP Matic 2072",
+      "status": "corrected",
+      "approvals": "",
+      "meets": "BMW DCTF-1/DCTF-1+/DCTF-2/MTF LT-5; Chrysler 68044345 EA/GA; DTFR 13C130; Ferrari TF DCT-F3; Fiat 9.55550-HE2; Ford WSS-M2C936-A/M2C218-A1; MB 236.21/236.22/236.24/236.25/239.21/239.22; Mitsubishi Dia-Queen SSTF-1; Porsche/ZF FFL-3; PSA 9734 S2; Renault EDC/DC4/DW5/DW6; Volvo 1161838/1161839/D1/D2; VW G 052 182/G 052 524/G 052 529; VW G 052 536/G 055 529/G 055 536",
+      "warning": "В каталоге допусков не было — заполнены по техлисту. Это жидкость для мокрых DSG/DCT (VW G 052 182, MB 236.21, BMW DCTF), а не классический ATF — в каталоге стояла вязкость ATF, исправлена на DCTF. Hyundai/Kia у производителя указаны без уточнения модели коробки — сверяй по базе Kroon-Oil. Официальных одобрений производитель не выделяет, всё — соответствие требованиям. Производитель также рекомендует: BorgWarner; Bugatti Veyron; Hyundai/Kia.",
+      "sourceUrl": "https://www.kroon-oil.com/en/sp-matic-2072-12-x-1-l-bottle-37676/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/723/BNL/PI-023536-sp-matic-2072-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Kroon-Oil SP Matic 2072 (PI 02.35.36)"
+    },
+    {
+      "name": "Kroon-Oil SP Matic 2094",
+      "status": "verified",
+      "approvals": "",
+      "meets": "MB 236.15",
+      "warning": "Совпало: единственная спецификация MB 236.15 (7G-Tronic Plus). Но у Kroon-Oil это запись в «Specifications», а не MB-Approval с номером — официального одобрения на карточке нет.",
+      "sourceUrl": "https://www.kroon-oil.com/en/sp-matic-2094-12-x-1-l-bottle-38388/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/1446/BNL/PI-023541-sp-matic-2094-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Kroon-Oil SP Matic 2094 (PI 02.35.41)"
+    },
+    {
+      "name": "Kroon-Oil SP Matic 2096",
+      "status": "corrected",
+      "approvals": "Dexron ULV; Ford Mercon ULV",
+      "meets": "Aisin Warner AW-2; BMW 83 22 2 413 477 (ATF7); Mazda ATF A7; MB 236.17; Nissan Matic P; Ford WSS-M2C949-A; VW G 053 001",
+      "warning": "В каталоге был чужой список — это допуски SP Matic 2072 (DSG/DCT). Реальный SP Matic 2096 — ультранизковязкий ATF для 8–10-ступенчатых АКПП (MB 236.17, BMW ATF7, Mercon ULV, Dexron ULV, Nissan Matic P, Aisin AW-2). Вязкость в каталоге «DCT» неверна — это ATF. Не лить в DSG! Официальных одобрений OEM у производителя нет; по техлисту «подходит для»: Aisin Warner AW-2, BMW 83 22 2 413 477 (ATF7), Mazda ATF A7, MB 236.17, Nissan Matic P, Ford WSS-M2C949-A, VW G 053 001 — в подборе это показывается как заявление производителя масла, не как допуск.",
+      "sourceUrl": "https://www.kroon-oil.com/en/sp-matic-2096-12-x-1-l-bottle-39231/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/6219/BNL/PI-023544-sp-matic-2096-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Kroon-Oil SP Matic 2096 (PI 02.35.44)"
+    },
+    {
+      "name": "Kroon-Oil SP Matic 4016",
+      "status": "corrected",
+      "approvals": "",
+      "meets": "Chrysler/Dodge/Jeep NS-2/Mopar CVTF+4; Daihatsu Amix CVTF DC/DFC/DFE; Ford WSS-M2C928-A/Hybrid e-CVT; GM DEX-CVT/1940713/1940714; Honda HMMF/HCF-2/HEVF; Hyundai/Kia CVT-1/SP III (CVT); Jatco CVT 8 Hybrid; Mazda JWS 3320; MB 236.20; Mitsubishi SP-III/CVTF J1/(ECO)J4/J4+; Mini Cooper EZL 799/799A; Nissan NS-1/NS-2/NS-2V/NS-3/N-CVT; Subaru ECVT/iCVT/iCVT FG/CVT-LV/NS-2; Subaru Lineartronic High Torque (HT) CVTF; Subaru Lineartronic chain CVTF/CVTF II/III; Suzuki CVTF TC/3320/4401/NS-2/Green 1/2/1V; Toyota CVTF TC/FE/THS II; VW G 052 180/G 052 516",
+      "warning": "Каталог — короткое подмножество: у производителя ещё Toyota CVTF TC/FE, Mitsubishi J1/J4, Daihatsu, GM DEX-CVT, Ford e-CVT, Jatco CVT8 Hybrid, Mazda JWS 3320, VW G 052 180/516. Мульти-CVT жидкость, все позиции — соответствие требованиям, официальных одобрений нет. Honda HMMF только без стартового сцепления.",
+      "sourceUrl": "https://www.kroon-oil.com/en/sp-matic-4016-12-x-1-l-bottle-38851/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/5216/BNL/PI-025012-sp-matic-4016-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Kroon-Oil SP Matic 4016 (PI 02.50.12)"
+    },
+    {
+      "name": "Kroon-Oil SP Matic 4026",
+      "status": "corrected",
+      "approvals": "Dexron IID; Dexron IIE; Dexron IIIG; Dexron IIIH; Ford Mercon V; JASO M315 Type 1A",
+      "meets": "Aisin Warner JWS 3309/JWS 3317; Allison C4/TES-389/TES-295/TES-668; BMW ATF 6 (83 22 2 355 599)/7045E/8072B/LA2634/LT71141; Chrysler/Dodge/Jeep MS 9602/ATF+4/ATF+3; Fiat 9.55550-AV4; Ford WSS-M2C922-A1/WSS-M2C924-A; DTFR 13C110/13C140/13C150/13C170/13C180; Honda ATF-Z1; Hyundai/Kia SP-II/SP-III/RED-1K; Isuzu ATF II/III; Jaguar JLM 20238/20292/21044; Mazda M-III/Type T-IV/JWS 3309; MB 236.14/236.12/236.91/236.11/236.10; Mitsubishi SP-II/SP-III/ATF-J2; Nissan Matic-D/Matic-J/Matic-K; Subaru ATF HP; Suzuki ATF 3314/3317; Toyota/Lexus T/T-II/T-III/T-IV; Volvo 1161540; VW G 052 025/G 052 055/G 052 162/G 052 990/G 055 025; ZF TE-ML 11A/11B; ZF ATF 1375.4 (6HP)",
+      "warning": "Каталог неполный: у производителя ещё Allison TES-295/668, Fiat AV4, DTFR 13C1xx, Isuzu, Jaguar JLM, Mazda, Mitsubishi, Nissan Matic-D/J/K, Subaru, Suzuki, Volvo, VW G-коды, ZF 1375.4 (6HP). Мульти-ATF Dexron III-класса, красный. Honda ATF-Z1 — не для CVT. Официальных одобрений нет — всё уровень «соответствует».",
+      "sourceUrl": "https://www.kroon-oil.com/en/sp-matic-4026-12-x-1-l-bottle-38856/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/5221/BNL/PI-025013-sp-matic-4026-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Kroon-Oil SP Matic 4026 (PI 02.50.13)"
+    },
+    {
+      "name": "Kroon-Oil SP Matic 4036",
+      "status": "corrected",
+      "approvals": "Dexron VI; Ford Mercon LV; Ford Mercon SP",
+      "meets": "Aisin Warner JWS 3324/AW-1; Honda ATF DW-1; Hyundai/Kia SP-IV/SP-IV M/SP-IV RR/SPH-IV; Allison C3/C4/TES-389/TES-468; Cat TO-2; Chrysler ATF+/+2/+3; MB 236.41; MB 236.1/.2/.3/.5/.7/.8/.9/.10/.12/.14/.82; Nissan Matic K/Matic S/Matic W; Toyota/Lexus ATF WS; Fiat 9.55550-AV5/AV6; Tesla ATF9/EDF2/KAF1; Mitsubishi SP-II/SP-III/SP-IV/J2/J3/PA/MA1; Volvo 97340/97341/1161540/31367567; VW G 052 025/G 052 055/G 052 162/G 052 990; VW G 053 001/G 053 025/G 055 005/G 055 025; VW G 055 162/G 055 540/G 060 162; ZF 3/4/6/8/9-speed, ZF Hybrid 1/2/4; ZF TE-ML 05L/09/11A/11B/21L",
+      "warning": "Каталог неполный: у производителя ещё Allison, MB 236.41 и ряд MB 236.x, Nissan Matic K/S/W, Fiat AV5/AV6, Tesla, Mitsubishi SP-IV/J2/J3, BYD/Chery, Volvo, VW G-коды. Низковязкий мульти-ATF Dexron VI-класса. Toyota WS, Hyundai SP-IV, Honda DW-1 и др. — соответствие требованиям, официальных одобрений производитель не выделяет. Производитель также рекомендует: Mazda FZ; BYD DHT; Chery HHA/HHB.",
+      "sourceUrl": "https://www.kroon-oil.com/en/sp-matic-4036-12-x-1-l-bottle-38861/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/5226/BNL/PI-025014-sp-matic-4036-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Kroon-Oil SP Matic 4036 (PI 02.50.14)"
+    },
+    {
+      "name": "Kroon-Oil Specialsynth MSP 5W-40",
+      "status": "corrected",
+      "approvals": "ACEA C3; API SP; MB-Approval 229.51",
+      "meets": "BMW Longlife-04; MB 229.52; MB 229.31; VW 505.00; VW 505.01; Ford M2C917-A",
+      "warning": "В каталоге API SN/SN Plus, у производителя сейчас API SP (техлист 01.30.70). Официальным одобрением помечен только MB-Approval 229.51; BMW LL-04, VW 505.00/505.01, MB 229.31/229.52, Ford M2C917-A Kroon-Oil перечисляет в спецификациях без слова «одобрение». Mid SAPS — подходит под DPF. Официальные одобрения производителя: MB-Approval 229.51.",
+      "sourceUrl": "https://www.kroon-oil.com/en/catalogue/product/718/specialsynth-msp-5w-40/557/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/557/EXP/PI-013070-specialsynth-msp-5w-40-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Specialsynth MSP 5W-40"
+    },
+    {
+      "name": "Kroon-Oil Sungear 75W-90",
+      "status": "verified",
+      "approvals": "API GL-4; API GL-5; MIL-L-2105",
+      "meets": "VW 501.50",
+      "warning": "В каталоге опечатка в имени: официально Syngear 75W-90 (не Sungear). Спецификации сошлись. Полусинтетика GL-4/5 для МКПП; VW 501.50 — соответствие, не официальное одобрение.",
+      "sourceUrl": "https://www.kroon-oil.com/en/catalogue/product/752/syngear-75w-90/47/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/47/EXP/PI-022010-syngear-75w-90-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Syngear 75W-90"
+    },
+    {
+      "name": "Kroon-Oil Synfleet SHPD 10W-40",
+      "status": "corrected",
+      "approvals": "ACEA A3/B4; ACEA E7; API CI-4; API SL; JASO DH-1; Global DHD-1",
+      "meets": "Cat ECF-1-a; Cat ECF-2; Cummins CES 20077; Cummins CES 20078; Detroit Diesel 93K215; Deutz DQC III-18; DTFR 15B110; MAN M 3275-1; MB 228.3; MTU Type 2; Renault VI RLD-2; Volvo VDS-3; ZF TE-ML 04C; ZF TE-ML 05K; ZF TE-ML 07C; ZF TE-ML 07D; ZF TE-ML 21K",
+      "warning": "В каталоге допуски были битой строкой — заполнено с техлиста 01.40.30. Это грузовое/коммерческое SHPD-масло (ACEA E7, API CI-4, MB 228.3, Volvo VDS-3), высокая зольность 1,43 % — не для легковых с DPF. OEM-номера Kroon-Oil даёт без пометки «одобрение». Производитель также рекомендует: Mack EO-N.",
+      "sourceUrl": "https://www.kroon-oil.com/en/synfleet-shpd-10w-40-1-x-60-l-drum-37259/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/297/EXP/PI-014030-synfleet-shpd-10w-40-1-x-60-l-drum-EN.pdf",
+      "officialName": "Synfleet SHPD 10W-40"
+    },
+    {
+      "name": "Kroon-Oil Syngear MT/LD 75W-80",
+      "status": "verified",
+      "approvals": "API GL-4",
+      "meets": "MAN 341 Typ Z4; ZF TE-ML 01L; ZF TE-ML 02L; ZF TE-ML 16K; ZF TE-ML 02B; ZF TE-ML 08; ZF TE-ML 13; ZF TE-ML 24A; Volvo 97307",
+      "warning": "Каталог сошёлся с техлистом 02.20.40. Масло для МКПП грузовиков (Long Life, только GL-4 — не лить в гипоидные мосты GL-5). MAN/ZF/Volvo номера перечислены производителем без пометки об официальном одобрении. Производитель также рекомендует: DAF; Eaton Europe; Iveco; Renault.",
+      "sourceUrl": "https://www.kroon-oil.com/en/catalogue/product/336/syngear-mt-ld-75w-80/1318/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/1318/EXP/PI-022040-syngear-mtld-75w-80-1-x-20-l-can-EN.pdf",
+      "officialName": "Syngear MT/LD 75W-80"
+    },
+    {
+      "name": "Kroon-Oil Syngear TDL 75W-90",
+      "status": "corrected",
+      "approvals": "API GL-3; API GL-4; API GL-5; API MT-1; MIL-L-2105D; MIL-PRF-2105E; SAE J2360",
+      "meets": "Arvin Meritor 076-N; DTFR 12B140; MAN 3343 Typ S; MAN 341 Typ E3; MAN 341 Typ GA1; MAN 341 Typ Z2; MAN 342 Typ S1; MB 235.8; MB 235.9; Scania STO 1:0; Scania STO 1:1 G; Scania STO 2:0 A FS; Volvo 97312; ZF TE-ML 02B; ZF TE-ML 05A; ZF TE-ML 07A; ZF TE-ML 12B; ZF TE-ML 12L; ZF TE-ML 12N; ZF TE-ML 16B; ZF TE-ML 16F; ZF TE-ML 17B; ZF TE-ML 19C; ZF TE-ML 21A",
+      "warning": "Каталог неполный: у производителя ещё Arvin Meritor 076-N, DAF/Iveco, DTFR 12B140, Mack GO-J, MAN 3343 S/341 E3/341 GA1/341 Z2/342 S1, Scania STO. Total Drive Line — и в МКПП, и в мосты. OEM-номера без пометки «одобрение». Производитель также рекомендует: DAF; Iveco; Mack GO-J.",
+      "sourceUrl": "https://www.kroon-oil.com/en/catalogue/product/3622/syngear-tdl-75w-90/7719/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/7719/EXP/PI-022098-syngear-tdl-75w-90-1-x-208-l-drum-EN.pdf",
+      "officialName": "Syngear TDL 75W-90"
+    },
+    {
+      "name": "Kroon-Oil Torsynth 10W-40",
+      "status": "verified",
+      "approvals": "API SL/CF; ACEA A3/B4",
+      "meets": "MB 229.1; VW 501.01; VW 505.00",
+      "warning": "Каталог сошёлся. Производитель весь список подписывает «Suitable for use» — это уровень свойств, официальных одобрений нет. Полусинтетика, старые допуски MB 229.1 / VW 501.01 — для возрастных моторов.",
+      "sourceUrl": "https://www.kroon-oil.com/en/catalogue/product/779/torsynth-10w-40/48/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/48/EXP/PI-013020-torsynth-10w-40-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Torsynth 10W-40"
+    },
+    {
+      "name": "Kroon-Oil Torsynth 5W-30",
+      "status": "corrected",
+      "approvals": "ACEA A3/B4; API SN/CF",
+      "meets": "MB 229.1; VW 501.01; VW 505.00",
+      "warning": "В каталоге MB 229.3/226.5 и VW 502.00 — у производителя (техлист 01.30.21) только MB 229.1 и VW 501.01/505.00. Убрать 229.3/226.5/502.00. Полусинтетика (semi-synthetic), не полная синтетика. Одобрений нет — соответствие.",
+      "sourceUrl": "https://www.kroon-oil.com/en/catalogue/product/781/torsynth-5w-30/1085/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/1085/EXP/PI-013021-torsynth-5w-30-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Torsynth 5W-30"
+    },
+    {
+      "name": "Kroon-Oil Torsynth 5W-40",
+      "status": "verified",
+      "approvals": "ACEA A3/B4; API SN/CF",
+      "meets": "MB 229.1; VW 501.01; VW 505.00",
+      "warning": "Каталог сошёлся с техлистом 01.30.22. Производитель подписывает список «Performance level» — уровень свойств, не официальные одобрения. Полусинтетика.",
+      "sourceUrl": "https://www.kroon-oil.com/en/catalogue/product/782/torsynth-5w-40/1080/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/1080/EXP/PI-013022-torsynth-5w-40-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Torsynth 5W-40"
+    },
+    {
+      "name": "Kroon-Oil Xedoz FE 0W-20",
+      "status": "verified",
+      "approvals": "API SQ Resource Conserving; ILSAC GF-7A",
+      "meets": "dexos1 Gen3; Chrysler MS 6395; Fiat 9.55535-CR1; Ford WSS-M2C947-A; Ford WSS-M2C947-B1; Ford WSS-M2C962-A1; GM 6094M",
+      "warning": "Каталог сошёлся с техлистом 01.41.04 (API SQ RC, ILSAC GF-7A подтверждены). Только бензиновые моторы. dexos1 Gen3 и Ford/Chrysler/Fiat — перечислены без пометки о лицензии/одобрении.",
+      "sourceUrl": "https://www.kroon-oil.com/en/catalogue/product/3525/xedoz-fe-0w-20/7485/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/7485/EXP/PI-014104-xedoz-fe-0w-20-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Xedoz FE 0W-20"
+    },
+    {
+      "name": "Kroon-Oil Xedoz FE 5W-30",
+      "status": "verified",
+      "approvals": "API SQ Resource Conserving; ILSAC GF-7A",
+      "meets": "dexos1 Gen3; Opel OV 040 1547-G30; Chrysler MS 6395; Fiat 9.55535-CR1; Ford WSS-M2C946-A; Ford WSS-M2C946-B1; Ford WSS-M2C961-A1; Ford WSS-M2C929-A; GM 6094M; GM 4718M; VW VWC 53034",
+      "warning": "Каталог сошёлся с техлистом 01.40.02 (API SQ RC, ILSAC GF-7A подтверждены). Только бензиновые, американо-азиатский профиль (ILSAC), не путать с ACEA C3/VW 504 00. OEM-номера без пометки о лицензии/одобрении.",
+      "sourceUrl": "https://www.kroon-oil.com/en/catalogue/product/3009/xedoz-fe-5w-30/6280/",
+      "pdsUrl": "https://advice.kroon-oil.com/en/informationsheet/part/6280/EXP/PI-014002-xedoz-fe-5w-30-12-x-1-l-bottle-EN.pdf",
+      "officialName": "Xedoz FE 5W-30"
+    },
+    {
+      "name": "United Oil 2T MX Outboard - BLUE",
+      "status": "corrected",
+      "approvals": "NMMA TC-W3; API TC",
+      "warning": "В PDS только NMMA TC-W3 (плюс превышает API TC) — TC-W2 отдельно не заявлен, хотя TC-W3 его перекрывает. Минеральное, для водяного охлаждения; цвет в техлисте не указан. Производитель также рекомендует: Забортные моторы Evinrude, Johnson, Mercury, Suzuki, Yamaha.",
+      "sourceUrl": "https://united-oil.com/products/mx-outboard-2t-series/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/07/UNITED-MX-2T-OUTBOARD-TCW-III-5376REV1.pdf",
+      "officialName": "UNITED MX 2T OUTBOARD (TCW III)"
+    },
+    {
+      "name": "United Oil 2T MX Racing",
+      "status": "verified",
+      "approvals": "API TC; JASO FC",
+      "warning": "Производитель также рекомендует: Воздушное охлаждение, мотоциклы с раздельной смазкой и премикс.",
+      "sourceUrl": "https://united-oil.com/products/united-mx-racing-2t/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/12/UNITED-MX-RACING-2T.pdf",
+      "officialName": "UNITED MX RACING 2T"
+    },
+    {
+      "name": "United Oil 4T MX Super 15w40",
+      "status": "corrected",
+      "approvals": "API SP; JASO MA2",
+      "warning": "В каталоге API SL, у производителя актуальный PDS (рев. 01-10-25) — API SP / JASO MA2. Старая версия «MX Super 4T API SL» на сайте теперь называется SUPER RACING 4T — смотри маркировку на канистре, партии могут отличаться. Гидрокрекинговое (не полусинтетика).",
+      "sourceUrl": "https://united-oil.com/products/united-mx-super-4t/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/08/UNITED-MX-SUPER-4T.pdf",
+      "officialName": "UNITED MX SUPER 4T SAE 15W40"
+    },
+    {
+      "name": "United Oil 4T MX Ultra 10w-40",
+      "status": "corrected",
+      "approvals": "API SP; JASO MA2",
+      "warning": "В каталоге API SL, в PDS производителя (рев. 17-02-25) — API SP / JASO MA2. Синтетическое (synthetic base), мокрое сцепление — MA2 подтверждён. Производитель также рекомендует: 4T двигатели Yamaha, Honda, Kawasaki, Suzuki, Kubota.",
+      "sourceUrl": "https://united-oil.com/products/united-mx-ultra-4t/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/07/UNITED-MX-ULTRA-4T-API-SP-6120REV2.pdf",
+      "officialName": "UNITED MX ULTRA 4T SAE 10W40"
+    },
+    {
+      "name": "United Oil 4T MX Ultra 10w-50",
+      "status": "corrected",
+      "approvals": "API SP; JASO MA2",
+      "warning": "В каталоге допуски пустые. Вязкость 10W50 есть в PDS MX Ultra 4T (общий техлист на 5W40…20W50, рев. 17-02-25): API SP / JASO MA2. На сайте в списке фасовок 10W50 не выведен — уточни наличие у поставщика. Производитель также рекомендует: 4T двигатели Yamaha, Honda, Kawasaki, Suzuki, Kubota.",
+      "sourceUrl": "https://united-oil.com/products/united-mx-ultra-4t/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/07/UNITED-MX-ULTRA-4T-API-SP-6120REV2.pdf",
+      "officialName": "UNITED MX ULTRA 4T SAE 10W50"
+    },
+    {
+      "name": "United Oil Arrow Flush RED",
+      "status": "verified",
+      "approvals": "",
+      "warning": "Это промывка (сольвент + минеральная база), а не масло — спецификаций API/ACEA не имеет и иметь не должна. 300 мл на мотор до 5 л, 10–15 мин на холостых, потом слить. Цвет по PDS Slightly Red — сходится с RED в каталоге.",
+      "sourceUrl": "https://united-oil.com/products/silver-arrow-engine-flush/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/09/SILVER-ARROW-ENGINE-FLUSH-9286REV1.pdf",
+      "officialName": "SILVER ARROW ENGINE FLUSH"
+    },
+    {
+      "name": "United Oil ATF 10-HP Ultra Low Viscosity; желтый",
+      "status": "corrected",
+      "approvals": "",
+      "meets": "AISIN AW-2; ATF D971; BMW ATF 7; Ford XT-12-ULV; DEXRON ULV; Mazda ATF A7; MB 236.15; MB 236.16; MB 236.17; Nissan Matic P; Peugeot PSA 16 350 560 80",
+      "warning": "Всё, что в каталоге записано как допуски, у производителя идёт под шапкой «Suggested for the Following Uses» — это рекомендации, официальных одобрений GM/MB/Nissan нет. Цвет в PDS не указан. Полностью синтетика, только для ULV-коробок (8HP/9HP-ULV, Aisin AW-2 и т.п.). Производитель также рекомендует: BYD DHT; Toyota TE; Volvo.",
+      "sourceUrl": "https://united-oil.com/products/united-atf-10hp/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/12/UNITED-ATF-10HP-6812.pdf",
+      "officialName": "UNITED ATF 10HP"
+    },
+    {
+      "name": "United Oil ATF 9-HP - зеленый",
+      "status": "corrected",
+      "approvals": "",
+      "meets": "ZF LifeguardFluid 9 (AA01.500.001); ZF LifeguardFluid 8 (S671 090 312); ZF LifeguardFluid 6 (S671 090 255); BMW ATF 3+/ATF 6; MB 236.12/236.14/236.41; VW/Audi G 052 533, G 055 005 A2, G 055 162 A2/A6, G 055 540 A2, G 060 162 A2; Ford XT-10-QLV, XT-6-QSP; DEXRON VI, DEX HP; Honda/Acura ATF DW-1, Type 3.0, 3.1; Hyundai/Kia SP-IV, SP-IV-RR, SPH-IV, SP4-M1, NWS-9638; Toyota/Lexus JWS 3324 ATF WS, ATF FZ; Nissan Matic S/Matic R/Matic W; FCA 8&9 Speed ATF 68218925AA, AW-1, SP-IV; Aisin JWS 3324 (ATF-0WS); Mitsubishi ATF-J3, Dia Queen ATF-MA1/ATF-PA, SP-IV; JAMA JASO M315 Class 1A-LV",
+      "warning": "В каталоге «ZF; AISIN; JATCO; Европа; Азия» — у производителя конкретный список ~80 позиций, но каждая помечена SFU (Suitable For Use) = рекомендация, официальных одобрений ZF/MB/VW нет. JATCO в списке отсутствует. Цвет по PDS Light Green/Amber — сходится. Не для DCT/DSG и CVT. Есть ещё UNITED ATF 9HP LONG LIFE (PAO) — другой продукт. Производитель также рекомендует: Porsche, JLR, Volvo, Saab, Subaru, Suzuki, Maserati, Isuzu по P/N.",
+      "sourceUrl": "https://united-oil.com/products/united-atf-9hp/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/12/UNITED-ATF-9HP.pdf",
+      "officialName": "UNITED ATF 9HP"
+    },
+    {
+      "name": "United Oil ATF D II",
+      "status": "corrected",
+      "approvals": "DEXRON II D; GM TASA; Ford ESP-M2C166-H; Ford ESP-M2C138-CJ",
+      "meets": "MB 236.2",
+      "warning": "Отдельной карточки «ATF D II» нет — это колонка DEXRON IID в общем PDS «UNITED ATF» (TASA / IID / IIIG-H). Минеральное; Dexron IID — устаревший класс, лицензий GM на него давно не выдают, MB 236.2 — уровень качества, не одобрение. В каталоге был только «ATF D II», добавлены Ford ESP-M2C166-H/138-CJ и TASA по техлисту.",
+      "sourceUrl": "https://united-oil.com/products/atf-iiih-dii-tasa/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/08/1709793962_UNITED-ATF.pdf",
+      "officialName": "UNITED ATF (семейство TASA / DEXRON IID / DEXRON IIIG-H) — марка DEXRON IID"
+    },
+    {
+      "name": "United Oil ATF Dexron VI MV 66 Low Viscosity; красный",
+      "status": "corrected",
+      "approvals": "JASO M315 Class 1-A; JASO M315 Class 1-A-LV",
+      "meets": "DEXRON VI (ATF DX-VI, FCA DEX-VI 68043742AA); DEXRON IID/IIE/IIIF/IIIG/IIIH, DEX HP, Type A Suffix A; Hyundai/Kia SP-II/SP-III/SP-IV/SP-IV-RR/SPH-IV/SP4-M1/RED-1K/NWS-9638; Toyota ATF WS (JWS 3324), Type T/T-II/T-III/T-IV (JWS 3309), D-II, FZ; Honda/Acura ATF DW-1, Z1, Type 3.0/3.1; MB 236.1/236.2/236.5/236.10/236.11/236.12/236.14/236.15/236.41; Nissan Matic D/J/K/S/W/R, Fluid A; ZF LifeguardFluid 5/6/8/9, ZF TE-ML 11A/11B; BMW ATF 3+/4/6, LT 71141, ETL-7045/8072B, LA 2634; VW/Audi G 052 162/052 533/052 990/055 005/055 025/055 162/055 540/060 162, LT 71141; Mazda ATF FZ, M-5, M3, N-1, S-1, F-1, JWS 3317, T-IV; Mitsubishi ATF-J2/J3, SP-II/SP-III/SP-IV, Dia Queen ATF-MA1/PA/AW, DII/DIII; FCA ATF+/+2/+3/+4, 8&9 Speed ATF, AW-1, SP-IV, Type 7176E/9602",
+      "warning": "Все позиции каталога есть в PDS (ZF «M1735.4» в каталоге — опечатка, правильно ATF M-1375.4; Mercon LV = Ford XT-10-QLV), но у производителя это единый список «Specifications, Approvals & Recommendations» без единого номера одобрения — официальной лицензии GM DEXRON VI и одобрений MB/ZF нет, считать рекомендациями. Цвет по PDS Red/Blue. Мультижидкость: одним продуктом закрывают от Dexron IID до WS/SP-IV — на дорогих коробках лучше OEM-жидкость. Производитель также рекомендует: Ford Mercon (XT-2-QDX), Mercon V (XT-5-QM), Mercon SP (XT-6-QSP), Mercon LV (XT-10-QLV), FNR5, WSS-M2C922-A1, ESP-M2C166-H, ESP-M2C138-CJ; Allison C2/C3/C4, ATF M-1375.4/M-1375.6, Subaru ATF HP/WS, Suzuki, Isuzu, JLR, Porsche, Volvo, Renault DP-0/Matic D2, PSA AL4, Saab, SsangYong, MAN 339 A/D/F.",
+      "sourceUrl": "https://united-oil.com/products/atf-mv-66/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/08/UNITED-ATF-MV-66-REV5.pdf",
+      "officialName": "UNITED ATF MV 66"
+    },
+    {
+      "name": "United Oil ATF DIII Mercon",
+      "status": "verified",
+      "approvals": "Dexron III (D-IIIH); Dexron IID (D-IID); GM TASA; Allison C-4; Ford Mercon; Ford ESP-M2C166-H; Ford ESP-M2C138-CJ",
+      "meets": "MB 236.2",
+      "warning": "Минеральная ATF (не синтетика), красная. В каталоге текст задублирован и нет Ford ESP-M2C138-CJ. Всё это уровни соответствия по PDS, а не одобрения OEM с номером. MB 236.2 — «подходит для».",
+      "sourceUrl": "https://united-oil.com/products/atf-iiih-dii-tasa/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/08/1709793962_UNITED-ATF.pdf",
+      "officialName": "UNITED ATF (сорт DEXRON IIIG/H; на сайте карточка «UNITED ATF IIIH»)"
+    },
+    {
+      "name": "United Oil ATF DW-1",
+      "status": "corrected",
+      "approvals": "",
+      "meets": "Honda DW-1",
+      "warning": "Производитель заявляет только Honda DW-1 («suitable for use»), про замену Honda ATF Z-1 в PDS ничего нет — Z-1 из каталога убрать или лить под свою ответственность. Одобрения Honda нет — это рекомендация.",
+      "sourceUrl": "https://united-oil.com/products/united-atf-dw-1/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/12/UNITED-ATF-DW-1.pdf",
+      "officialName": "UNITED ATF DW-1"
+    },
+    {
+      "name": "United Oil ATF LT 71141 Желтый",
+      "status": "verified",
+      "approvals": "",
+      "meets": "Esso LT 71141; BMW 83 229 407 807; VW TL 52 162 (G 052 162); MB 236.11; DTFR 13C110; PSA B71 2340; ZF TE-ML 04D; ZF TE-ML 11B; ZF TE-ML 14B; ZF TE-ML 16L; ZF TE-ML 17C",
+      "warning": "Список каталога совпадает, у производителя ещё Esso LT 71141 и DTFR 13C110. Все позиции — раздел «Suggested for the following uses», официальных одобрений ZF/BMW/MB нет. Цвет в PDS не указан.",
+      "sourceUrl": "https://united-oil.com/products/atf-lt/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/08/UNITED-ATF-LT.pdf",
+      "officialName": "UNITED ATF LT"
+    },
+    {
+      "name": "United Oil ATF Multy 4/5/6 Speed Gearbox High Viscosity; красный",
+      "status": "corrected",
+      "approvals": "Dexron IIIH; Dexron IIIG; Dexron IIE; Dexron IID; Dexron II; GM TASA; Allison C-4; Allison C-3; Allison TES 389B; JASO M315-2013 1A; JASO M315-2013 2A; Ford Mercon",
+      "meets": "Toyota ATF T-IV (JWS 3309); Toyota ATF WS (JWS 3324); Toyota ATF T/T-II/T-III/D-II/D-III; Honda ATF Z-1; Honda/Acura ATF DW-1; Mitsubishi DiaQueen SP-II/SP-III/SP/SK/J2/J3/AW; Hyundai/Kia SP-II/SP-III/SP-IV/SP-IV M/SP-IV M1; Nissan Matic C/D/J/K/N4/S; Subaru ATF, ATF 5AT, ATF HP; MB 236.10; MB 236.11; BMW/Audi/VW/Porsche/Jaguar LT71141; VW G 052 162/G 055 025 A2; PSA B71 2340/AL4; ZF TE-ML 04D/05L/09/11A/11B/14B/17C/21L; Mazda ATF M-III/M-V/FZ; Chrysler ATF+/ATF+2/ATF+3 (MS 7176E); Ford WSS M2C 138CJ/166H/922A1/924A",
+      "warning": "Nissan Matic W у производителя НЕ заявлен (есть C/D/J/K/N4/S) — убрать из каталога; Chrysler ATF+4 тоже не заявлен (только ATF+/+2/+3). Весь список (~200 позиций) — раздел PDS «Suggested for the following uses», это рекомендации, а не одобрения OEM. Красная, KV100 7.1 cSt, для 4-/5-/6-ступенчатых АКПП; не для CVT/DCT.",
+      "sourceUrl": "https://united-oil.com/products/united-atf-multi/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/09/UNITED-ATF-MULTI.pdf",
+      "officialName": "UNITED ATF MULTI"
+    },
+    {
+      "name": "United Oil ATF SP-III",
+      "status": "corrected",
+      "approvals": "",
+      "meets": "Mitsubishi SP-II; Mitsubishi SP-III; Hyundai/Kia SP-II; Hyundai/Kia SP-III",
+      "warning": "У производителя шире, чем в каталоге: не только Mitsubishi SP-III, но и Hyundai/Kia SP-II/SP-III и Mitsubishi SP-II. Также заявлен для ГУР/гидравлики этих марок. Это «meets the requirements», официального одобрения нет. В PDS назван «synthetic», а не 100% синтетика.",
+      "sourceUrl": "https://united-oil.com/products/atf-sp-iii/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/08/1709693605_UNITED-ATF-SP-III-REV1-1-1.pdf",
+      "officialName": "UNITED ATF SP-III"
+    },
+    {
+      "name": "United Oil ATF SP-IV",
+      "status": "verified",
+      "approvals": "",
+      "meets": "Hyundai ATF SP-IV; Kia ATF SP-IV",
+      "warning": "Совпадает с каталогом (Hyundai/Kia SP-IV), но это рекомендация производителя без официального одобрения Hyundai. Красная, низковязкая (KV100 5.66) — не путать с SP-III.",
+      "sourceUrl": "https://united-oil.com/products/atf-sp-iv/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/08/1503392745_UNITED-ATF-SP-IV.pdf",
+      "officialName": "UNITED ATF SP-IV"
+    },
+    {
+      "name": "United Oil ATF SP-IV-RR",
+      "status": "verified",
+      "approvals": "",
+      "meets": "Hyundai/Kia SP-IV RR",
+      "warning": "У производителя только Hyundai/Kia SP-IV RR, раздел PDS «Suitable for the following uses» — рекомендация, официального одобрения Hyundai нет. Полная синтетика, красная, KV100 5.7. Не менять на обычную SP-IV без указания завода-изготовителя авто.",
+      "sourceUrl": "https://united-oil.com/products/united-sp-iv-rr/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/12/UNITED-SP-IV-RR.pdf",
+      "officialName": "UNITED SP-IV RR"
+    },
+    {
+      "name": "United Oil ATF T-IV",
+      "status": "corrected",
+      "approvals": "JASO 1A; Ford M; Allison C-4",
+      "meets": "Toyota ATF Type T-IV (JWS 3309); Dexron II (DII); Dexron IIIG; Dexron IIIH",
+      "warning": "У производителя шире каталога: «exceeds» JASO 1A, Ford M, Allison C-4; GM DII/DIIIG/DIIIH — «recommended for use», Toyota T-IV — «suitable for use», официального одобрения Toyota нет. В PDS «synthetic», не 100% синтетика; KV100 7.26.",
+      "sourceUrl": "https://united-oil.com/products/atf-t-iv/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/08/UNITED-ATF-T-IV-4807REV0.pdf",
+      "officialName": "UNITED ATF T-IV"
+    },
+    {
+      "name": "United Oil ATF WS",
+      "status": "verified",
+      "approvals": "",
+      "meets": "Toyota/Lexus/Scion ATF Type WS (JWS 3324)",
+      "warning": "Совпадает: Toyota/Lexus/Scion Type WS, полная синтетика, красная, KV100 5.7. Это рекомендация производителя, официального одобрения Toyota нет. Низковязкая — не лить вместо T-IV.",
+      "sourceUrl": "https://united-oil.com/products/atf-ws/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/08/UNITED-ATF-WS.pdf",
+      "officialName": "UNITED ATF WS"
+    },
+    {
+      "name": "United Oil ATF Z-1",
+      "status": "verified",
+      "approvals": "",
+      "meets": "Honda ATF Z-1",
+      "warning": "У производителя только Honda ATF Z-1 (АКПП Honda/Acura), официального одобрения Honda нет — рекомендация. В PDS основа не раскрыта («high performance base oils»), синтетикой назван только в категории сайта — «100% синтетика» в каталог не писать; KV100 7.05.",
+      "sourceUrl": "https://united-oil.com/products/atf-z-1/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/08/UNITED-ATF-Z-1-4807REV0.pdf",
+      "officialName": "UNITED ATF Z-1"
+    },
+    {
+      "name": "United Oil CHF 11S 06161 зеленый",
+      "status": "corrected",
+      "approvals": "",
+      "meets": "Pentosin CHF 11S; Pentosin CHF 7.1; Pentosin CHF 202; VW/Audi G 002 000; VW/Audi G 002 012; MB 345.0 (); MB 236.3 (); Toyota PSF Type EH (); Hyundai/Kia PSF-3; Hyundai/Kia PSF-4; Nissan PSF-II; Ford M2C195A; GM 9985010/9985835; Chrysler MS1872/MS5931/MS9602 (ATF+4)/MS10838/MS11655; Mitsubishi PS Fluid/Diamond SP-II; Dexron IID/Dexron III",
+      "warning": "Официальное имя — UNITED MV-CHF, официальных OEM-одобрений нет, весь список — «suggested for» (рекомендации). В каталоге лишнее: Porsche 00004320333, MAN M3289, Bentley RH5000, BMW/Mini, Ford WSS-M2C204-A (у производителя Ford M2C195A) — в техлисте их нет. Цвет жидкости в техлисте не указан. Производитель также рекомендует: Subaru; Volvo; Saab.",
+      "sourceUrl": "https://united-oil.com/products/mv-chf/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/08/UNITED-MV-CHF-NEW-WATERMARK.pdf",
+      "officialName": "UNITED MV-CHF (Fully Synthetic Power Steering Fluid)"
+    },
+    {
+      "name": "United Oil CVTF 100 красный Hi Wis",
+      "status": "corrected",
+      "approvals": "",
+      "meets": "Nissan NS-1; Nissan NS-2; Honda HMMF; Honda HCF-2 (); Honda CVTF (); Toyota/Lexus CVTF TC; Mitsubishi Diamond Green CVTF-J1/J4; Suzuki CVT Fluid Green 1/Green 2/CVTF 3320/NS-2; Hyundai/Kia SP-CVT 1; Mazda CVTF 3320; Daihatsu Ammix CVTF-DFE/DTC; VW/Audi G 052 180/G 052 516 A2; BMW/Mini EZL 799/EZL 799A; Ford CFT23/CFT30/Merc C/WSS-M2C933-A; GM DEX-CVT/CVTF I-Green2; Dodge/Jeep NS-2, FCA CVTF+4 (05191184AA); Renault Elfmatic; Mini ZF CVT V1; Shell Green 1V",
+      "warning": "В каталоге допуски пустые — у производителя есть полный мультибрендовый список применимости (техлист 5800G3HIRC100REV3 от 05.01.2026), но это рекомендации, а не официальные одобрения OEM. Красный цвет и high-vis подтверждены. Производитель также рекомендует: Subaru Lineartronic CVTF/CVTF-II (K0425Y0711)/CV-30 (K0425Y0710)/e-CVTF/i-CVTF/High Torque (K0421Y0700); Saturn.",
+      "sourceUrl": "https://united-oil.com/products/cvtf-100/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/08/UNITED-CVTF-100.pdf",
+      "officialName": "UNITED CVTF 100 (Fully Synthetic multi-vehicle CVT fluid, red, high-vis)"
+    },
+    {
+      "name": "United Oil CVTF FE красный Low Wis",
+      "status": "corrected",
+      "approvals": "",
+      "meets": "Toyota CVT FE",
+      "warning": "ОШИБКА В КАТАЛОГЕ: производитель заявляет ТОЛЬКО Toyota CVT FE. Огромный список (VW, Ford, Subaru, Nissan NS-1/2/3, Honda, Hyundai SP-CVT1, MB 236.20 и т.д.) к этому продукту не относится — он скопирован с NS-2/CVTF 100. Заливать в Nissan/Honda/Subaru по каталогу нельзя. Сам производитель предупреждает: нецелевое применение может убить вариатор. Официальных одобрений OEM у производителя нет; по техлисту «подходит для»: Toyota CVT FE — в подборе это показывается как заявление производителя масла, не как допуск.",
+      "sourceUrl": "https://united-oil.com/products/united-cvtf-fe/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/12/UNITED-CVTF-FE.pdf",
+      "officialName": "UNITED CVTF FE (Fully Synthetic CVT fluid, red, low-vis)"
+    },
+    {
+      "name": "United Oil CVTF Lineartronic SUBARU",
+      "status": "verified",
+      "approvals": "",
+      "meets": "Subaru Lineartronic CVTF; Subaru Lineartronic CVTF-II (); Subaru Lineartronic CV-30 (); Subaru e-CVTF; Subaru i-CVTF; Subaru High Torque CVTF ()",
+      "warning": "Только Subaru, официальных одобрений Subaru нет — это рекомендация производителя (техлист 6810G3LINEARREV0). Цвет зелёный.",
+      "sourceUrl": "https://united-oil.com/products/cvtf-lineartronics/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/08/UNITED-CVTF-LINEARTRONIC.pdf",
+      "officialName": "UNITED CVTF LINEARTRONIC (green)"
+    },
+    {
+      "name": "United Oil CVTF NS II зеленый",
+      "status": "corrected",
+      "approvals": "",
+      "meets": "Nissan NS-1; Nissan NS-2; Nissan NS-3; Honda HMMF; Honda HCF-2 (08200-HCF2); Honda CVTF (08200-9006); Toyota/Lexus CVTF TC; Toyota/Lexus CVTF FE; Mitsubishi Diamond Green CVTF-J1/J4; Subaru Lineartronic CVTF/CVTF-II/CV-30/e-CVTF/i-CVTF/High Torque; Suzuki CVT Fluid Green 1/Green 2/CVTF 3320/NS-2; Mazda CVTF 3320; MB 236.20; VW/Audi G 052 180/G 052 516 A2; BMW/Mini EZL 799/EZL 799A, 83 22 0 136 376/83 22 0 429 154; Ford CFT23/CFT30/Merc C/WSS-M2C933-A; GM DEX-CVT/CVTF I-Green2/19260800; Chrysler/Dodge/Jeep NS-2, Mopar CVTF+4 (05191184AA); Daihatsu Ammix CVTF-DFE/DTC; Renault Elfmatic; Mini ZF CVT V1; Shell Green 1V; Saturn 22688912",
+      "warning": "Официальное имя UNITED CVTF NS-2. Каталог совпадает по сути, но у производителя список шире (включая Nissan NS-3, Toyota FE, MB 236.20, VW/Ford/GM). Всё это рекомендации, официальных одобрений Nissan/Honda нет. Зелёный, high-vis — подтверждено.",
+      "sourceUrl": "https://united-oil.com/products/united-cvtf-ns-2/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2026/04/UNITED-CVTF-NS-2-5800REV2.pdf",
+      "officialName": "UNITED CVTF NS-2 (Fully Synthetic multi-vehicle CVT fluid, green, HIGH-VIS)"
+    },
+    {
+      "name": "United Oil CVTF NS III зеленый",
+      "status": "corrected",
+      "approvals": "",
+      "meets": "Nissan NS-3; Nissan NS-2; Nissan NS-1; Honda HMMF; Honda HCF-2 (08200-HCF2); Honda CVTF (08200-9006); Toyota/Lexus CVTF FE; Toyota/Lexus CVTF TC; Mitsubishi Diamond Green CVTF-J1/J4; Suzuki CVT Fluid Green 1/Green 2/CVTF 3320/NS-2; Hyundai/Kia SP-CVT 1; Mazda CVTF 3320; Chery CVTF WCF-1; Idemitsu CVTF-EX1; Proton Punch CVT/CVTF EX-1 (SFU); VW/Audi G 052 180 (-A2)/G 052 516 A2; BMW/Mini/Punch EZL 799/EZL 799A, 83 22 0 136 376/83 22 0 429 154; Ford CFT23/CFT30/Merc C/WSS-M2C933-A (Motorcraft XT-7-QCFT); GM DEX-CVT/HP-CVT (19355873)/CVTF I-Green2/19260800; Chrysler/Dodge/Jeep NS-2, Mopar CVTF+4 (05191184AA); Daihatsu Ammix CVTF-DFE/DTC; Renault Elfmatic; Mini Cooper ZF CVT V1; Shell Green 1V; Saturn 22688912",
+      "warning": "Официальное имя UNITED CVTF NS-3 (техлист 5800G3LONS3REV3 от 19.05.2025). Nissan KTF-1 из каталога в техлисте НЕТ. Список производителя шире каталога (Hyundai SP-CVT1, Chery WCF-1, GM HP-CVT, VW G 052 180/516 и т.д.), но всё это «Suggested for» — рекомендации, официальных одобрений OEM нет. Зелёный, low-vis (KV100 6.2) — подтверждено. Производитель также рекомендует: Subaru Lineartronic CVTF/CVTF-II (K0425Y0711)/CV-30 (K0425Y0710)/e-CVTF/i-CVTF/High Torque (K0421Y0700).",
+      "sourceUrl": "https://united-oil.com/products/united-cvtf-ns-3/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2026/04/UNITED-CVTF-NS-3-5800REV3.pdf",
+      "officialName": "UNITED CVTF NS-3 (Fully Synthetic multi-vehicle CVT fluid, green, LOW-VIS, KV100 6.2 cSt)"
+    },
+    {
+      "name": "United Oil DCTF PRO LV",
+      "status": "corrected",
+      "approvals": "",
+      "meets": "VW/Audi G 052 182 (TL 52182)/G 052 182 A2/A6; VW/Audi G 052 512 A2 (TL 52512)/G 055 512 A2; VW/Audi G 052 529/G 052 529 A2/A6 (DSG7 S-tronic)/G 055 529 A2 (TL 52529-C); VW/Audi G 052 536/G 055 536/055 524; MB 236.21 (A001989850313/14); MB 236.22 (000 989 61 04); MB 239.21 (000 989 20 02)/MB 239.22; Ford WSS-M2C936-A (1490763/1490761, BO-DC); Ford WSS-M2C200-D2/XT-11-QDC; Ford WSS-M2C218-A1 (F-DC); Chrysler 68044345EA/68044345GA; Fiat 9.55550-HE2/HE3/MZ6; Mitsubishi MZ320065; Nissan KLE26-00003; PSA 9734.S2; Renault 7711945721/7711945827/7711579456, DW5/DW6/EDC/DC4 (BOT 450); Volvo 1161838/1161839, D1/D2; Porsche PDK 000-043-306-34/00004320729/999.917.080.00/971.917.080.01; Hyundai/Kia 04300-2N100/04300-2N110 (WDCTF); JLR GX73-M1R564-AA; Chery 9009011085 (DCTF-7S), Jetour/Omoda 730DHB, 7DCT300; Geely DCT 10/7DCT, Lynk & Co 01; Great Wall DCT 11/7DCT450; BYD Q/BYD-A1909.0058-2013; Changan DCTF, FAW 7DCT220F, JAC DTF630, SAIC SHDT 280/360, GSMC 7WF35; Getrag DCTF-RFL-3/OIL0017; Castrol BOT 341/BOT 351 C4/BOT 351 FE Plus/BOT 450; Shell TF DCT-F3, Eaton PS-278, Tremec TR-9070/9080, Punch DT2, ZF DCTs, Smart Twinamic",
+      "warning": "У производителя продукт называется UNITED DCTF PRO без «LV» (низкая вязкость подтверждается: KV100 5.6 cSt против 7.2 у обычного DCTF). В каталоге допуски пустые — техлист (4803G3DCTREV3 от 03.09.2026) даёт длинный список применимости, но это ВСЁ рекомендации, официальных одобрений VW/BMW/MB нет. Производитель также рекомендует: BMW DCTF-1 (83 22 2 148 578/579, 83 22 0 440 214, 83 22 2 147 477), DCTF-1+ (83 22 2 446 673), DCTF-2 (83 22 2 433 157), MTF LT-5 (83 22 2 167 666/969), Getrag PWA05043.",
+      "sourceUrl": "https://united-oil.com/products/united-dctf-pro/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/09/UNITED-DCTF-PRO.pdf",
+      "officialName": "UNITED DCTF PRO (Fully Synthetic Dual Clutch Transmission Fluid, KV100 5.6 cSt)"
+    },
+    {
+      "name": "United Oil DCTF WET DUAL CLUTCH",
+      "status": "corrected",
+      "approvals": "",
+      "meets": "VW/Audi G 052 182 A2 (TL 52182) — DQ250; VW/Audi G 052 171 A2 (TL 52171) — DQ500; VW/Audi G 052 512 A2/G 055 512 A2 (TL 52512) — DQ400e, DQ200; VW/Audi G 055 529 A2 (TL 52529C) — DQ200, DQ381; MB 236.21 (A001989850313/14) — 7G-DCT; MB 239.21/MB 239.22; Volvo 1161838/1161839; Mitsubishi MZ320065 (SST); Nissan/Infiniti KLE26-00003P; Chrysler 68044345EA; Renault 7711945827/7711579456 — DW5/DW6; PSA 9734.S2; Getrag DCTF-RFL-3/OIL0017; Chery 9009011085 (DCTF-7S) — Chery, Omoda, Jetour 7DCT300; Great Wall DCT 11 — 7DCT450/7DCT300; Geely DCT 10 — 7DCT330F/7DCT390H",
+      "warning": "Официальное имя UNITED DCTF. Каталог по сути совпадает (VW TL 52182/G 052 529, MB 236.21, BMW, Chery, Geely, Ford, GWM, Jetour, Magna, Omoda, Volvo), но в техлисте (5804G3DCTREV3 от 25.08.2025) это раздел «Suggested for» — рекомендации, официальных одобрений VW/MB/BMW нет. Уточнены номера спецификаций. Производитель также рекомендует: BMW DCTF-1 (83 22 2 148 578/579, 83 22 0 440 214, 83 22 2 147 477), DCTF-1+ (83 22 2 446 673), DCTF-2 (83 22 2 433 157), Getrag PWA05043; Ford 6U7J-M2C936-AA/BA (1490763/1490761), WSS-M2C936-A, WSS-M2C218-A1 (F-DC), XT-11-QDC, BO-DC — Powershift 6DCT450/451/470.",
+      "sourceUrl": "https://united-oil.com/products/united-dctf/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/08/UNITED-DCTF.pdf",
+      "officialName": "UNITED DCTF (Fully Synthetic Dual Clutch Transmission Fluid, для мокрых и гибридных DCT)"
+    },
+    {
+      "name": "United Oil DOT-4",
+      "status": "verified",
+      "approvals": "FMVSS No. 116 DOT 4; SAE J1703; Federal Specification VV-B-680C",
+      "warning": "Подтверждено: FMVSS 116 DOT 4, SAE J1703, VV-B-680C (спецификации указаны на карточке сайта; техлист BFDOT4REV0 даёт сухую точку кипения 270 °C, влажную 165 °C). Не путать с UNITED GLYCOL BRAKE FLUID DOT 4 LV (низковязкая для ESP/ABS) и DOT 5.1. Производитель также рекомендует: Дисковые и барабанные тормозные системы с требованием DOT 3 или DOT 4.",
+      "sourceUrl": "https://united-oil.com/products/glycol-brake-fluid-dot-4/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/08/1708418362_UNITED-GLYCOL-BRAKE-FLUID-DOT-4.pdf",
+      "officialName": "UNITED GLYCOL BRAKE FLUID DOT 4"
+    },
+    {
+      "name": "United Oil DURASYN DX-1 0w-20",
+      "status": "corrected",
+      "approvals": "API SQ-RC; ILSAC GF-7A; dexos1 Gen 3",
+      "meets": "dexos1 Gen 2; GM 6094M",
+      "warning": "Формула обновлена: техлист от 16.12.2025 — API SQ-RC / ILSAC GF-7A (в каталоге API SP / GF-6 — это старая версия, она ещё в URL и в SDS). dexos1 Gen 3 — реальная лицензия GM (D325BBGH102). dexos1 Gen 2 и список марок (Toyota, Honda, Hyundai/Kia и т.д.) — рекомендации, не одобрения. В каталоге опечатка «GM 6494M» — правильно GM 6094M. На полке могут быть канистры и старой SP/GF-6, и новой SQ/GF-7A партии — смотреть этикетку. Официальные одобрения производителя: dexos1 Gen 3. Производитель также рекомендует: Chrysler; Fiat; Ford; Haval/GWM и др..",
+      "sourceUrl": "https://united-oil.com/products/united-durasyn-dx-1-api-spilsac-gf-6/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/03/UNITED-DURASYN-DX-1-5180REV1.pdf",
+      "officialName": "UNITED DURASYN DX-1 SAE 0W-20 (Fully Synthetic PCMO)"
+    },
+    {
+      "name": "United Oil DURASYN DX-1 5w-30",
+      "status": "corrected",
+      "approvals": "API SQ-RC; ILSAC GF-7A; dexos1 Gen 3",
+      "meets": "dexos1 Gen 2; GM 6094M",
+      "warning": "В каталоге допуски были пустые. По PDS производителя (ред. 16.12.2025): API SQ-RC, ILSAC GF-7A и лицензия GM dexos1 Gen 3 — это подтверждено реестром GM. Список марок (Toyota, Hyundai и т.п.) — только «подходит для», не допуски. Старый PDS на united-oil.kz ещё показывает API SP-RC/GF-6A — на канистре может быть любая из версий. Официальные одобрения производителя: dexos1 Gen 3. Остальное — «соответствует требованиям» по техлисту, без официального одобрения OEM: dexos1 Gen 2, GM 6094M. Производитель также рекомендует: Chrysler; Fiat; Ford; Haval & GWM и др..",
+      "sourceUrl": "https://united-oil.com/products/united-durasyn-dx-1/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/03/UNITED-DURASYN-DX-1-5180REV1.pdf",
+      "officialName": "UNITED DURASYN DX-1 SAE 5W-30"
+    },
+    {
+      "name": "United Oil ECO ELITE 0w-20 SQ",
+      "status": "corrected",
+      "approvals": "API SQ-RC; ILSAC GF-7A",
+      "meets": "Ford WSS-M2C962-A1",
+      "warning": "В каталоге допуски были пустые. По PDS: API SQ-RC и ILSAC GF-7A. Ford WSS-M2C962-A1 — «соответствует требованиям», сертификата Ford производитель не показывает.",
+      "sourceUrl": "https://united-oil.com/products/united-eco-elite/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/07/UNITED-ECO-ELITE-5157REV3.pdf",
+      "officialName": "UNITED ECO-ELITE SAE 0W-20"
+    },
+    {
+      "name": "United Oil ECO ELITE 5w-30 SQ",
+      "status": "corrected",
+      "approvals": "API SQ-RC; ILSAC GF-7A",
+      "meets": "Ford WSS-M2C961-A1",
+      "warning": "В каталоге допуски были пустые. По PDS: API SQ-RC и ILSAC GF-7A. Ford WSS-M2C961-A1 — рекомендация производителя, не официальное одобрение.",
+      "sourceUrl": "https://united-oil.com/products/united-eco-elite/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/07/UNITED-ECO-ELITE-5157REV3.pdf",
+      "officialName": "UNITED ECO-ELITE SAE 5W-30"
+    },
+    {
+      "name": "United Oil ECO ELITE 5w-40",
+      "status": "verified",
+      "approvals": "API SQ",
+      "warning": "Сошлось: для 5W-40 производитель заявляет только API SQ (паспорт безопасности так и называется «SAE 5W40 API SQ»). ILSAC GF-7 и Ford на эту вязкость не распространяются, «RC» тоже — не подбирать его как ILSAC-масло.",
+      "sourceUrl": "https://united-oil.com/products/united-eco-elite/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/07/UNITED-ECO-ELITE-5157REV3.pdf",
+      "officialName": "UNITED ECO-ELITE SAE 5W-40"
+    },
+    {
+      "name": "United Oil ECO ELITE/Eco P 0w-16",
+      "status": "corrected",
+      "approvals": "API SQ-RC; ILSAC GF-7B",
+      "warning": "В каталоге ошибки: для 0W-16 производитель даёт ILSAC GF-7B (не GF-7A) и никаких Ford WSS-M2C961/962/963 — эти Ford-спеки относятся к 5W30/0W20/0W30. 0W-16 существует только в линейке Eco-Elite; у Eco-P (API SP/GF-6) такой вязкости нет — приставка «Eco P» в названии лишняя.",
+      "sourceUrl": "https://united-oil.com/products/united-eco-elite/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/07/UNITED-ECO-ELITE-5157REV3.pdf",
+      "officialName": "UNITED ECO-ELITE SAE 0W-16"
+    },
+    {
+      "name": "United Oil ECO ELITE/Eco P 0w-30",
+      "status": "corrected",
+      "approvals": "API SQ-RC; ILSAC GF-7A",
+      "meets": "Ford WSS-M2C963-A1",
+      "warning": "В каталоге допуски были пустые. Под этим именем два разных масла: Eco-Elite 0W-30 = API SQ-RC, ILSAC GF-7A, Ford WSS-M2C963-A1 (рекомендация); Eco-P 0W-30 (только у дистрибьютора РФ) = API SP/SN, ILSAC GF-6, Ford WSS-M2C963-A1. Смотреть на канистру — если «ECO-P», то уровень SP/GF-6, а не SQ.",
+      "sourceUrl": "https://united-oil.com/products/united-eco-elite/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/07/UNITED-ECO-ELITE-5157REV3.pdf",
+      "officialName": "UNITED ECO-ELITE SAE 0W-30 (либо United ECO-P 0W-30 — другой продукт)"
+    },
+    {
+      "name": "United Oil ECO Gnosis 0w20 С5/С6",
+      "status": "corrected",
+      "approvals": "API SQ; ACEA C5; ACEA C6; MB-Approval 229.71",
+      "meets": "STJLR 03.5006; dexos D; Ford WSS-M2C952-A1; Opel OV0401547-A20; ILSAC GF-6; STJLR 51.5122; Volvo VCC RBS0-2AE",
+      "warning": "Производитель с 2026 заявляет API SQ (в каталоге SP). Реальное одобрение только MB 229.71: сертификат 08.03.2021, масло числится в реестре Mercedes на 18.09.2026. JLR STJLR.03.5006 — верификация от 25.07.2023 истекла 25.07.2025, поэтому только рекомендация; dexos D в реестре GM нет; Ford, Opel, Volvo, ILSAC GF-6 — «подходит», не допуски. Официальные одобрения производителя: MB-Approval 229.71.",
+      "sourceUrl": "https://united-oil.com/products/united-eco-gnosis/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/07/UNITED-ECO-GNOSIS.pdf",
+      "officialName": "UNITED ECO-GNOSIS SAE 0W-20"
+    },
+    {
+      "name": "United Oil ECO MAX Plus 10w-40 CK-4",
+      "status": "corrected",
+      "approvals": "API CK-4; API SN; ACEA E9; ACEA E7; JASO DH-2",
+      "meets": "Caterpillar ECF-3; Cummins CES 20086; Cummins CES 20081; Detroit Diesel DFS 93K222; Detroit Diesel DFS 93K218; Ford WSS-M2C171-F1; Mack EOS-4.5; MAN M3775; MB 228.31; MTU Category 2.1; Renault RLD-4; Volvo VDS-4.5",
+      "warning": "Список в каталоге совпадает с PDS, но Allison TES 439 действует только для 15W-40 — для 10W-40 убрано. Все OEM-пункты (Volvo VDS-4.5, MB 228.31, MAN, Cummins и т.д.) — «соответствует требованиям»: сертификатов на Eco Max Plus производитель не публикует (одобрение Volvo/Mack/Renault у него есть только на другой продукт — Platinum Euro 10W-40). Полусинтетика. Производитель также рекомендует: Deutz DQC III LA; Mack EO-O Premium Plus; Mack EO-N.",
+      "sourceUrl": "https://united-oil.com/products/eco-max-plus/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/08/1709703549_UNITED-ECO-MAX-PLUS-5142REV1-1.pdf",
+      "officialName": "UNITED ECO-MAX PLUS SAE 10W-40"
+    },
+    {
+      "name": "United Oil ECO P 5w30",
+      "status": "corrected",
+      "approvals": "API SP; ILSAC GF-6A",
+      "meets": "Ford WSS-M2C961-A1",
+      "warning": "Продукт только у дистрибьютора РФ (united-oil.ru сейчас недоступен, данные из архивной копии PDS от 15.11.2025); на глобальном сайте Eco-P заменён на Eco-Elite. По PDS: API SP/SN, ILSAC GF-6 (для 5W-30 — GF-6A), Ford WSS-M2C961-A1 только для 5W30 как «соответствует требованиям», не допуск. «RC» и Ford 962/963 из каталога к 5W-30 не относятся.",
+      "sourceUrl": "https://united-oil.ru/продукция/моторные-масла-для-легковых-авто/eco/united-eco-p/",
+      "pdsUrl": "https://web.archive.org/web/20251115083311/https://united-oil.ru/pdf/united-eco-p.pdf",
+      "officialName": "United ECO-P SAE 5W-30"
+    },
+    {
+      "name": "United Oil ECO RITTER 0w30 C2/C3",
+      "status": "corrected",
+      "approvals": "API SQ-RC; ACEA C2; ACEA A5/B5; ILSAC GF-7A",
+      "meets": "BMW Longlife-12 FE; Ford WSS-M2C950-A; MB 227.61; MB 229.61; ACEA C3",
+      "warning": "Производитель с 07.2025 заявляет API SQ-RC + ILSAC GF-7A (в каталоге SP), плюс ACEA A5/B5. ACEA C3 у производителя только в блоке «suggested for» — масло низковязкое (HTHS ≥2.9 по PDS, а для C3 нужно ≥3.5), не ставить туда, где требуется строгий C3. BMW LL-12 FE и MB 227.61/229.61 — без сертификатов, только «соответствует».",
+      "sourceUrl": "https://united-oil.com/products/united-eco-ritter/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/07/UNITED-ECO-RITTER-5170REV1SQ.pdf",
+      "officialName": "UNITED ECO-RITTER SAE 0W-30"
+    },
+    {
+      "name": "United Oil EV AUTOTRANS Ultra Low Vis",
+      "status": "verified",
+      "approvals": "",
+      "warning": "Классов качества (API/JASO/Dexron) у производителя нет вообще — только «Suggested for uses»: Lixiang, Zeekr. Жидкость сверхнизкой вязкости для e-редукторов с масляным охлаждением мотора; лить в обычный АКПП/ATF нельзя. Производитель также рекомендует: LIXIANG; ZEEKR.",
+      "sourceUrl": "https://united-oil.com/products/united-ev-autotrans/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/05/UNITED-EV-AUTOTRANS-5806REV0.pdf",
+      "officialName": "UNITED EV AUTOTRANS"
+    },
+    {
+      "name": "United Oil EV AXLE DRY & WET",
+      "status": "verified",
+      "approvals": "",
+      "meets": "Ford E-Transit/Focus Electric/Mustang Mach-E/F-150 Lightning (2022); Lexus RX/UX300e; Mazda MX-30; MG5 EV, SAIC MG ZS EV; NIO ES6/ES8/EC6/ET7; Nissan Leaf/e-NV200; Polestar 2; Porsche Taycan 4S; Tesla Model 3/3 Dual Motor/S/X/X90D/Y; Toyota bZ4X/Mirai; Volvo XC40 BEV; Xpeng G3",
+      "warning": "Спецификаций и одобрений нет — весь список электромобилей (Tesla, BYD, Taycan и т.д.) это «Suggested for uses» самого United Oil, а не допуски автопроизводителей. Использовать как рекомендацию, сверять с мануалом. Производитель также рекомендует: Audi e-tron/e-tron Sportback; BAIC EU-series; BYD EV, BYD Qin Pro EV; Changan и др..",
+      "sourceUrl": "https://united-oil.com/products/united-ev-axle/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2026/03/UNITED-EV-AXLE.pdf",
+      "officialName": "UNITED EV-AXLE (DRY & WET)"
+    },
+    {
+      "name": "United Oil GL-4 75w-85W Unigear",
+      "status": "corrected",
+      "approvals": "API GL-4",
+      "warning": "В каталоге вместо спецификации стояло название продукта. У производителя только API GL-4 (синтетика, PDS rev. 04.2026 — 75W85 и 75W90). Одобрений OEM нет. Только для МКПП/синхронизаторов, не GL-5.",
+      "sourceUrl": "https://united-oil.com/products/united-unigear-s4-synthetic/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/08/UNITED-UNIGEAR-S4-SYNTHETIC.pdf",
+      "officialName": "UNITED UNIGEAR S4 (SYNTHETIC) 75W85"
+    },
+    {
+      "name": "United Oil GL-4 75w-90 Unigear",
+      "status": "corrected",
+      "approvals": "API GL-4",
+      "warning": "В каталоге вместо спецификации стояло название продукта. У производителя только API GL-4, одобрений OEM нет. Для гипоидных мостов (GL-5) не подходит — там Unigear S5.",
+      "sourceUrl": "https://united-oil.com/products/united-unigear-s4-synthetic/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/08/UNITED-UNIGEAR-S4-SYNTHETIC.pdf",
+      "officialName": "UNITED UNIGEAR S4 (SYNTHETIC) 75W90"
+    },
+    {
+      "name": "United Oil GL-4 80w-90 Unigear",
+      "status": "corrected",
+      "approvals": "API GL-4",
+      "warning": "В каталоге вместо спецификации стояло название продукта. У производителя только API GL-4 (минеральная линейка S4: 80W90/85W90/85W140/90/140). Одобрений OEM нет.",
+      "sourceUrl": "https://united-oil.com/products/united-unigear-s4-hydrotreated/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/08/UNITED-UNIGEAR-S4.pdf",
+      "officialName": "UNITED UNIGEAR S4 (гидрокрекинг) 80W90"
+    },
+    {
+      "name": "United Oil GL-4/GL5 Primegear 75w90",
+      "status": "corrected",
+      "approvals": "API GL-4; API GL-5; API MT-1; SAE J2360; MIL-PRF-2105E",
+      "meets": "MAN 341 Type Z2; MAN 341 GA1; MAN 342 Type M3; MAN 342 Type S1; ZF TE-ML 02B, 05A, 07A, 12B, 12L, 12N, 16B, 16F, 17B, 19C, 21A, 24A; Scania STO 1:0/1:1G/2:0A FS; Volvo 97312; DTFR 12B140 (MB 235.8); Detroit Diesel DFS93K219.01; Iveco RAS1; Meritor O-94/O76-E",
+      "warning": "В каталоге вместо спецификаций стояло название. Реально: API GL-4/GL-5/MT-1, SAE J2360, MIL-PRF-2105E. Длинный список MAN/ZF/Scania/Volvo — раздел «Suggested for the following uses», т.е. рекомендации, а не официальные одобрения с номерами. Это тяжёлое MTF для синхронизированных грузовых МКПП (интервал до 300 000 км), а не легковое масло. Производитель также рекомендует: Mack GO-J; DAF; Renault Trucks.",
+      "sourceUrl": "https://united-oil.com/products/united-primegear/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2024/08/UNITED-PRIMEGEAR-6415REV0.pdf",
+      "officialName": "UNITED PRIMEGEAR 75W-90"
+    },
+    {
+      "name": "United Oil GL-5 75w-90 Unigear",
+      "status": "corrected",
+      "approvals": "API GL-5",
+      "warning": "В каталоге вместо спецификации стояло название продукта. У производителя только API GL-5 (PDS rev. 11.2024), одобрений OEM нет. Не LSD — для дифференциалов повышенного трения у United отдельная линейка LSD Unigear.",
+      "sourceUrl": "https://united-oil.com/products/unigear-s5-series/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/08/UNITED-UNIGEAR-S5-SYNTHETIC9413.pdf",
+      "officialName": "UNITED UNIGEAR S5 (SYNTHETIC) 75W90"
+    },
+    {
+      "name": "United Oil GL-5 80w-90 Unigear",
+      "status": "corrected",
+      "approvals": "API GL-5; MIL-L-2105D; MIL-PRF-2105E",
+      "warning": "В каталоге опечатка «PRF-210SE» → MIL-PRF-2105E (в PDS производителя само написано «MS PRF-2105E»); OEM-одобрений нет, приписка про «подходит для…» в каталоге — лишняя. Есть ещё Unigear S5 Fully Synthetic 80W90 (API GL-5, GB 13895, MIL-L-2105E) — другая карточка, не путать.",
+      "sourceUrl": "https://united-oil.com/products/unigear-s5-api-gl-5-mineral/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/04/UNITED-UNIGEAR-S5.pdf",
+      "officialName": "UNITED UNIGEAR S5 (гидрокрекинг) 80W90"
+    },
+    {
+      "name": "United Oil GL-5 85w-140 Unigear",
+      "status": "corrected",
+      "approvals": "API GL-5; MIL-L-2105D; MIL-PRF-2105E",
+      "warning": "В каталоге вместо спецификации стояло название продукта. У производителя: API GL-5, MIL-L-2105D, MIL-PRF-2105E (в PDS «MS PRF-2105E»). Одобрений OEM нет. Минеральное, для тяжёлых мостов/редукторов.",
+      "sourceUrl": "https://united-oil.com/products/unigear-s5-api-gl-5-mineral/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/04/UNITED-UNIGEAR-S5.pdf",
+      "officialName": "UNITED UNIGEAR S5 (гидрокрекинг) 85W140"
+    },
+    {
+      "name": "United Oil GL-5 85w-90 Unigear",
+      "status": "corrected",
+      "approvals": "API GL-5; MIL-L-2105D; MIL-PRF-2105E",
+      "warning": "В каталоге вместо спецификации стояло название продукта. У производителя: API GL-5, MIL-L-2105D, MIL-PRF-2105E (в PDS «MS PRF-2105E»). Одобрений OEM нет.",
+      "sourceUrl": "https://united-oil.com/products/unigear-s5-api-gl-5-mineral/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/04/UNITED-UNIGEAR-S5.pdf",
+      "officialName": "UNITED UNIGEAR S5 (гидрокрекинг) 85W90"
+    },
+    {
+      "name": "United Oil GOLD 5w-30 C3 / DEXOS 2",
+      "status": "corrected",
+      "approvals": "API SQ; ACEA C3; ILSAC GF-6A",
+      "meets": "BMW Longlife-04; MB 229.31; MB 229.51; MB 229.52; Opel OV0401547-D30; Opel OV0401547-G30; Renault RN0700; Renault RN0710; dexos2",
+      "warning": "У производителя (PDS ред. 18.12.2024) уже API SQ и ILSAC GF-6A, а не SP/GF-6. Официальных номеров допусков BMW/MB/Opel/Renault United Oil не публикует — это «соответствует требованиям»; dexos2 стоит в разделе «Suggested for» (рекомендация, не лицензия GM). Opel D40/G40 из каталога относятся к 5W-40, а не к 5W-30.",
+      "sourceUrl": "https://united-oil.com/products/united-gold/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/07/UNITED-GOLD.pdf",
+      "officialName": "UNITED GOLD SAE 5W-30 (Fully Synthetic PCMO)"
+    },
+    {
+      "name": "United Oil GOLD VX 5w-30 VW 504/507",
+      "status": "corrected",
+      "approvals": "ACEA C3; API SN; VW 504.00/507 00",
+      "meets": "BMW Longlife-04; MB 229.31; MB 229.51; Porsche C30; VW TL 52195",
+      "warning": "В каталоге допусков не было — заполнено по PDS (ред. 25.08.2025). Единственный документальный допуск — VW 504 00/507 00 (письмо VW от 05.10.2022 на сайте производителя), но его срок 36 мес. истёк в октябре 2025, продления United Oil не показывает. BMW/MB/Porsche — «соответствует требованиям», без номеров одобрения. MB 229.52 у производителя заявлен только для 0W-30. Масло Mid-SAPS, ACEA C3, только API SN. Официальные одобрения производителя: VW 504.00/507 00.",
+      "sourceUrl": "https://united-oil.com/products/united-gold-vx-504507/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/07/UNITED-GOLD-VX-5045075122REV3upcoming.pdf",
+      "officialName": "UNITED GOLD VX (504/507) SAE 5W-30"
+    },
+    {
+      "name": "United Oil GOLD VX Ow-20 VW 508/509",
+      "status": "corrected",
+      "approvals": "API SQ-RC; ACEA C5; ACEA C6; ILSAC GF-7A",
+      "meets": "VW 508.00; VW 509.00; VW TL 52577-A; VW TL 52577-C; Porsche C20; China GB 11121",
+      "warning": "Производитель заявляет API SQ-RC и ILSAC GF-7A (каталог: SP/GF-6). VW 508 00/509 00 и TL 52577 — без сертификата одобрения, «соответствует требованиям»; Porsche C20 — в разделе рекомендаций. Фразы про BMW/Mercedes из каталога у производителя нет. Очень маловязкое 0W-20 (HTHS ~2.6) — только для моторов с допуском 508/509 или ACEA C5/C6, не лить в моторы под C3/LL-04.",
+      "sourceUrl": "https://united-oil.com/products/united-gold-vx-508509/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/04/UNITED-GOLD-VX-5085095148REV0.pdf",
+      "officialName": "UNITED GOLD VX (508/509) SAE 0W-20"
+    },
+    {
+      "name": "United Oil GOLD VX Ow-30 VW 504/507",
+      "status": "corrected",
+      "approvals": "ACEA C3",
+      "meets": "API SN; ACEA C2; BMW Longlife-04; MB 229.31; MB 229.51; MB 229.52; Porsche C30; VW 504.00/507 00; VW TL 52545",
+      "warning": "Сертификат VW 504/507 у United Oil есть только на 5W-30 (Oil-Code IME1312267-A) — на 0W-30 одобрения не показано, VW/MB/BMW/Porsche здесь «соответствует требованиям». API SN для 0W-30 стоит в разделе рекомендаций, а не спецификаций. TL 52195 из каталога относится к 5W-30; для 0W-30 — TL 52545.",
+      "sourceUrl": "https://united-oil.com/products/united-gold-vx-504507/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/07/UNITED-GOLD-VX-5045075122REV3upcoming.pdf",
+      "officialName": "UNITED GOLD VX (504/507) SAE 0W-30"
+    },
+    {
+      "name": "United Oil GX PLUS 5w-30",
+      "status": "corrected",
+      "approvals": "API SQ-RC; ILSAC GF-7A",
+      "meets": "Ford WSS-M2C961-A1",
+      "warning": "PDS ред. 09.09.2026: API SQ-RC и ILSAC GF-7A вместо SP/GF-6 в каталоге. Ford WSS-M2C961-A1 — «соответствует», не одобрение Ford. Это масло для бензиновых моторов азиатских/американских марок (Full-SAPS), не замена ACEA C3/дизелю.",
+      "sourceUrl": "https://united-oil.com/products/united-gx-plus/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/07/UNITED-GX-PLUS-5157REV1.pdf",
+      "officialName": "UNITED GX PLUS SAE 5W-30 (Synthetic PCMO)"
+    },
+    {
+      "name": "United Oil GX PLUS 5w-40",
+      "status": "corrected",
+      "approvals": "API SQ",
+      "warning": "В каталоге допусков не было. По PDS вязкость 5W-40 есть (KV100 14.5), спецификация API SQ; ILSAC GF-7A и Ford WSS-M2C961-A1 у производителя указаны только для 5W-30. Приставку «RC» к 5W-40 не применять — Resource Conserving по правилам API только для xW-20/xW-30. Никаких OEM-допусков (ACEA/MB/VW) нет.",
+      "sourceUrl": "https://united-oil.com/products/united-gx-plus/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/07/UNITED-GX-PLUS-5157REV1.pdf",
+      "officialName": "UNITED GX PLUS SAE 5W-40 (Synthetic PCMO)"
+    },
+    {
+      "name": "United Oil HONDA PSF Long-Life",
+      "status": "corrected",
+      "approvals": "",
+      "meets": "Honda PSF-2; Honda PSF Type S; Honda PSF Type V",
+      "warning": "Продукта с названием «Honda PSF Long-Life» у United Oil нет — это UNITED H-PSF. Производитель заявляет только Honda (P/N 08206-9002A, PSF-2, Type S/V); Toyota и MB из каталога — нет, для них у бренда отдельные Power Steering Fluid / MV-CHF. Все пункты — «подходит для», не допуски. Официальных одобрений OEM у производителя нет; по техлисту «подходит для»: Honda PSF-2, Honda PSF Type S, Honda PSF Type V — в подборе это показывается как заявление производителя масла, не как допуск. Производитель также рекомендует: Honda.",
+      "sourceUrl": "https://united-oil.com/products/united-h-psf/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/08/UNITED-H-PSF.pdf",
+      "officialName": "UNITED H-PSF (Fully Synthetic Power Steering Fluid for Honda)"
+    },
+    {
+      "name": "United Oil HUDRO 200 15w-40 CF-4",
+      "status": "corrected",
+      "approvals": "API CF-4; API CF-2; API CF; API SG; ACEA E1; ACEA E2",
+      "meets": "Allison C-3; Allison C-4; Caterpillar TO-2; Kolomna M-14D2; MAN 270; MB 228.0; MB 228.1; MIL-L-2104C; MTU Type 1",
+      "warning": "В названии опечатка: HYDRO, не HUDRO. Каталог API CF-4/SG сошёлся, у производителя шире (CF-2/CF, ACEA E1/E2). Все категории устаревшие — минеральное масло для старых дизелей без EGR/DPF; в современные грузовики (CI-4/E7 и выше) не лить. Официальных одобрений OEM у производителя нет; по техлисту «подходит для»: Allison C-3, Allison C-4, Caterpillar TO-2, Kolomna M-14D2, MAN 270, MB 228.0, MB 228.1, MIL-L-2104C и ещё 1 — в подборе это показывается как заявление производителя масла, не как допуск.",
+      "sourceUrl": "https://united-oil.com/products/hydro-200/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/08/UNITED-HYDRO-200-4160ARTWORK.pdf",
+      "officialName": "UNITED HYDRO 200 SAE 15W-40 (Hydrotreated DEO)"
+    },
+    {
+      "name": "United Oil HUDRO 600 15w-40 CI-4",
+      "status": "corrected",
+      "approvals": "API CI-4; API SL; ACEA E7; JASO DH-1",
+      "meets": "Caterpillar ECF-1A; Caterpillar ECF-2; Cummins CES 20077; Cummins CES 20078; Detroit Diesel DDC 93K215; MAN M3275; MB 228.3; MTU Type 2; Renault Trucks RLD-2; Volvo VDS-3",
+      "warning": "В названии опечатка: HYDRO. По PDS (ред. 04.12.2025) для 15W-40 нет Cummins CES 20076 (он у Hydro 600 Plus), зато есть Mack EO-M Plus. Единственная бумага: письмо Cummins (20.08.2024, срок 1 год) о соответствии CES 20078 — Cummins сам пишет, что это не одобрение; Volvo VDS-3/Mack EO-N/RLD-2 одобрены (№417-0002-24-2744, до 01.2026) на ту же формулу IME1710005-A, но под именем United XD 9000T, не Hydro 600. MB 228.3/MAN M3275 — «соответствует требованиям». Full-SAPS CI-4 — не для моторов с DPF (нужен CJ-4/CK-4). Производитель также рекомендует: Deutz DQC III; Mack EO-M Plus; Mack EO-N.",
+      "sourceUrl": "https://united-oil.com/products/united-hydro-600-shpd/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/12/UNITED-HYDRO-600-SHPD.pdf",
+      "officialName": "UNITED HYDRO 600 (SHPD) SAE 15W-40"
+    },
+    {
+      "name": "United Oil HUDRO 600 Plus 10w-40 CI-4",
+      "status": "corrected",
+      "approvals": "API CI-4; API SL; ACEA E7; JASO DH-1",
+      "meets": "Caterpillar ECF-1A; Caterpillar ECF-2; Cummins CES 20077; Cummins CES 20078; Detroit Diesel DFS 93K215; MAN M3275; MB 228.3; MTU Category 2; Renault Trucks RLD-2; Volvo VDS-3",
+      "warning": "В названии опечатка: HYDRO. По PDS (ред. 19.05.2025) вся колонка 10W-40 стоит в разделе «Suitable for the following Uses» — даже API CI-4/SL и ACEA E7 производитель для этой вязкости заявляет как «подходит», сертификатов нет. Нет Cummins CES 20076 (он у 10W-30/15W-40) и Global DHD-1 (только в общем списке карточки, в PDS отсутствует); Deutz — DQC III/DQC II, не III-10. CI-4 — не для моторов с DPF. Официальных одобрений OEM у производителя нет; по техлисту «подходит для»: Caterpillar ECF-1A, Caterpillar ECF-2, Cummins CES 20077, Cummins CES 20078, Detroit Diesel DFS 93K215, MAN M3275, MB 228.3, MTU Category 2 и ещё 2 — в подборе это показывается как заявление производителя масла, не как допуск. Производитель также рекомендует: Deutz DQC III; Deutz DQC II; Mack EO-M Plus; Mack EO-N.",
+      "sourceUrl": "https://united-oil.com/products/hydro-600-plus/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/08/UNITED-HYDRO-600-PLUS-SHPD.pdf",
+      "officialName": "UNITED HYDRO 600 PLUS (SHPD) SAE 10W-40 (Synthetic DEO)"
+    },
+    {
+      "name": "United Oil HYDRAULIC OIL HP 32",
+      "status": "corrected",
+      "approvals": "DIN 51524-2 (HM); ISO 11158 HM; ASTM D6158 HM; GB 11118.1 L-HM",
+      "meets": "Parker Denison HF-0; Parker Denison HF-1; Parker Denison HF-2 (HM); Bosch Rexroth RDE 90235; Danfoss E-FDGN-TB002-E; Danfoss 35VQ25; Fives Cincinnati P-68; GM LS-2; JCMAS P041 HK; SAE MS 1004 (HM); AIST 126/127; SEB 181222; ISO 11158 HL",
+      "warning": "В каталоге допусков не было. Это индустриальное гидравлическое масло класса HM (DIN 51524-2), не для ГУР/АКПП авто. Denison/Rexroth/Eaton — рекомендации производителя, официальных одобрений нет. У United два продукта HP — «Vesta HP» и «Hydro Vesta HP», сверь этикетку.",
+      "sourceUrl": "https://united-oil.com/products/hydro-vesta-hydraulic-oil-hp-series/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/08/UNITED-HYDRO-VESTA-HYDRAULIC-OIL-HP-4320.pdf",
+      "officialName": "UNITED HYDRO VESTA HYDRAULIC OIL HP 32"
+    },
+    {
+      "name": "United Oil HYDRAULIC OIL HP 46",
+      "status": "corrected",
+      "approvals": "DIN 51524-2 (HM); ISO 11158 HM; ASTM D6158 HM; GB 11118.1 L-HM",
+      "meets": "Parker Denison HF-0; Parker Denison HF-1; Parker Denison HF-2 (HM); Bosch Rexroth RDE 90235; Danfoss E-FDGN-TB002-E; Danfoss 35VQ25; Fives Cincinnati P-70 (HM); GM LS-2; JCMAS P041 HK; SAE MS 1004 (HM); AIST 126/127; SEB 181222; ISO 11158 HL",
+      "warning": "В каталоге допусков не было. Индустриальное гидравлическое HM (DIN 51524-2), не для авто. Denison/Rexroth/Eaton — рекомендации, не одобрения. У United есть «Vesta HP» и «Hydro Vesta HP» — сверь этикетку.",
+      "sourceUrl": "https://united-oil.com/products/hydro-vesta-hydraulic-oil-hp-series/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/08/UNITED-HYDRO-VESTA-HYDRAULIC-OIL-HP-4320.pdf",
+      "officialName": "UNITED HYDRO VESTA HYDRAULIC OIL HP 46"
+    },
+    {
+      "name": "United Oil LSD 75w-140 GL-5",
+      "status": "corrected",
+      "approvals": "API GL-5; API MT-1; SAE J2360; MIL-PRF-2105E",
+      "meets": "AGMA 9005-E02; DIN 51517-3; AIST 224; U.S. Steel 224; ZF TE-ML 07A; ZF TE-ML 08; Arvin Meritor 076-Q; AGMA 9005-D94; PG-2",
+      "warning": "В каталоге только GL-5, у производителя ещё API MT-1, SAE J2360, MIL-PRF-2105E. Вязкость 75W-140 у United есть только в линейке LSD Unigear FE (полная синтетика) — это она. Масло с модификатором трения для самоблоков; в МКПП/мосты, где нужен GL-4, не лить. ZF/Meritor — рекомендации, не допуски. Производитель также рекомендует: Mack GO-J; Limited slip (LSD).",
+      "sourceUrl": "https://united-oil.com/products/united-lsd-unigear-fe/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/07/UNITED-LSD-UNIGEAR-FE-4410REV3.pdf",
+      "officialName": "UNITED LSD UNIGEAR FE SAE 75W-140"
+    },
+    {
+      "name": "United Oil LSD FE 75w-90 GL-5",
+      "status": "corrected",
+      "approvals": "API GL-5; API MT-1; SAE J2360; MIL-PRF-2105E",
+      "meets": "AGMA 9005-E02; DIN 51517-3; AIST 224; U.S. Steel 224; ZF TE-ML 07A; ZF TE-ML 08; Arvin Meritor 076-Q; AGMA 9005-D94; PG-2",
+      "warning": "В каталоге только GL-5, у производителя ещё API MT-1, SAE J2360, MIL-PRF-2105E (техлист REV3, 06.2025). Полная синтетика с модификатором трения для самоблоков (LSD); в коробки с требованием GL-4 не лить. ZF/Meritor — «подходит для», официальных допусков нет; Ford WSP-M2C197-A и Meritor 076-D у United только для 80W-90. Официальных одобрений OEM у производителя нет; по техлисту «подходит для»: AGMA 9005-E02, DIN 51517-3, AIST 224, U.S. Steel 224, ZF TE-ML 07A, ZF TE-ML 08, Arvin Meritor 076-Q, AGMA 9005-D94 и ещё 1 — в подборе это показывается как заявление производителя масла, не как допуск. Производитель также рекомендует: Mack GO-J; Limited slip (LSD).",
+      "sourceUrl": "https://united-oil.com/products/united-lsd-unigear-fe/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/07/UNITED-LSD-UNIGEAR-FE-4410REV3.pdf",
+      "officialName": "UNITED LSD UNIGEAR FE SAE 75W-90"
+    },
+    {
+      "name": "United Oil LSD S5 85w-90 GL-5",
+      "status": "unconfirmed",
+      "approvals": "",
+      "warning": "Вязкости 85W-90 у LSD Unigear S5 нет ни на сайте, ни в техлисте (REV1 12.2025) — есть 80W-90 и 85W-140. Скорее всего в каталоге ошибка и это 80W-90, сверь этикетку. Минеральное масло с модификатором трения для самоблоков; GL-5/MT-1 — уровень производителя, официальных OEM-допусков нет.",
+      "sourceUrl": "https://united-oil.com/products/united-lsd-unigear-s5/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2024/08/UNITED-LSD-UNIGEAR-S5.pdf",
+      "officialName": "UNITED LSD UNIGEAR S5 (вязкости 85W-90 в линейке нет: есть 90, 140, 75W-90, 80W-90, 80W-110, 85W-140)"
+    },
+    {
+      "name": "United Oil LX Prestige 5w-50",
+      "status": "corrected",
+      "approvals": "API SN; ACEA A3/B4",
+      "meets": "BMW Longlife-01; MB 229.5; PSA B71 2296; VW 502.00/505.00",
+      "warning": "Каталог по старому техлисту (API SN/SM/CF). Свежий техлист REV0 от 04.2026: API SN, ACEA A3/B4; BMW LL-01, MB 229.5, PSA B71 2296, VW 502/505 — только «подходит для», официальных допусков нет. Густая 5W-50 на PAO для нагруженных/турбо моторов — в двигатели с предписанием 0W-20/5W-30 не лить. Официальных одобрений OEM у производителя нет; по техлисту «подходит для»: BMW Longlife-01, MB 229.5, PSA B71 2296, VW 502.00/505.00 — в подборе это показывается как заявление производителя масла, не как допуск.",
+      "sourceUrl": "https://united-oil.com/products/united-lx-prestige/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/07/UNITED-LX-PRESTIGE-5161REV0.pdf",
+      "officialName": "UNITED LX PRESTIGE SAE 5W-50"
+    },
+    {
+      "name": "United Oil M2 Unique 5w-30 Металл. канистра",
+      "status": "corrected",
+      "approvals": "API SN/CF; ACEA A3/B3; ACEA A3/B4; JASO MA2",
+      "meets": "MB 229.1; MB 229.3; MB 229.5; Opel GM-LL-B-025; Renault RN0700; Renault RN0710; VW 502.00/505.00",
+      "warning": "Porsche A40 у производителя указан только для 5W-40 — для 5W-30 из каталога убрать. MB/VW/Opel/Renault — «рекомендуется», официальных допусков нет (в OEM-сертификатах United продукта нет). Full SAPS A3/B4 — не для машин с сажевым фильтром. На SDS/этикетке может стоять API SP, техлист даёт SN/CF. Официальных одобрений OEM у производителя нет; по техлисту «подходит для»: MB 229.1, MB 229.3, MB 229.5, Opel GM-LL-B-025, Renault RN0700, Renault RN0710, VW 502.00/505.00 — в подборе это показывается как заявление производителя масла, не как допуск.",
+      "sourceUrl": "https://united-oil.com/products/united-m2-unique/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/07/UNITED-M2-UNIQUE-4155REV0.pdf",
+      "officialName": "UNITED M2 UNIQUE SAE 5W-30"
+    },
+    {
+      "name": "United Oil M2 Unique 5w-40 Металл. канистра",
+      "status": "corrected",
+      "approvals": "API SN/CF; ACEA A3/B3; ACEA A3/B4; JASO MA2",
+      "meets": "MB 229.1; MB 229.3; MB 229.5; Opel GM-LL-B-025; Porsche A40; Renault RN0700; Renault RN0710; VW 502.00/505.00",
+      "warning": "В каталоге допусков не было — заполнено по техлисту. Все OEM (MB, VW, Opel, Porsche A40, Renault) — «рекомендуется», официальных допусков у продукта нет. Full SAPS A3/B4 — без сажевого фильтра. На SDS может стоять API SP, техлист — SN/CF. Официальных одобрений OEM у производителя нет; по техлисту «подходит для»: MB 229.1, MB 229.3, MB 229.5, Opel GM-LL-B-025, Porsche A40, Renault RN0700, Renault RN0710, VW 502.00/505.00 — в подборе это показывается как заявление производителя масла, не как допуск.",
+      "sourceUrl": "https://united-oil.com/products/united-m2-unique/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/07/UNITED-M2-UNIQUE-4155REV0.pdf",
+      "officialName": "UNITED M2 UNIQUE SAE 5W-40"
+    },
+    {
+      "name": "United Oil MAX Protection 5w-30",
+      "status": "corrected",
+      "approvals": "API SL/SN/SN PLUS; API CF; ACEA A5/B5-21",
+      "meets": "Ford WSS-M2C913-D; Renault RN0700; STJLR 03.5003",
+      "warning": "В каталоге API SP — неверно: по техлисту REV1 (03.2026) для 5W-30 максимум API SN PLUS (SL/SN/SN Plus + CF), SP только у 5W-40. Ford 913-D / Renault 0700 / JLR 03.5003 — рекомендации, не допуски. Маловязкое A5/B5 — не для моторов с требованием A3/B4 (HTHS ≥3.5); full SAPS, без DPF.",
+      "sourceUrl": "https://united-oil.com/products/united-max-protection/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/03/UNITED-MAX-PROTECTION-5176REV1.pdf",
+      "officialName": "UNITED MAX PROTECTION SAE 5W-30"
+    },
+    {
+      "name": "United Oil MAX Protection 5w-40",
+      "status": "verified",
+      "approvals": "API SP; API CF; ACEA A3/B4",
+      "meets": "BMW Longlife-01; MB 229.5; MB 229.3; MB 226.5; Porsche A40; PSA B71 2296; Renault RN0700; Renault RN0710; VW 502.00/505.00",
+      "warning": "Список совпал с техлистом REV1 (03.2026), но все OEM (BMW LL-01, MB 229.5/229.3/226.5, VW 502/505, Porsche A40, PSA, Renault) — «рекомендуется», официальных допусков у продукта нет. Full SAPS A3/B4 — не для машин с сажевым фильтром. Официальных одобрений OEM у производителя нет; по техлисту «подходит для»: BMW Longlife-01, MB 229.5, MB 229.3, MB 226.5, Porsche A40, PSA B71 2296, Renault RN0700, Renault RN0710 и ещё 1 — в подборе это показывается как заявление производителя масла, не как допуск.",
+      "sourceUrl": "https://united-oil.com/products/united-max-protection/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/03/UNITED-MAX-PROTECTION-5176REV1.pdf",
+      "officialName": "UNITED MAX PROTECTION SAE 5W-40"
+    },
+    {
+      "name": "United Oil PSF - желтый",
+      "status": "corrected",
+      "approvals": "",
+      "meets": "AMC 4124; Bosch TE-ML 09; Chrysler MS-1872; Chrysler MS-5931; Ford ESW-M2C128-C; Ford ESW-M2C128-D; Ford M2C195-A; GM 9985010; Hyundai/Kia PSF-3; MB 236.3; Nissan PSF-II; Saab P/N (45)30 09 800; Toyota/Lexus PSF Type EH; ZF TE-ML 05L; ZF TE-ML 21L",
+      "warning": "В каталоге допусков не было; у производителя это минеральная универсальная PSF — весь список OEM (MB 236.3, Hyundai PSF-3, Toyota EH, Nissan PSF-II и т.д.) идёт как «suggested for», официальных одобрений нет. Цвет «жёлтый» в техлисте не указан; не путать с UNITED H-PSF (синтетика только для Honda). Производитель также рекомендует: GM; Mitsubishi PS Fluid; Subaru.",
+      "sourceUrl": "https://united-oil.com/products/united-power-steering-fluid/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/03/1709794187_UNITED-POWER-STEERING-FLUID-5391REV0.pdf",
+      "officialName": "UNITED POWER STEERING FLUID"
+    },
+    {
+      "name": "United Oil SNOW PRO 2T",
+      "status": "corrected",
+      "approvals": "API TC; JASO FD (ISO L-EGD)",
+      "warning": "В каталоге только JASO FD, у производителя ещё API TC и ISO L-EGD. Синтетика на эстерах, температура застывания -42 °C, годится для предсмеси и раздельной смазки.",
+      "sourceUrl": "https://united-oil.com/products/united-mx-2t-snow-pro/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/11/UNITED-MX-2T-SNOW-PRO.pdf",
+      "officialName": "UNITED MX 2T SNOW PRO"
+    },
+    {
+      "name": "United Oil SR SPORT 10w-60",
+      "status": "verified",
+      "approvals": "API SP; ACEA A3/B4",
+      "warning": "API SP и ACEA A3/B4 у производителя идут под заголовком «Suggested for the following uses» — заявленный уровень качества, в API-лицензии United Oil этого продукта нет. Никаких OEM-допусков; масло для форсированных/спортивных моторов.",
+      "sourceUrl": "https://united-oil.com/products/united-sr-sports-racing/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/07/UNITED-SR-SPORT-RACING-5182REV0.pdf",
+      "officialName": "UNITED SR SPORTS RACING (в PDS: UNITED SR SPORT RACING) SAE 10W-60"
+    },
+    {
+      "name": "United Oil XP Xtreme 0w-40",
+      "status": "corrected",
+      "approvals": "API SP; ACEA A3/B4",
+      "meets": "VW 502.00/505 00; MB 226.5; MB 229.3; MB 229.5; BMW Longlife-01; Renault RN 0710; Ford WSS-M2C937-A",
+      "warning": "В каталоге VW/MB/BMW/Renault/Ford записаны как допуски — в техлисте они идут одним общим списком «Specifications, Approvals & Recommendations» без номеров одобрений, официальных OEM-допусков у этого масла нет, считаем рекомендациями. Реальные спецификации: API SP (в API-лицензии под именем XP XTREME PERFORMANCE 0W-40, лицензия до 31.03.2026) и ACEA A3/B4; Full-SAPS, не для сажевых фильтров.",
+      "sourceUrl": "https://united-oil.com/products/united-xp-xtreme/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/07/1709780400_UNITED-XP-XTREME.pdf",
+      "officialName": "UNITED XP XTREME (в API-лицензии: UNITED XP XTREME PERFORMANCE) SAE 0W-40"
+    },
+    {
+      "name": "United Oil XTG L 10w-40",
+      "status": "corrected",
+      "approvals": "API SL/CF; JASO MA",
+      "warning": "В каталоге «API SL/SF» — у производителя API SL/CF (CF, а не SF) плюс JASO MA. Гидроочищенное (минеральное), API SL 10W-40 лицензирован. Подходит для бензина/дизеля/газа (LPG/CNG).",
+      "sourceUrl": "https://united-oil.com/products/united-xtg-l/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2023/07/UNITED-XTG-L-4121REV0.pdf",
+      "officialName": "UNITED XTG-L SAE 10W-40"
+    },
+    {
+      "name": "United Oil XTG PLUS 10W-40",
+      "status": "verified",
+      "approvals": "API SP; API SN/CF",
+      "warning": "Сошлось: в техлисте «Suggested for the following uses» — API SP и API SN/CF, 10W-40 API SP есть в API-лицензии United Oil. Допусков OEM нет. Не путать с отдельной карточкой UNITED XTG-PLUS (Synthetic) 5W-30 API SQ / ILSAC GF-7A — это другой продукт.",
+      "sourceUrl": "https://united-oil.com/products/united-xtg-plus/",
+      "pdsUrl": "https://united-oil.com/wp-content/uploads/2025/03/UNITED-XTG-PLUS.pdf",
+      "officialName": "UNITED XTG-PLUS SAE 10W-40 (Synthetic)"
+    },
+    {
+      "name": "Vega Lube 5W-30 API SN/CF",
+      "status": "corrected",
+      "approvals": "API SN/CF",
+      "warning": "Это не Euro Gulf: Vega Lube — отдельный бренд Vegalube Inc (США), к eurogulf.net отношения не имеет. У Vegalube два 5W-30 с API SN/CF — OX Fully Synthetic (ACEA A3/B4-16, на карточке рекомендации BMW LL-01/Porsche A40/MB 229.5/VW 502/505, https://www.vegalube.com/product/ox-fully-synthetic-5w30/) и X1 Super Performance (ACEA A3/B3, https://www.vegalube.com/product/x1-super-performance-fully-synthetic/); какой именно в каталоге — сверить по канистре, до этого в подбор брать только API SN/CF. Техлистов PDF и официальных одобрений на сайте нет. Класс API SN/CF — по этикетке и техлисту Vegalube; какая именно линейка (OX Fully Synthetic или другая) — сверьте по канистре.",
+      "sourceUrl": "https://www.vegalube.com/shop/",
+      "officialName": "Vegalube OX Fully Synthetic 5W30 или Vegalube X1 Super Performance Fully Synthetic 5W30 (Vegalube Inc, USA) — уточнить по канистре"
+    }
+  ]
+}

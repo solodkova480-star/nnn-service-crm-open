@@ -1,0 +1,191 @@
+/*
+ * Окно правки клиента и его машин (раздел «Клиенты»).
+ *
+ * Считается от телефона: менеджер правит карточку с планшета или телефона у
+ * машины. На узком экране окно занимает весь экран, поля — не ниже 44 px под
+ * палец, шрифт в полях 16 px: мельче iPhone увеличивает страницу при фокусе,
+ * и окно «уезжает» из-под пальца. Классы с префиксом ce-, чтобы не
+ * пересекаться со стилями приёмки и карточки клиента.
+ */
+
+dialog.ce-overlay {
+  position: fixed; inset: 0; margin: 0; width: 100%; height: 100dvh;
+  max-width: none; max-height: none; padding: 24px;
+  border: 0; background: transparent; color: var(--ink); overflow: hidden; overflow: clip;
+}
+dialog.ce-overlay[open] { display: flex; align-items: center; justify-content: center; }
+dialog.ce-overlay::backdrop { background: rgb(13 22 35 / 64%); backdrop-filter: blur(7px); }
+/* display у блоков ниже перебивает hidden — прячем явно. */
+.ce-overlay [hidden] { display: none !important; }
+
+.ce-sheet {
+  position: relative; display: flex; flex-direction: column;
+  width: min(780px, 100%); max-height: min(92dvh, 920px); min-height: 0;
+  border: 1px solid #e4e9f0; border-radius: 22px; background: #fff;
+  /*
+   * clip, а не hidden: hidden делает рамку прокручиваемой, и scrollIntoView
+   * (карандаш у машины, фокус поля под клавиатурой) уводил вверх шапку с
+   * крестиком и вкладками, оставляя пустоту снизу. Листается только .ce-body.
+   * hidden — запасной для старых Safari без clip.
+   */
+  box-shadow: 0 40px 120px rgb(6 15 31 / 40%); overflow: hidden; overflow: clip;
+  animation: ce-arrive .18s ease-out both;
+}
+.ce-main { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; }
+
+.ce-head { display: flex; align-items: flex-start; gap: 13px; padding: 20px 22px 14px; flex: none; }
+.ce-head-icon { display: grid; place-items: center; flex: 0 0 46px; width: 46px; height: 46px; border-radius: 14px; border: 1px solid #f6d3c5; background: #fff0e8; color: #b64022; }
+.ce-head-text { flex: 1 1 auto; min-width: 0; }
+.ce-kicker { font-size: 11px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: #6b7a8f; }
+.ce-head h2 { margin: 3px 0 2px; font-size: 22px; line-height: 1.25; font-weight: 800; letter-spacing: -.03em; color: #172438; overflow-wrap: anywhere; }
+.ce-head p { margin: 0; color: #4a5665; font-size: 13px; font-weight: 650; }
+.ce-close { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; border: 1px solid #dfe6ef; border-radius: 12px; background: #f6f8fb; color: #43536b; }
+.ce-close:hover { color: #a43a21; border-color: #e5aa95; background: #fff2eb; }
+
+.ce-tabs { display: flex; gap: 4px; padding: 0 22px; border-bottom: 1px solid var(--line); flex: none; }
+.ce-tab {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 46px; padding: 8px 14px; margin-bottom: -1px;
+  border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none;
+  color: #5b6878; font-size: 14px; font-weight: 750;
+}
+.ce-tab:hover { color: var(--ink); }
+.ce-tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent-strong); }
+.ce-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px #fff1eb; }
+
+.ce-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 22px 22px; }
+.ce-panel { display: grid; gap: 14px; }
+
+.ce-state { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 36px 12px; color: var(--muted); font-size: 14px; font-weight: 650; text-align: center; }
+.ce-state p { margin: 0; line-height: 1.6; max-width: 46ch; }
+.ce-state.is-failed { color: #8f1f2a; }
+
+.ce-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.ce-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.ce-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.ce-grid-vehicle { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
+.ce-grid-vehicle .is-wide { grid-column: 1 / -1; }
+
+.ce-field { display: grid; align-content: start; gap: 5px; min-width: 0; }
+.ce-field > span { color: #3d4b5b; font-size: 12px; font-weight: 750; }
+.ce-field input,
+.ce-field select {
+  width: 100%; min-width: 0; min-height: 46px; padding: 10px 12px;
+  border: 1px solid #cfd7e1; border-radius: 11px; background: #f8fafc;
+  color: var(--ink); font-size: 15px; font-weight: 600;
+}
+.ce-field select { padding-right: 32px; }
+.ce-field input:focus,
+.ce-field select:focus { outline: 3px solid rgb(232 85 46 / 16%); outline-offset: 0; border-color: var(--accent-strong); background: #fff; }
+.ce-field.is-changed input,
+.ce-field.is-changed select { border-color: #e7a78f; background: #fffaf7; }
+.ce-field.is-invalid input { border-color: #c9434f; background: #fff6f7; }
+.ce-field small { color: var(--muted); font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+.ce-field small.ce-was { color: #9a4a2c; font-weight: 650; }
+.ce-field small.is-error { color: #a3202d; font-weight: 700; }
+.ce-field small.is-warn { color: #7a5200; font-weight: 650; }
+.ce-fieldset:disabled .ce-field input,
+.ce-fieldset:disabled .ce-field select { opacity: .65; }
+
+.ce-muted { display: flex; align-items: flex-start; gap: 7px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.ce-muted > svg { margin-top: 2px; flex: none; }
+.ce-empty { margin: 0; padding: 16px; border: 1px dashed #d6dde6; border-radius: 12px; background: #f7f8fa; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+.ce-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 10px 16px; border: 1px solid #cfd7e1; border-radius: 11px;
+  background: #fff; color: #2c394a; font-size: 14px; font-weight: 750; line-height: 1.2; text-align: center;
+}
+.ce-btn:hover:not(:disabled) { background: #f3f5f8; border-color: #b8c4d2; }
+.ce-btn-primary { border-color: var(--accent-strong); background: var(--accent-strong); color: #fff; box-shadow: 0 4px 12px rgb(199 66 32 / 14%); }
+.ce-btn-primary:hover:not(:disabled) { background: #a93216; border-color: #a93216; }
+.ce-btn-danger { border-color: #e6aeb4; background: #fff1f2; color: #9e2430; }
+.ce-btn-danger:hover:not(:disabled) { background: #ffe3e7; border-color: #d28c95; }
+.ce-btn-quiet { min-height: 44px; padding: 8px 13px; font-size: 13px; }
+
+.ce-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding-top: 12px; border-top: 1px solid #edf0f4; }
+.ce-status { flex: 1 1 200px; min-width: 0; margin: 0; color: var(--muted); font-size: 12px; font-weight: 650; line-height: 1.45; }
+
+.ce-note { display: flex; align-items: flex-start; gap: 9px; padding: 11px 13px; border: 1px solid; border-radius: 12px; font-size: 13px; line-height: 1.55; }
+.ce-note > svg { flex: none; margin-top: 2px; }
+.ce-note > div { min-width: 0; }
+.ce-note p { margin: 0; overflow-wrap: anywhere; }
+.ce-note p + p { margin-top: 4px; }
+.ce-note ul { margin: 4px 0 0; padding-left: 18px; }
+.ce-note-strong { font-weight: 750; }
+.ce-note.is-ok { border-color: #bfe3cf; background: var(--success-soft, #eaf7f0); color: #14563f; }
+.ce-note.is-error { border-color: #f0c3c8; background: #fff1f2; color: #8f1f2a; }
+.ce-note.is-warn { border-color: #f3dca5; background: #fff8e8; color: #6b4800; }
+
+.ce-conflict { display: grid; gap: 10px; padding: 12px 13px; border: 1px solid #f1d2c4; border-radius: 12px; background: #fff8f4; }
+.ce-conflict > p { margin: 0; color: #4a3a33; font-size: 13px; line-height: 1.6; }
+.ce-conflict-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ce-confirm { display: grid; gap: 10px; padding: 12px; border: 1px solid #e6aeb4; border-radius: 11px; background: #fff; }
+.ce-confirm > p { margin: 0; color: #5c2a30; font-size: 13px; line-height: 1.6; }
+
+.ce-vehicle { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; scroll-margin-top: 8px; }
+.ce-vehicle-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.ce-vehicle-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-width: 0; }
+.ce-vehicle-name strong { font-size: 15px; font-weight: 780; overflow-wrap: anywhere; }
+.ce-plate { padding: 2px 8px; border: 1px solid #d4dbe3; border-radius: 7px; background: #f1f4f8; font-size: 12px; font-weight: 750; letter-spacing: .02em; }
+.ce-mileage { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: #4a5665; font-size: 13px; font-weight: 700; }
+.ce-mileage > span { display: inline-flex; align-items: center; gap: 5px; }
+.ce-mileage svg { color: #8b95a3; }
+
+.ce-leave { display: grid; justify-items: start; gap: 12px; padding: 28px 26px 26px; }
+.ce-leave-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: #fff0f1; color: #aa2635; }
+.ce-leave h2 { margin: 4px 0 0; font-size: 23px; line-height: 1.25; font-weight: 800; letter-spacing: -.03em; }
+.ce-leave p { margin: 0; color: #536174; font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+.ce-leave-actions { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; padding-top: 8px; }
+
+.ce-spin { animation: ce-spin 1s linear infinite; }
+@keyframes ce-spin { to { transform: rotate(360deg); } }
+@keyframes ce-arrive { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+
+@media (min-width: 640px) {
+  .ce-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ce-grid .is-wide { grid-column: 1 / -1; }
+  .ce-grid-vehicle { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ce-grid-vehicle .is-wide { grid-column: span 2; }
+}
+
+/* Телефон: окно на весь экран, кнопки во всю ширину, 16 px в полях. */
+@media (max-width: 560px) {
+  dialog.ce-overlay { padding: 0; }
+  dialog.ce-overlay[open] { align-items: stretch; }
+  .ce-sheet { width: 100%; height: 100dvh; max-height: none; border: 0; border-radius: 0; padding-bottom: env(safe-area-inset-bottom); }
+  /*
+   * PWA на iPhone рисует страницу под строкой состояния (black-translucent в
+   * layout.tsx): без запаса крестик и вкладки уходили под часы, а другого
+   * способа закрыть окно на iOS нет — ни Esc, ни «назад».
+   */
+  .ce-head { padding: max(14px, env(safe-area-inset-top)) 16px 10px; gap: 10px; }
+  .ce-head-icon { display: none; }
+  .ce-head h2 { font-size: 19px; }
+  .ce-tabs { padding: 0 16px; }
+  .ce-tab { flex: 1 1 0; padding: 8px 6px; }
+  .ce-body { padding: 14px 16px 18px; }
+  .ce-vehicle { padding: 12px; }
+  .ce-field input,
+  .ce-field select { font-size: 16px; }
+  .ce-actions .ce-status { flex-basis: 100%; }
+  .ce-actions .ce-btn,
+  .ce-conflict-actions .ce-btn,
+  .ce-leave-actions .ce-btn { flex: 1 1 140px; }
+  .ce-leave { align-content: center; min-height: 100%; padding: max(24px, env(safe-area-inset-top)) 16px 24px; }
+}
+
+/*
+ * Сенсорный экран — 16 px в полях при любой ширине: телефон, повёрнутый
+ * боком, шире 560 px, и на 15 px iOS снова увеличивал страницу при фокусе.
+ */
+@media (pointer: coarse) {
+  .ce-field input,
+  .ce-field select { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ce-sheet { animation: none; }
+  .ce-spin { animation-duration: 2.4s; }
+}

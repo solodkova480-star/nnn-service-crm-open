@@ -1,0 +1,96 @@
+/*
+ * Раздел «Клиенты» в панели менеджера.
+ *
+ * Стойка — это часто планшет, а не монитор: менеджер выходит с ним к машине и
+ * там же ищет карточку. Поэтому всё здесь сначала считается для узкого экрана
+ * (от 360 px), а колонки появляются только когда место действительно есть.
+ * Кнопки набраны с запасом по высоте: по ним попадают пальцем, а не мышью.
+ */
+
+.clients-workspace { display: flex; flex-direction: column; gap: 16px; }
+/* display у контейнера перебивает hidden — соседние разделы гасятся так же. */
+.clients-workspace[hidden] { display: none !important; }
+
+.clients-search { display: flex; align-items: center; gap: 9px; width: 100%; max-width: none; margin-top: 4px; padding: 4px 12px; border: 1px solid #ced6df; border-radius: 12px; background: #fff; }
+.clients-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgb(232 85 46 / 10%); }
+.clients-search > svg { flex: none; color: #7a8694; }
+.clients-search input { flex: 1; min-width: 0; min-height: 46px; border: 0; background: transparent; padding: 0; font-size: 15px; font-weight: 600; }
+.clients-search input:focus { outline: none; box-shadow: none; }
+.clients-search > button { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border: 0; border-radius: 9px; background: #eef1f5; color: #4a5665; }
+
+.clients-hint { margin-top: 10px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+/* Список совпадений. Одна строка — один клиент: имя, телефон, его номера. */
+.clients-hits { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; margin-top: 14px; }
+.clients-hit { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; width: 100%; min-height: 60px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcfd; padding: 12px 14px; text-align: left; }
+.clients-hit:hover { border-color: #bdcbd9; background: #f6f9fc; }
+.clients-hit strong { font-size: 14px; font-weight: 750; overflow-wrap: anywhere; }
+.clients-hit span { color: #4a5665; font-size: 12px; font-weight: 650; }
+.clients-hit small { color: var(--muted); font-size: 11px; line-height: 1.55; overflow-wrap: anywhere; }
+
+/* Карточка клиента. */
+.client-card { margin-top: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.client-card-head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 14px; border-bottom: 1px solid var(--line); padding: 15px 16px; }
+.client-card-head > div { flex: 1 1 200px; min-width: 0; }
+.client-card-head h3 { margin: 0 0 3px; font-size: 18px; font-weight: 800; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.client-card-head p { margin: 0; color: #4a5665; font-size: 13px; font-weight: 650; }
+.client-card-head small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+
+.client-card-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 13px 16px; }
+.client-card-actions > a,
+.client-card-actions > button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: 1 1 150px; min-height: 46px; border: 1px solid #ced6df; border-radius: 11px; background: #fff; color: var(--ink); padding: 10px 14px; font-size: 13px; font-weight: 700; text-decoration: none; }
+.client-card-actions > a:hover,
+.client-card-actions > button:hover { border-color: #aebbc9; background: #f2f5f9; }
+.client-card-actions > button.primary { border-color: transparent; background: var(--accent-strong); color: #fff; }
+.client-card-actions > button.primary:hover { background: #b53b1c; }
+
+/* Логин и пароль приложения клиента — менеджер меняет их на месте. */
+.client-access { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: 8px 10px; border-top: 1px solid var(--line); padding: 13px 16px; }
+.client-access > strong { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 800; }
+.client-access label { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.client-access label span { color: var(--muted); font-size: 11px; font-weight: 750; }
+.client-access input { min-height: 44px; border: 1px solid #ced6df; border-radius: 10px; padding: 8px 11px; font: inherit; font-size: 14px; }
+.client-access input:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.client-access button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; padding: 0 16px; font-size: 13px; font-weight: 750; }
+.client-access button:disabled { opacity: .6; }
+.client-access small { grid-column: 1 / -1; font-size: 12px; font-weight: 650; line-height: 1.5; overflow-wrap: anywhere; }
+.client-access small.is-ok { color: #1f7a4d; }
+.client-access small.is-error { color: #b42318; }
+@media (max-width: 560px) { .client-access { grid-template-columns: minmax(0, 1fr); } }
+
+.client-vehicle { border-top: 1px solid var(--line); padding: 15px 16px; }
+.client-vehicle-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.client-vehicle-head strong { font-size: 15px; font-weight: 780; }
+.client-vehicle-head span { border: 1px solid #d4dbe3; border-radius: 7px; background: #f1f4f8; padding: 2px 8px; font-size: 12px; font-weight: 750; letter-spacing: .02em; }
+.client-vehicle-head small { color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+/* Карандаш у машины — правка сразу на ней. Высота под палец: карточку часто открывают с телефона у машины. */
+.client-vehicle-head .client-vehicle-edit { align-self: center; min-height: 44px; margin-left: auto; padding: 0 14px; font-size: 12px; }
+
+.client-visits { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; margin-top: 11px; }
+.client-visit { border: 1px solid var(--line); border-left: 3px solid #c9d3dd; border-radius: 11px; background: #fbfcfd; padding: 11px 13px; }
+.client-visit.is-open { border-left-color: var(--accent); background: #fff7f3; }
+.client-visit-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.client-visit-top b { font-size: 13px; font-weight: 780; }
+.client-visit-top em { color: var(--muted); font-size: 11px; font-style: normal; font-weight: 650; }
+.client-visit-tag { border-radius: 6px; background: #e9eef4; color: #3d4b5b; padding: 2px 7px; font-size: 10px; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; }
+.client-visit.is-open .client-visit-tag { background: #ffe2d5; color: #a63c1c; }
+.client-visit-facts { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 7px; color: #4a5665; font-size: 12px; font-weight: 650; }
+.client-visit-facts span { display: inline-flex; align-items: center; gap: 5px; }
+.client-visit-facts svg { color: #8b95a3; }
+.client-visit ul { list-style: none; margin: 9px 0 0; padding: 0; display: grid; gap: 5px; }
+.client-visit li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; border-radius: 8px; background: #fff; border: 1px solid #e7ecf1; padding: 7px 9px; font-size: 12px; line-height: 1.5; }
+.client-visit li b { font-weight: 750; }
+.client-visit li small { color: var(--muted); font-size: 11px; }
+.client-visit-extras { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.client-visit-extras span { border-radius: 7px; background: #eef3ee; color: #33633f; padding: 3px 8px; font-size: 11px; font-weight: 700; }
+.client-visit-filters { margin-top: 7px; color: #4a5665; font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
+
+.client-visits-empty { margin-top: 10px; border: 1px dashed #d6dde6; border-radius: 11px; background: #f7f8fa; padding: 13px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+@media (min-width: 820px) {
+  .clients-hits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .clients-hit { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .clients-hit small { flex-basis: 100%; }
+  .client-card-actions > a,
+  .client-card-actions > button { flex: 0 1 auto; }
+}

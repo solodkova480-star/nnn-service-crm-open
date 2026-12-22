@@ -1,0 +1,32 @@
+node_modules/
+.next/
+out/
+data/*.db
+data/*.db-*
+uploads/
+.env*
+!.env.example
+npm-debug.log*
+*.log
+*.tsbuildinfo
+.aidesigner/
+.playwright-cli/
+output/
+tmp/
+.vercel/
+.dbcreds.json
+
+# Временные файлы смоук-тестов (токены локальной dev-базы)
+_tok.*
+tmp_*.mjs
+insp*.cjs
+probe*.cjs
+check*.cjs
+repro*.cjs
+dbg*.cjs
+
+# Временные файлы агентов аудита
+.tmp-audit/
+.audit-tmp/
+data/transmission-filter-sweep.json
+data/sweep-run.*

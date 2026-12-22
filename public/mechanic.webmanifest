@@ -1,0 +1,19 @@
+{
+  "id": "/mechanic",
+  "name": "NNN SERVICE — механик",
+  "short_name": "NNN Механик",
+  "description": "Карточка машины по QR, мои машины в работе и смена",
+  "start_url": "/mechanic?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10231b",
+  "theme_color": "#10231b",
+  "lang": "ru",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
